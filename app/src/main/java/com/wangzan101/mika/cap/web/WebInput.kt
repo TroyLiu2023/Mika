@@ -10,9 +10,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.resume
 import kotlin.math.max
 
 /**
@@ -91,11 +89,17 @@ class WebInput(private val tab: WebTab) {
         } ?: return false
         val handler = ic.handler
         if (handler == null || handler.looper == Looper.getMainLooper()) return withContext(Dispatchers.Main) { block(ic) }
-        return suspendCancellableCoroutine { c -> handler.post { c.resume(runCatching { block(ic) }.getOrDefault(false)) } }
+        // 内核线程卡死时 post 上去的 Runnable 不会跑:到点撤回(内核缓过来也不会迟到的落字),按没打进去报
+        return awaitPosted(INPUT_CONNECTION_WAIT_MS, handler::post, handler::removeCallbacks) {
+            runCatching { block(ic) }.getOrDefault(false)
+        } ?: false
     }
 
     private companion object {
         const val TAP_HOLD_MS = 50L
         const val MOVE_INTERVAL_MS = 16L
+
+        /** 等输入连接线程执行派发的任务:正常是亚毫秒的线程切换,5 秒还没跑就是线程死了。 */
+        const val INPUT_CONNECTION_WAIT_MS = 5_000L
     }
 }

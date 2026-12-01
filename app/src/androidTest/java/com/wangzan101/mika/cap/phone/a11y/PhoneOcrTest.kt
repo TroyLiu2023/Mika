@@ -27,7 +27,7 @@ class PhoneOcrTest {
         canvas.drawText("HELLO OCR", 80f, 350f, paint)
 
         val lines = PhoneOcr.read(bitmap)
-        assertTrue(lines.toString(), lines.any { "中文" in it.text })
-        assertTrue(lines.toString(), lines.any { "HELLO" in it.text.uppercase() })
+        assertTrue(lines.toString(), lines.orEmpty().any { "中文" in it.text })
+        assertTrue(lines.toString(), lines.orEmpty().any { "HELLO" in it.text.uppercase() })
     }
 }

@@ -21,9 +21,7 @@ import android.health.connect.datatypes.units.Energy
 import android.health.connect.datatypes.units.Length
 import android.health.connect.datatypes.units.Mass
 import android.os.Build
-import android.os.OutcomeReceiver
 import androidx.annotation.RequiresApi
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -32,8 +30,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.time.Instant
 import java.time.ZoneId
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 
 /**
  * 健康数据经系统的 Health Connect(安卓 14 起是系统自带的)读写。更早的系统、或厂商把数据只放在自己 App 里时,
@@ -44,6 +40,9 @@ internal class HealthData(private val context: Context) {
         private val types = listOf("STEPS", "HEART_RATE", "SLEEP", "DISTANCE", "ACTIVE_CALORIES_BURNED", "TOTAL_CALORIES_BURNED", "WEIGHT", "EXERCISE")
         private val writable = setOf("STEPS", "DISTANCE", "ACTIVE_CALORIES_BURNED", "WEIGHT")
         val permissions: List<String> = types.map { "android.permission.health.READ_$it" } + writable.map { "android.permission.health.WRITE_$it" }
+
+        /** 等 Health Connect 回调的上限:本地 IPC 正常亚秒级,15 秒还不回就是服务卡了(与定位 LOCATION_WAIT_MS 同档)。 */
+        private const val HEALTH_WAIT_MS = 15_000L
     }
 
     suspend fun read(args: JsonObject): JsonObject {
@@ -58,6 +57,11 @@ internal class HealthData(private val context: Context) {
 
     @RequiresApi(34)
     private fun manager(): HealthConnectManager? = context.getSystemService(HealthConnectManager::class.java)
+
+    /** 安全错误换成 SecurityException,外层按「权限刚被收回,再授一次、再试一次」处理。 */
+    @RequiresApi(34)
+    private fun healthError(error: HealthConnectException): Throwable =
+        if (error.errorCode == HealthConnectException.ERROR_SECURITY) SecurityException(error.message) else error
 
     @RequiresApi(34)
     private fun recordClass(type: String): Class<out Record>? = when (type) {
@@ -80,7 +84,7 @@ internal class HealthData(private val context: Context) {
         val now = System.currentTimeMillis()
         val from = parseTime(args.s("from")) ?: java.time.LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val to = parseTimeEnd(args.s("to")) ?: now
-        val records: List<Record> = readAll(hc, cls, from, to, args.limit(500))
+        val records: List<Record> = readAll(hc, cls, from, to, args.limit(500)) ?: return healthReadTimeout()
         var total = 0.0
         val items = records.map { r -> buildJsonObject {
             put("source", r.metadata.dataOrigin.packageName)
@@ -105,17 +109,13 @@ internal class HealthData(private val context: Context) {
     }
 
     @RequiresApi(34)
-    private suspend fun <T : Record> readAll(hc: HealthConnectManager, cls: Class<T>, from: Long, to: Long, size: Int): List<Record> {
+    private suspend fun <T : Record> readAll(hc: HealthConnectManager, cls: Class<T>, from: Long, to: Long, size: Int): List<Record>? {
         val request = ReadRecordsRequestUsingFilters.Builder(cls)
             .setTimeRangeFilter(TimeInstantRangeFilter.Builder().setStartTime(Instant.ofEpochMilli(from)).setEndTime(Instant.ofEpochMilli(to)).build())
             .setPageSize(size).build()
-        return suspendCancellableCoroutine { c ->
-            hc.readRecords(request, context.mainExecutor, object : OutcomeReceiver<ReadRecordsResponse<T>, HealthConnectException> {
-                override fun onResult(result: ReadRecordsResponse<T>) = c.resume(result.records)
-                override fun onError(error: HealthConnectException) = c.resumeWithException(
-                    if (error.errorCode == HealthConnectException.ERROR_SECURITY) SecurityException(error.message) else error)
-            })
-        }
+        return awaitOutcome<ReadRecordsResponse<T>, HealthConnectException>(HEALTH_WAIT_MS, context.mainExecutor, ::healthError) { r, e ->
+            hc.readRecords(request, e, r)
+        }?.records
     }
 
     private fun kotlinx.serialization.json.JsonObjectBuilder.span(start: Instant, end: Instant) {
@@ -138,14 +138,20 @@ internal class HealthData(private val context: Context) {
             "weight" -> WeightRecord.Builder(meta, end, Mass.fromGrams(value * 1000)).build()
             else -> return failResult("bad_type", "Writable types: steps, distance, calories, weight.")
         }
-        val ids: List<String> = suspendCancellableCoroutine { c ->
-            hc.insertRecords(listOf(record), context.mainExecutor, object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
-                override fun onResult(result: InsertRecordsResponse) = c.resume(result.records.map { it.metadata.id })
-                override fun onError(error: HealthConnectException) = c.resumeWithException(
-                    if (error.errorCode == HealthConnectException.ERROR_SECURITY) SecurityException(error.message) else error)
-            })
-        }
+        val ids: List<String> = awaitOutcome<InsertRecordsResponse, HealthConnectException>(HEALTH_WAIT_MS, context.mainExecutor, ::healthError) { r, e ->
+            hc.insertRecords(listOf(record), e, r)
+        }?.records?.map { it.metadata.id } ?: return healthWriteUnconfirmed(type, value)
         val after = buildJsonObject { put("type", type); put("value", value); put("id", ids.firstOrNull()) }
         return readback(JsonNull, if (ids.isEmpty()) JsonNull else after)
     }
+}
+
+/** 读 Health Connect 没等到系统回应:读无副作用,如实失败、写明可重试。 */
+internal fun healthReadTimeout(): JsonObject =
+    failResult("health_timeout", "Health Connect did not answer in time; the service may be busy. Reading has no side effect, so try again.")
+
+/** 写 Health Connect 没等到确认:写可能已经成了,按「已提交、结果未知」报;读回核对之前重写会重复记录。 */
+internal fun healthWriteUnconfirmed(type: String, value: Double): JsonObject = readback(JsonNull, JsonNull) {
+    put("status", "submitted")
+    put("note", "Health Connect did not confirm the write in time; it may still have been saved. Read type=$type for this range before writing again — a blind rewrite could duplicate the record.")
 }

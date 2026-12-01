@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.OutcomeReceiver
 import android.os.Process
 import com.wangzan101.mika.core.device.shell.ShellCommandRunner
 import com.wangzan101.mika.shell.IMikaShell
@@ -11,6 +12,8 @@ import com.wangzan101.mika.core.device.shell.PermissionCommands
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -24,6 +27,9 @@ import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.concurrent.Executor
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 /** 一组数据要的运行时权限和权限操作(appops);内置助手(shell)替 Mika 授。 */
 internal enum class Access(val permissions: List<String>, val appOps: List<String> = emptyList()) {
@@ -152,3 +158,22 @@ internal fun readback(before: JsonElement?, after: JsonElement?, expected: JsonE
 }
 
 internal fun prim(v: String?): JsonElement = JsonPrimitive(v)
+
+/**
+ * 等一次 OutcomeReceiver 回调,最多 [timeoutMs];系统服务不回话(少见,回了就是亚秒级)时为 null,
+ * 由调用方如实报:读无副作用可重试,写按「已提交、结果未知」报(见 HealthData)。
+ * [mapError] 把业务错误换成调用方认的异常(默认原样)。[call] 同步抛出的异常原样传播。
+ */
+internal suspend fun <R, E : Throwable> awaitOutcome(
+    timeoutMs: Long,
+    executor: Executor,
+    mapError: (E) -> Throwable = { it },
+    call: (OutcomeReceiver<R, E>, Executor) -> Unit,
+): R? = withTimeoutOrNull(timeoutMs) {
+    suspendCancellableCoroutine { c ->
+        call(object : OutcomeReceiver<R, E> {
+            override fun onResult(result: R) = c.resume(result)
+            override fun onError(error: E) = c.resumeWithException(mapError(error))
+        }, executor)
+    }
+}

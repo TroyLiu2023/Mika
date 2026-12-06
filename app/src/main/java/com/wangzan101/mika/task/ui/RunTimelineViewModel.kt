@@ -4,7 +4,7 @@ import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.core.run.record.RunEvent
 import com.wangzan101.mika.core.run.record.RunMetrics
-import com.wangzan101.mika.task.takeWhole
+import com.wangzan101.mika.core.model.takeWhole
 import com.wangzan101.mika.record.RunStore
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json

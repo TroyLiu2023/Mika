@@ -5,7 +5,7 @@ import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.core.run.record.PlaybackMark
 import com.wangzan101.mika.core.run.record.RunEvent
 import com.wangzan101.mika.record.RunStore
-import com.wangzan101.mika.task.takeWhole
+import com.wangzan101.mika.core.model.takeWhole
 import java.io.File
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

@@ -1,5 +1,7 @@
 package com.wangzan101.mika.core.agent
 
+import com.wangzan101.mika.core.model.takeWhole
+
 /**
  * 用户在 Mika 的浏览器里、对着正看的那一页问 Mika 时,这句话怎么写:最前面一段说明是哪一页(固定的英文,模型一看就懂;
  * 对话页、卡片认这一段),空一行后是用户这次说的话(原样)。例如

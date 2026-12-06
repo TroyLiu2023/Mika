@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.agent
 
+import com.wangzan101.mika.core.model.takeWhole
 import com.wangzan101.mika.core.learn.memory.MemoryContext
 import com.wangzan101.mika.core.miniapp.IndexApp
 import com.wangzan101.mika.core.miniapp.MiniAppIndex

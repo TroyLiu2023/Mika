@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.agent
 
+import com.wangzan101.mika.core.model.takeWhole
 import com.wangzan101.mika.core.learn.knowledge.KNOWLEDGE_KINDS
 import com.wangzan101.mika.core.learn.knowledge.KnowledgeIndex
 import com.wangzan101.mika.core.learn.knowledge.PERSONAL_KIND

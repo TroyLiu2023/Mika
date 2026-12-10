@@ -149,7 +149,15 @@ object ManifestCheck {
         val issue = writeActionIssue(m, f.then)
         if (issue != null) add("$at.then: $issue")
         else m.actions.getValue(f.then).let { then ->
-            then.table?.let { m.tables[it] }?.let { table -> f.fill.keys.forEach { k -> fillIssue(f.then, then, table, k)?.let { add("$at.fill: $it") } } }
+            then.table?.let { m.tables[it] }?.let { table ->
+                f.fill.keys.forEach { k -> fillIssue(f.then, then, table, k)?.let { add("$at.fill: $it") } }
+                // 通知类接改、删:指行的 _id 只能由 fill 给(正则的命名组不能叫 _id,轻量模型补的也只收动作收的列)。
+                // 哪里都给不出,命中了也每条都不写、不留痕迹;定时、网页条件的由 Mika 去办,参数它自己给,不看 fill
+                val modelCanSupplyId = f.ai && "_id" in (then.params ?: table.columns.keys)
+                if (on.notification != null && (then.kind == ActionKind.update || then.kind == ActionKind.delete) &&
+                    "_id" !in f.fill && (then.kind == ActionKind.delete || !modelCanSupplyId)
+                ) add("$at.fill: ${then.kind} action \"${f.then}\" needs \"_id\" in fill")
+            }
         }
         if (f.ai && "ai" !in m.uses) add("$at.ai: needs uses \"ai\"")
     }

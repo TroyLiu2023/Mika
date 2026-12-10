@@ -204,6 +204,41 @@ class ManifestCheckTest {
         assertEquals(emptyList<String>(), ManifestCheck.issues(ledger.copy(feeds = listOf(remove)), files))
     }
 
+    /**
+     * 通知类数据来源接改、删:指行的 _id 只能由 fill 给(正则的命名组不能叫 _id,模型补的也只收动作收的列),
+     * 哪里都给不出时每条命中都不写、不留痕迹,存的时候就指出来。定时、网页条件的由 Mika 去办,参数它自己给。
+     */
+    @Test fun notificationFeedOnUpdateOrDeleteNeedsIdInFill() {
+        val bank = ledger.feeds.single()
+        assertEquals(
+            listOf("feeds.bank.fill: delete action \"remove\" needs \"_id\" in fill"),
+            ManifestCheck.issues(ledger.copy(feeds = listOf(bank.copy(then = "remove", fill = emptyMap()))), files),
+        )
+        // fill 里给了 _id 就行
+        assertEquals(
+            emptyList<String>(),
+            ManifestCheck.issues(ledger.copy(feeds = listOf(bank.copy(then = "remove", fill = mapOf("_id" to JsonPrimitive(1))))), files),
+        )
+        // 改:动作收的列里没有 _id,开了 ai 模型也补不进
+        val mark = ActionDecl("标记", ActionKind.update, table = "entries", params = listOf("note"))
+        val withMark = ledger.copy(actions = ledger.actions + ("mark" to mark))
+        assertEquals(
+            listOf("feeds.bank.fill: update action \"mark\" needs \"_id\" in fill"),
+            ManifestCheck.issues(withMark.copy(feeds = listOf(bank.copy(then = "mark", fill = mapOf("note" to JsonPrimitive("已核对")), ai = true))), files),
+        )
+        // 改、动作收 _id、开了 ai:模型补得到,不拦;没开 ai 仍拦
+        val withMarkById = ledger.copy(actions = ledger.actions + ("mark" to mark.copy(params = listOf("_id", "note"))))
+        val toMark = bank.copy(then = "mark", fill = emptyMap(), ai = true)
+        assertEquals(emptyList<String>(), ManifestCheck.issues(withMarkById.copy(feeds = listOf(toMark)), files))
+        assertEquals(
+            listOf("feeds.bank.fill: update action \"mark\" needs \"_id\" in fill"),
+            ManifestCheck.issues(withMarkById.copy(feeds = listOf(toMark.copy(ai = false))), files),
+        )
+        // 定时的由无人在场的 Mika 去办,参数它自己给,不看 fill
+        val scheduled = bank.copy(on = FeedOn(schedule = ScheduleOn(everyMinutes = 60)), then = "remove", goal = "删掉核对过的", fill = emptyMap())
+        assertEquals(emptyList<String>(), ManifestCheck.issues(ledger.copy(feeds = listOf(scheduled)), files))
+    }
+
     @Test fun templatePlaceholdersMustBeDeclaredParams() {
         val bad = ledger.copy(
             actions = ledger.actions + mapOf(

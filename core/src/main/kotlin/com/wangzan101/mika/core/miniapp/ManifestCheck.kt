@@ -151,15 +151,31 @@ object ManifestCheck {
         else m.actions.getValue(f.then).let { then ->
             then.table?.let { m.tables[it] }?.let { table ->
                 f.fill.keys.forEach { k -> fillIssue(f.then, then, table, k)?.let { add("$at.fill: $it") } }
-                // 通知类接改、删:指行的 _id 只能由 fill 给(正则的命名组不能叫 _id,轻量模型补的也只收动作收的列)。
-                // 哪里都给不出,命中了也每条都不写、不留痕迹;定时、网页条件的由 Mika 去办,参数它自己给,不看 fill
-                val modelCanSupplyId = f.ai && "_id" in (then.params ?: table.columns.keys)
-                if (on.notification != null && (then.kind == ActionKind.update || then.kind == ActionKind.delete) &&
-                    "_id" !in f.fill && (then.kind == ActionKind.delete || !modelCanSupplyId)
-                ) add("$at.fill: ${then.kind} action \"${f.then}\" needs \"_id\" in fill")
             }
+            on.notification?.let { n -> requiredParamIssues(m, f, then, n).forEach { add("$at.fill: $it") } }
         }
         if (f.ai && "ai" !in m.uses) add("$at.ai: needs uses \"ai\"")
+    }
+
+    /**
+     * 通知类数据来源 [f] 命中时参数只有三个来处，和 [Feeds.matchNotice]、[Feeds.fillExtracted] 一致：fill 写的；
+     * 正则命名组取到、且是 then 动作收的列；开了 ai 时轻量模型补的、且是动作收的列。then 动作的必填参数（[Feeds.requiredParams]：
+     * insert 必填且没缺省值的列，update、delete 的 `_id`）哪个来处都没有，每条命中都写不进去、也不留痕迹，存的时候就指出来。
+     * 定时、网页条件的由 Mika 去办，参数它自己给，不走这里。
+     */
+    private fun requiredParamIssues(m: MiniAppManifest, f: FeedDecl, then: ActionDecl, n: NotificationOn): List<String> {
+        val accepted = Feeds.acceptedColumns(then, m).toSet()
+        val groups = Feeds.groupNames(n.match).toSet()
+        // insert 的必填列动作本身不收时，动作哪里来的参数都写不进，已在 actions.*.params 报过，这里不重复
+        return Feeds.requiredParams(then, m)
+            .filter { p -> p !in f.fill && (if (p in accepted) p !in groups && !f.ai else then.kind != ActionKind.insert) }
+            .map { p ->
+                // 改、删指的那一行只能由 fill 固定写死：别引着去编一个 _id，要每条通知记一笔就该接 insert
+                if (p == "_id") "${then.kind} action \"${f.then}\" needs \"_id\" in fill: a notification can only " +
+                    "${then.kind} one fixed row; to record each notification, use an insert action"
+                else "required param \"$p\" of ${f.then} has no source: put it in fill, " +
+                    "capture it with a named group (?<$p>…) in match, or set \"ai\": true"
+            }
     }
 
     /**

@@ -2,8 +2,20 @@
 <resources>
     <string name="phone_data_group">داده‌های گوشی</string>
     <string name="phone_data_grant">اعطای همه با یک بار</string>
-    <string name="phone_data_grant_sub">%1$d از %2$d گروه داده آماده است</string>
+    <string name="phone_data_grant_sub">%1$d/%2$d</string>
     <string name="phone_data_grant_done">همه اعطا شد</string>
-    <string name="phone_data_grant_missing">اعطا نشد: %1$s</string>
-    <string name="phone_data_footer">به Mika اجازه می‌دهد پیامک، تماس‌ها، مخاطبان، تقویم، سلامت، فایل‌ها، مکان، میزان استفاده و تنظیمات را مستقیم بخواند و تغییر دهد. دستیار داخلی مجوزها را یک بار می‌دهد؛ بدون آن‌ها Mika همچنان از طریق صفحه‌های برنامه‌ها کار می‌کند.</string>
+    <string name="phone_data_grant_missing">داده نشده: %1$s</string>
+    <string name="phone_data_footer">با این مجوز Mika این داده‌ها را مستقیم می‌خواند و تغییر می‌دهد؛ بدون آن همچنان از راه صفحه‌های برنامه‌ها کار می‌کند.</string>
+    <string name="phone_data_access_sms">پیامک</string>
+    <string name="phone_data_access_calllog">گزارش تماس</string>
+    <string name="phone_data_access_contacts">مخاطبین</string>
+    <string name="phone_data_access_calendar">تقویم</string>
+    <string name="phone_data_access_media">عکس‌ها و فایل‌ها</string>
+    <string name="phone_data_access_location">موقعیت</string>
+    <string name="phone_data_access_usage">زمان استفاده</string>
+    <string name="phone_data_access_apps">برنامه‌های نصب‌شده</string>
+    <string name="phone_data_access_phone">وضعیت تلفن</string>
+    <string name="phone_data_access_settings">تنظیمات سیستم</string>
+    <string name="phone_data_access_health">سلامت</string>
+    <string name="phone_data_list_separator">"، "</string>
 </resources>

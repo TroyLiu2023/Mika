@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">Buka Shizuku</string>
     <string name="phone_shizuku_guide">Cara memulai Shizuku</string>
     <string name="phone_shizuku_footer">Mika tidak pernah memulai Shizuku sendiri. Jika perangkat Anda hanya menawarkan wireless debugging untuk memulai Shizuku, aktifkan wireless debugging hanya saat memulai Shizuku.</string>
-    <string name="phone_transport_title">Transport Shell</string>
-    <string name="phone_transport_sub">Otomatis mencoba Shizuku terlebih dahulu saat siap, lalu beralih ke wireless debugging. Memilih Shizuku tidak pernah menggunakan wireless debugging.</string>
+    <string name="phone_transport_title">Metode koneksi</string>
+    <string name="phone_transport_sub">Otomatis: pakai Shizuku saat siap, jika tidak pakai Debugging nirkabel</string>
     <string name="phone_transport_auto">Otomatis</string>
     <string name="phone_transport_wireless">Wireless debugging</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">Saat diminta, pilih “Izinkan” dan centang “Selalu izinkan di jaringan ini”</string>
     <string name="phone_trouble_wireless_wifi">Tidak perlu internet, cukup Wi-Fi</string>
     <string name="phone_success_sub">Mika kini bisa memakai aplikasi untuk Anda</string>
+    <string name="phone_ops_group_during">Saat bekerja</string>
+    <string name="phone_ops_group_connection">Koneksi</string>
+    <string name="phone_via_usb">Debugging USB</string>
 </resources>

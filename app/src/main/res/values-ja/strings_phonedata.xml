@@ -2,8 +2,20 @@
 <resources>
     <string name="phone_data_group">スマホのデータ</string>
     <string name="phone_data_grant">まとめて許可</string>
-    <string name="phone_data_grant_sub">%2$d 件中 %1$d 件のデータが利用可能</string>
+    <string name="phone_data_grant_sub">%1$d/%2$d</string>
     <string name="phone_data_grant_done">すべて許可済み</string>
-    <string name="phone_data_grant_missing">未許可:%1$s</string>
-    <string name="phone_data_footer">Mika が SMS・通話履歴・連絡先・カレンダー・ヘルスケア・ファイル・位置情報・使用時間・設定を直接読み書きできます。権限は内蔵ヘルパーが一度だけ付与します。権限がなくても Mika は各アプリの画面を操作して作業を続けます。</string>
+    <string name="phone_data_grant_missing">未許可：%1$s</string>
+    <string name="phone_data_footer">許可すると Mika はこれらのデータを直接読み書きします。許可しなくても各アプリの画面を通して作業します。</string>
+    <string name="phone_data_access_sms">SMS</string>
+    <string name="phone_data_access_calllog">通話履歴</string>
+    <string name="phone_data_access_contacts">連絡先</string>
+    <string name="phone_data_access_calendar">カレンダー</string>
+    <string name="phone_data_access_media">写真とファイル</string>
+    <string name="phone_data_access_location">位置情報</string>
+    <string name="phone_data_access_usage">使用時間</string>
+    <string name="phone_data_access_apps">インストール済みアプリ</string>
+    <string name="phone_data_access_phone">電話の状態</string>
+    <string name="phone_data_access_settings">システム設定</string>
+    <string name="phone_data_access_health">ヘルスケア</string>
+    <string name="phone_data_list_separator">"、"</string>
 </resources>

@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">Open Shizuku</string>
     <string name="phone_shizuku_guide">How to start Shizuku</string>
     <string name="phone_shizuku_footer">Mika never starts Shizuku itself. If your device only offers Wireless debugging to start Shizuku, enable Wireless debugging only while starting Shizuku.</string>
-    <string name="phone_transport_title">Shell transport</string>
-    <string name="phone_transport_sub">Auto tries Shizuku first when ready, then falls back to Wireless debugging. Choosing Shizuku never uses Wireless debugging.</string>
+    <string name="phone_transport_title">Connection method</string>
+    <string name="phone_transport_sub">Auto: uses Shizuku when it\'s ready, otherwise Wireless debugging</string>
     <string name="phone_transport_auto">Auto</string>
     <string name="phone_transport_wireless">Wireless debugging</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">When asked, tap “Allow” and tick “Always allow on this network”</string>
     <string name="phone_trouble_wireless_wifi">No internet needed, just Wi-Fi</string>
     <string name="phone_success_sub">Mika can now use apps for you</string>
+    <string name="phone_ops_group_during">While working</string>
+    <string name="phone_ops_group_connection">Connection</string>
+    <string name="phone_via_usb">USB debugging</string>
 </resources>

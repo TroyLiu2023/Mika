@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">Abrir Shizuku</string>
     <string name="phone_shizuku_guide">Cómo iniciar Shizuku</string>
     <string name="phone_shizuku_footer">Mika nunca inicia Shizuku por sí mismo. Si tu dispositivo solo ofrece depuración inalámbrica para iniciar Shizuku, activa la depuración inalámbrica únicamente mientras inicias Shizuku.</string>
-    <string name="phone_transport_title">Transporte de shell</string>
-    <string name="phone_transport_sub">Auto prueba primero con Shizuku cuando está listo y luego recurre a la depuración inalámbrica. Elegir Shizuku nunca usa la depuración inalámbrica.</string>
+    <string name="phone_transport_title">Método de conexión</string>
+    <string name="phone_transport_sub">Automático: usa Shizuku cuando está listo; si no, la depuración inalámbrica</string>
     <string name="phone_transport_auto">Automático</string>
     <string name="phone_transport_wireless">Depuración inalámbrica</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">Cuando pregunte, elige “Permitir” y marca “Permitir siempre en esta red”</string>
     <string name="phone_trouble_wireless_wifi">No hace falta internet, solo Wi-Fi</string>
     <string name="phone_success_sub">Mika ya puede usar apps por ti</string>
+    <string name="phone_ops_group_during">Mientras trabaja</string>
+    <string name="phone_ops_group_connection">Conexión</string>
+    <string name="phone_via_usb">Depuración USB</string>
 </resources>

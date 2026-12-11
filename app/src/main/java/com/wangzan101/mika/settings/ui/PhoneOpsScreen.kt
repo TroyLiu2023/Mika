@@ -7,7 +7,6 @@ import com.wangzan101.mika.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.wangzan101.mika.core.device.shell.HelperRestart
 import com.wangzan101.mika.core.device.shell.ShellTransport
 import com.wangzan101.mika.ui.components.SelectChip
 import com.wangzan101.mika.ui.components.MikaDialog
@@ -68,7 +68,10 @@ fun PhoneOpsScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onRefreshShizuku() }
     val check = Prerequisites.check(status, hasMainModel = true)
     var confirmUnpair by remember { mutableStateOf(false) }
+    // 从上往下:能不能用(状态)→ 能多做什么(手机数据)→ 做事时怎么做(操作时)→ 怎么连上的(连接,平时不用看)
     PageScaffold(stringResource(R.string.settings_phone_ops), onBack) {
+        val modern = status.sdkInt >= Prerequisites.MIN_SDK
+        val shizuku = status.shizuku
         GroupLabel(stringResource(R.string.settings_status))
         GroupCard {
             val (a11yText, a11yTone) = StatusCopy.accessibilityValue(status.accessibility)
@@ -78,120 +81,41 @@ fun PhoneOpsScreen(
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.ACCESSIBILITY),
             ) { RowValue(a11yText, a11yTone) }
             // 安卓 12 以下手机功能不可用,不列这一行(系统版本那一行已说明)
-            if (status.sdkInt >= Prerequisites.MIN_SDK) {
+            if (modern) {
                 val helper = status.builtinShell
                 val (hText, hTone) = PhoneSetupCopy.statusValue(helper)
                 val reconnect = PhoneSetupCopy.canReconnect(helper)
+                // 连上了顺带写经哪条路连的;App 别处都叫它「内置助手」,不和页面标题「手机操作」撞名
+                val via = if (helper == BuiltinShellStatus.Running) helperChannel(status) else null
                 ListRow(
-                    MikaIcons.Link, PhoneSetupCopy.ROW_TITLE,
+                    MikaIcons.Link, stringResource(R.string.selfcheck_check_helper),
                     // 右边的值已说明状态;只有连不上时才在下面说原因
                     if (reconnect && helper is BuiltinShellStatus.Failed) PhoneSetupCopy.failure(helper.reason).title else null,
                     onClick = { onProblem(Problem.PhoneHelper(helper)) },
-                ) { if (reconnect) RowValue(PhoneSetupCopy.RECONNECT, ValueTone.Link) else RowValue(hText, hTone) }
-                val shizuku = status.shizuku
-                val shizukuValue = stringResource(
-                    when {
-                        !shizuku.installed -> R.string.phone_shizuku_not_installed
-                        !shizuku.running -> R.string.phone_shizuku_not_running
-                        !shizuku.permissionGranted -> R.string.phone_shizuku_perm_needed
-                        else -> R.string.phone_shizuku_ready
-                    }
-                )
-                val shizukuTone = when {
-                    shizuku.ready -> ValueTone.Ok
-                    !shizuku.permissionGranted && shizuku.running -> ValueTone.Bad
-                    status.shellTransport == ShellTransport.Shizuku -> ValueTone.Bad
-                    else -> ValueTone.Plain
+                ) {
+                    if (reconnect) RowValue(PhoneSetupCopy.RECONNECT, ValueTone.Link)
+                    else RowValue(if (via != null) "$hText · $via" else hText, hTone)
                 }
-                val shizukuTileTone = when (shizukuTone) {
-                    ValueTone.Ok -> TileTone.Ok
-                    ValueTone.Bad -> TileTone.Bad
-                    ValueTone.Warn -> TileTone.Warn
-                    else -> TileTone.Neutral
-                }
-                ListRow(
-                    MikaIcons.Shield,
-                    stringResource(R.string.phone_shizuku_group),
-                    subtitle = shizukuValue,
-                    tone = shizukuTileTone,
-                    onClick = if (shizuku.installed || shizuku.running) onGrantShizuku else onOpenShizukuGuide,
-                    modifier = Modifier.testTag("phone-shizuku-status").focusHighlightTarget(SettingsFocusKey.SHIZUKU),
-                ) { RowChevron() }
             }
-            val tooOld = status.sdkInt < Prerequisites.MIN_SDK
+            // 系统版本只在有话要说时出现:太旧用不了,或切 App 时可能抢焦点
+            val tooOld = !modern
             val focusWarning = Problem.FocusMayLeak in check.problems
-            ListRow(
-                MikaIcons.Phone, stringResource(R.string.settings_system_version),
-                when {
-                    tooOld -> stringResource(R.string.settings_android, androidRelease)
-                    focusWarning -> stringResource(R.string.settings_android_focus, androidRelease)
-                    else -> null
-                },
-                onClick = when {
-                    tooOld -> ({ onProblem(Problem.SystemTooOld) })
-                    focusWarning -> ({ onProblem(Problem.FocusMayLeak) })
-                    else -> null
-                },
-            ) {
-                when {
-                    tooOld -> RowValue(stringResource(R.string.pill_unsupported), ValueTone.Bad)
-                    focusWarning -> RowValue(stringResource(R.string.pill_available), ValueTone.Plain)
-                    else -> RowValue(stringResource(R.string.settings_android, androidRelease))
+            if (tooOld || focusWarning) {
+                ListRow(
+                    MikaIcons.Phone, stringResource(R.string.settings_system_version),
+                    stringResource(if (tooOld) R.string.settings_android else R.string.settings_android_focus, androidRelease),
+                    onClick = { onProblem(if (tooOld) Problem.SystemTooOld else Problem.FocusMayLeak) },
+                ) {
+                    if (tooOld) RowValue(stringResource(R.string.pill_unsupported), ValueTone.Bad)
+                    else RowValue(stringResource(R.string.pill_available), ValueTone.Plain)
                 }
             }
         }
-        if (status.sdkInt >= Prerequisites.MIN_SDK) {
-            GroupLabel(stringResource(R.string.phone_transport_title))
-            GroupCard(note = stringResource(R.string.phone_transport_sub)) {
-                Box(Modifier.fillMaxWidth().focusHighlightTarget(SettingsFocusKey.SHELL_TRANSPORT)) {
-                    // 固定三选一,和其它页面一样用分段控件
-                    val options = listOf(
-                        ShellTransport.Auto to stringResource(R.string.phone_transport_auto),
-                        ShellTransport.WirelessDebugging to stringResource(R.string.phone_transport_wireless),
-                        ShellTransport.Shizuku to stringResource(R.string.phone_transport_shizuku),
-                    )
-                    SegmentedControl(
-                        options.map { it.second },
-                        options.indexOfFirst { it.first == status.shellTransport },
-                        { onSelectTransport(options[it].first) },
-                        Modifier.padding(12.dp),
-                        tags = options.map { "phone-transport-${it.first.name}" },
-                    )
-                }
-            }
-
-            val shizuku = status.shizuku
-            val permNeeded = shizuku.running && !shizuku.permissionGranted
-            GroupLabel(stringResource(R.string.phone_shizuku_group))
-            GroupCard(note = stringResource(R.string.phone_shizuku_footer)) {
-                val actionTitle = stringResource(
-                    if (permNeeded) R.string.phone_shizuku_grant
-                    else R.string.phone_shizuku_open_app
-                )
-                ListRow(
-                    MikaIcons.Shield,
-                    actionTitle,
-                    // Surface the status text as subtitle when permission is needed so
-                    // the user immediately understands why the row is highlighted red.
-                    subtitle = if (permNeeded) stringResource(R.string.phone_shizuku_perm_needed) else null,
-                    first = true,
-                    tone = if (permNeeded) TileTone.Bad else TileTone.Neutral,
-                    onClick = if (shizuku.installed || shizuku.running) onGrantShizuku else onOpenShizukuGuide,
-                    modifier = Modifier.testTag("phone-shizuku-action"),
-                ) { RowChevron() }
-                if (!shizuku.installed || !shizuku.running) {
-                    ListRow(
-                        MikaIcons.Book,
-                        stringResource(R.string.phone_shizuku_guide),
-                        onClick = onOpenShizukuGuide,
-                        modifier = Modifier.testTag("phone-shizuku-guide"),
-                    ) { RowChevron() }
-                }
-            }
-
+        if (modern) {
             PhoneDataSection()
 
             onSplashSkip?.let { change ->
+                GroupLabel(stringResource(R.string.phone_ops_group_during))
                 GroupCard {
                     val label = stringResource(R.string.settings_splash_skip)
                     ListRow(
@@ -203,9 +127,49 @@ fun PhoneOpsScreen(
                 }
             }
 
-            GroupLabel(stringResource(R.string.phone_channel))
+            // 连接:怎么连上的、出了岔子怎么重连,都在这一组;Shizuku 只在这里出现一行
+            GroupLabel(stringResource(R.string.phone_ops_group_connection))
             GroupCard {
-                ListRow(MikaIcons.Link, PhoneSetupCopy.REPAIR, first = true, onClick = onRepair) {
+                Column(Modifier.fillMaxWidth().focusHighlightTarget(SettingsFocusKey.SHELL_TRANSPORT)) {
+                    ListRow(MikaIcons.Route, stringResource(R.string.phone_transport_title), stringResource(R.string.phone_transport_sub), first = true)
+                    // 固定三选一,和其它页面一样用分段控件
+                    val options = listOf(
+                        ShellTransport.Auto to stringResource(R.string.phone_transport_auto),
+                        ShellTransport.WirelessDebugging to stringResource(R.string.phone_transport_wireless),
+                        ShellTransport.Shizuku to stringResource(R.string.phone_transport_shizuku),
+                    )
+                    SegmentedControl(
+                        options.map { it.second },
+                        options.indexOfFirst { it.first == status.shellTransport },
+                        { onSelectTransport(options[it].first) },
+                        Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                        tags = options.map { "phone-transport-${it.first.name}" },
+                    )
+                }
+                // 装了或者选了 Shizuku 才有这一行;点了:要授权就授权、装了就打开它、没装就看教程
+                val chosen = status.shellTransport == ShellTransport.Shizuku
+                if (shizuku.installed || shizuku.running || chosen) {
+                    val shizukuValue = stringResource(
+                        when {
+                            !shizuku.installed -> R.string.phone_shizuku_not_installed
+                            !shizuku.running -> R.string.phone_shizuku_not_running
+                            !shizuku.permissionGranted -> R.string.phone_shizuku_perm_needed
+                            else -> R.string.phone_shizuku_ready
+                        }
+                    )
+                    // 选了 Shizuku 它却没就绪,才算出了问题
+                    val bad = !shizuku.ready && (chosen || (shizuku.running && !shizuku.permissionGranted))
+                    ListRow(
+                        MikaIcons.Shield,
+                        stringResource(R.string.phone_shizuku_group),
+                        // 状态写在标题下面(「已安装 · 未运行」放右边会被截断);选了它却没就绪时再说一句 Mika 不会替你启动它
+                        subtitle = if (chosen && !shizuku.ready) shizukuValue + "\n" + stringResource(R.string.phone_shizuku_footer) else shizukuValue,
+                        tone = if (shizuku.ready) TileTone.Ok else if (bad) TileTone.Bad else TileTone.Neutral,
+                        onClick = if (shizuku.installed || shizuku.running) onGrantShizuku else onOpenShizukuGuide,
+                        modifier = Modifier.testTag("phone-shizuku-status").focusHighlightTarget(SettingsFocusKey.SHIZUKU),
+                    ) { RowChevron() }
+                }
+                ListRow(MikaIcons.Link, PhoneSetupCopy.REPAIR, onClick = onRepair) {
                     RowChevron()
                 }
                 val paired = status.wirelessPaired ?: (status.builtinShell != BuiltinShellStatus.NotPaired)
@@ -237,3 +201,12 @@ fun PhoneOpsScreen(
 }
 
 // ---------- 通知 ----------
+
+/** 内置助手此刻经哪条路连着:Shizuku 就绪且没限定只用无线调试时走它,否则看它是怎么起的;说不准就不写。 */
+@Composable
+private fun helperChannel(status: SystemStatus): String? = when {
+    status.shizuku.ready && status.shellTransport != ShellTransport.WirelessDebugging -> stringResource(R.string.phone_transport_shizuku)
+    status.helperRestart == HelperRestart.Wireless -> stringResource(R.string.phone_transport_wireless)
+    status.helperRestart == HelperRestart.UsbCommand || status.helperRestart == HelperRestart.LocalPort -> stringResource(R.string.phone_via_usb)
+    else -> null
+}

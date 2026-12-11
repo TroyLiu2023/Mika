@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">باز کردن Shizuku</string>
     <string name="phone_shizuku_guide">نحوه شروع Shizuku</string>
     <string name="phone_shizuku_footer">Mika هرگز خودش Shizuku را شروع نمی‌کند. اگر دستگاه شما برای شروع Shizuku فقط اشکال‌زدایی بی‌سیم ارائه می‌دهد، اشکال‌زدایی بی‌سیم را فقط هنگام شروع Shizuku فعال کنید.</string>
-    <string name="phone_transport_title">انتقال Shell</string>
-    <string name="phone_transport_sub">حالت خودکار ابتدا Shizuku را وقتی آماده است امتحان می‌کند، سپس به اشکال‌زدایی بی‌سیم برمی‌گردد. انتخاب Shizuku هرگز از اشکال‌زدایی بی‌سیم استفاده نمی‌کند.</string>
+    <string name="phone_transport_title">روش اتصال</string>
+    <string name="phone_transport_sub">خودکار: وقتی Shizuku آماده است از آن استفاده می‌کند، وگرنه از اشکال‌زدایی بی‌سیم</string>
     <string name="phone_transport_auto">خودکار</string>
     <string name="phone_transport_wireless">اشکال‌زدایی بی‌سیم</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">هنگام درخواست «اجازه» را انتخاب و «همیشه در این شبکه مجاز باشد» را علامت بزنید</string>
     <string name="phone_trouble_wireless_wifi">اینترنت لازم نیست، فقط Wi-Fi</string>
     <string name="phone_success_sub">میکا اکنون می‌تواند برایتان با برنامه‌ها کار کند</string>
+    <string name="phone_ops_group_during">هنگام کار</string>
+    <string name="phone_ops_group_connection">اتصال</string>
+    <string name="phone_via_usb">اشکال‌زدایی USB</string>
 </resources>

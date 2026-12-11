@@ -260,14 +260,14 @@ Good to know:
 
 If Shizuku is already installed and running on your phone, you can use it to start the same built-in helper, with no pairing and no computer. In Settings › Phone control:
 
-1. Under "Shell transport", pick "Shizuku" or "Auto". "Auto" uses Shizuku when it's ready and falls back to Wireless debugging otherwise; "Shizuku" never uses Wireless debugging.
-2. In the "Shizuku" group, tap "Grant Shizuku permission" and allow Mika in Shizuku's prompt. When it shows "Running · Permission granted", you're done. If Shizuku isn't installed or running yet, tap "Open Shizuku" or "How to start Shizuku".
+1. In the "Connection" group at the bottom, under "Connection method", pick "Shizuku" or "Auto". "Auto" uses Shizuku when it's ready and falls back to Wireless debugging otherwise; "Shizuku" never uses Wireless debugging.
+2. Tap the "Shizuku" row in the same group and allow Mika in Shizuku's prompt. When it shows "Running · Permission granted", you're done. If Shizuku isn't running yet, tapping the row opens Shizuku; if it isn't installed, it opens the install and start guide.
 
 Good to know:
 
 - Started with Shizuku, phone control works on Wi-Fi or mobile data and doesn't need Wireless debugging.
 - **Mika never starts Shizuku itself.** After a phone restart, open Shizuku and start it first; Mika then reconnects by itself. If your phone can only start Shizuku with Wireless debugging, turn Wireless debugging on just while starting Shizuku.
-- If you see "Shizuku isn’t installed", "Shizuku is not running" or "Shizuku permission needed", follow the hint, or switch "Shell transport" back to "Wireless debugging".
+- If you see "Shizuku isn’t installed", "Shizuku is not running" or "Shizuku permission needed", follow the hint, or switch "Connection method" back to "Wireless debugging".
 
 ---
 

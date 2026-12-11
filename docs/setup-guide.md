@@ -260,14 +260,14 @@ adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/
 
 手机上已经装好并运行着 Shizuku 时，可以用它启动同一个内置助手，不用配对、不用电脑。在 设置 › 手机操作 里：
 
-1. 「Shell 传输」选「Shizuku」或「自动」。「自动」在 Shizuku 就绪时优先用它，否则回退到无线调试；选「Shizuku」时不会用无线调试。
-2. 在「Shizuku」一组里点「给 Shizuku 授权」，在 Shizuku 的弹框里允许 Mika。状态显示「运行中 · 已授权」就好了。还没装或没运行时，点「打开 Shizuku」或「如何启动 Shizuku」。
+1. 最下面「连接」组的「连接方式」选「Shizuku」或「自动」。「自动」在 Shizuku 就绪时优先用它，否则回退到无线调试；选「Shizuku」时不会用无线调试。
+2. 点同一组里的「Shizuku」一行，在 Shizuku 的弹框里允许 Mika，右边显示「运行中 · 已授权」就好了。还没运行时点它会打开 Shizuku，还没装时点它会打开安装和启动教程。
 
 要知道的几点：
 
 - 用 Shizuku 启动后，Wi-Fi 或移动数据下都能用，不需要无线调试。
 - **Mika 不会自己启动 Shizuku。** 手机重启后请先打开 Shizuku 把它启动，Mika 会自己重新连上。如果你的手机启动 Shizuku 只能用无线调试，只在启动 Shizuku 时开一下无线调试就行。
-- 提示「未安装 Shizuku」「Shizuku 未运行」「需要 Shizuku 授权」时，按提示处理，或者把「Shell 传输」改回「无线调试」。
+- 提示「未安装 Shizuku」「Shizuku 未运行」「需要 Shizuku 授权」时，按提示处理，或者把「连接方式」改回「无线调试」。
 
 ---
 

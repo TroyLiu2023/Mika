@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">فتح Shizuku</string>
     <string name="phone_shizuku_guide">كيفية بدء Shizuku</string>
     <string name="phone_shizuku_footer">لا يبدأ Mika تشغيل Shizuku بنفسه أبدًا. إذا كان جهازك يوفر التصحيح اللاسلكي فقط لبدء Shizuku، ففعّل التصحيح اللاسلكي أثناء بدء Shizuku فقط.</string>
-    <string name="phone_transport_title">وسيلة نقل Shell</string>
-    <string name="phone_transport_sub">يحاول «تلقائي» استخدام Shizuku أولًا عندما يكون جاهزًا، ثم ينتقل إلى التصحيح اللاسلكي. اختيار Shizuku لا يستخدم التصحيح اللاسلكي أبدًا.</string>
+    <string name="phone_transport_title">طريقة الاتصال</string>
+    <string name="phone_transport_sub">تلقائي: يستخدم Shizuku عندما يكون جاهزًا، وإلا التصحيح اللاسلكي</string>
     <string name="phone_transport_auto">تلقائي</string>
     <string name="phone_transport_wireless">التصحيح اللاسلكي</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">عند السؤال، اختر «Allow» وحدد «Always allow on this network»</string>
     <string name="phone_trouble_wireless_wifi">لا حاجة إلى الإنترنت، يكفي Wi-Fi</string>
     <string name="phone_success_sub">يمكن لـ Mika الآن استخدام التطبيقات نيابةً عنك</string>
+    <string name="phone_ops_group_during">أثناء العمل</string>
+    <string name="phone_ops_group_connection">الاتصال</string>
+    <string name="phone_via_usb">تصحيح USB</string>
 </resources>

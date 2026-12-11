@@ -39,7 +39,7 @@ fun PhoneDataSection() {
         ListRow(
             MikaIcons.Shield,
             stringResource(R.string.phone_data_grant),
-            subtitle = if (missing.isEmpty()) null else stringResource(R.string.phone_data_grant_missing, missing.joinToString(", ")),
+            subtitle = if (missing.isEmpty()) null else stringResource(R.string.phone_data_grant_missing, missing.map { accessName(it) }.joinToString(stringResource(R.string.phone_data_list_separator))),
             first = true,
             tone = if (missing.isEmpty()) TileTone.Ok else TileTone.Warn,
             onClick = if (busy) null else ({
@@ -59,4 +59,21 @@ fun PhoneDataSection() {
             )
         }
     }
+}
+
+/** 一组手机数据给用户看的名字;[key] 是内部的组名(`Access.name`),不直接显示。认不出的新组退回组名。 */
+@Composable
+private fun accessName(key: String): String = when (key) {
+    "Sms" -> stringResource(R.string.phone_data_access_sms)
+    "CallLog" -> stringResource(R.string.phone_data_access_calllog)
+    "Contacts" -> stringResource(R.string.phone_data_access_contacts)
+    "Calendar" -> stringResource(R.string.phone_data_access_calendar)
+    "Media" -> stringResource(R.string.phone_data_access_media)
+    "Location" -> stringResource(R.string.phone_data_access_location)
+    "Usage" -> stringResource(R.string.phone_data_access_usage)
+    "Apps" -> stringResource(R.string.phone_data_access_apps)
+    "Phone" -> stringResource(R.string.phone_data_access_phone)
+    "Settings" -> stringResource(R.string.phone_data_access_settings)
+    "Health" -> stringResource(R.string.phone_data_access_health)
+    else -> key
 }

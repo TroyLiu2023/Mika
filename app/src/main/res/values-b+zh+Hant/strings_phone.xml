@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">開啟 Shizuku</string>
     <string name="phone_shizuku_guide">如何啟動 Shizuku</string>
     <string name="phone_shizuku_footer">Mika 不會自行啟動 Shizuku。如果你的裝置啟動 Shizuku 只能用無線偵錯，請僅在啟動 Shizuku 期間開啟無線偵錯。</string>
-    <string name="phone_transport_title">Shell 傳輸</string>
-    <string name="phone_transport_sub">自動模式在 Shizuku 就緒時優先用它，否則回退到無線偵錯。選擇 Shizuku 時不會使用無線偵錯。</string>
+    <string name="phone_transport_title">連線方式</string>
+    <string name="phone_transport_sub">自動：Shizuku 就緒時用它，否則用無線偵錯</string>
     <string name="phone_transport_auto">自動</string>
     <string name="phone_transport_wireless">無線偵錯</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">問是否允許時選「允許」，勾上「始終允許使用此網路」</string>
     <string name="phone_trouble_wireless_wifi">不需要能上網，連著 Wi-Fi 就行</string>
     <string name="phone_success_sub">Mika 可以替你操作 App 了</string>
+    <string name="phone_ops_group_during">操作時</string>
+    <string name="phone_ops_group_connection">連線</string>
+    <string name="phone_via_usb">USB 偵錯</string>
 </resources>

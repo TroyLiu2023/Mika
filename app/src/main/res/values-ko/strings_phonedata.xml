@@ -2,8 +2,20 @@
 <resources>
     <string name="phone_data_group">휴대폰 데이터</string>
     <string name="phone_data_grant">한 번에 모두 허용</string>
-    <string name="phone_data_grant_sub">데이터 그룹 %2$d개 중 %1$d개 준비됨</string>
+    <string name="phone_data_grant_sub">%1$d/%2$d</string>
     <string name="phone_data_grant_done">모두 허용됨</string>
-    <string name="phone_data_grant_missing">허용 안 됨: %1$s</string>
-    <string name="phone_data_footer">Mika가 문자, 통화 기록, 연락처, 캘린더, 건강, 파일, 위치, 사용 시간, 설정을 직접 읽고 바꿀 수 있습니다. 내장 도우미가 권한을 한 번에 부여하며, 권한이 없어도 Mika는 앱 화면을 통해 계속 작업합니다.</string>
+    <string name="phone_data_grant_missing">권한 없음: %1$s</string>
+    <string name="phone_data_footer">권한을 주면 Mika가 이 데이터를 바로 읽고 바꿉니다. 권한이 없어도 각 앱 화면을 통해 처리합니다.</string>
+    <string name="phone_data_access_sms">문자</string>
+    <string name="phone_data_access_calllog">통화 기록</string>
+    <string name="phone_data_access_contacts">연락처</string>
+    <string name="phone_data_access_calendar">캘린더</string>
+    <string name="phone_data_access_media">사진 및 파일</string>
+    <string name="phone_data_access_location">위치</string>
+    <string name="phone_data_access_usage">사용 시간</string>
+    <string name="phone_data_access_apps">설치된 앱</string>
+    <string name="phone_data_access_phone">전화 상태</string>
+    <string name="phone_data_access_settings">시스템 설정</string>
+    <string name="phone_data_access_health">건강</string>
+    <string name="phone_data_list_separator">", "</string>
 </resources>

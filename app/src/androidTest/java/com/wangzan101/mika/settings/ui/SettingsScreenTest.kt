@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -612,26 +613,25 @@ class SettingsScreenTest {
                 onRefreshShizuku = { refreshes++ },
             )
         }
-        compose.onNodeWithTag("phone-shizuku-status").assertExists()
-        compose.onNodeWithText("Not installed").assertExists()
-        compose.onNodeWithTag("phone-shizuku-guide").performScrollTo().performClick()
-        assertEquals(1, guides)
+        // 没装也没选 Shizuku:整页不出现它那一行
+        compose.onNodeWithTag("phone-shizuku-status").assertDoesNotExist()
 
         compose.onNodeWithTag("phone-transport-Shizuku").performScrollTo().performClick()
         assertEquals(ShellTransport.Shizuku, selectedTransport)
+        compose.onNodeWithText("Not installed", substring = true).assertExists()
+        compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
+        assertEquals(1, guides)
 
         statusState = statusState.copy(
             shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false),
         )
-        compose.onNodeWithText("Installed · Not running").assertExists()
-        compose.onNodeWithTag("phone-shizuku-guide").performScrollTo().assertExists()
+        compose.onNodeWithText("Installed · Not running", substring = true).assertExists()
 
         statusState = statusState.copy(
             shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = false),
         )
-        compose.onNodeWithText("Running · Permission needed").assertExists()
-        compose.onNodeWithTag("phone-shizuku-guide").assertDoesNotExist()
-        compose.onNodeWithTag("phone-shizuku-action").performScrollTo().performClick()
+        compose.onNodeWithText("Running · Permission needed", substring = true).assertExists()
+        compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
         assertEquals(1, grants)
 
         statusState = statusState.copy(
@@ -641,24 +641,24 @@ class SettingsScreenTest {
         assertTrue(refreshes >= 1)
     }
 
-    /** 手机操作:术语副标题、修复连接的目录说明删掉,系统版本用版本号替代「满足」,危险后果说明保留。 */
+    /** 手机操作:术语副标题、修复连接的目录说明删掉;系统版本没问题时不占一行。 */
     @Test
     fun phoneOpsOmitsRedundantSubtitles() {
         compose.setContent { PhoneOpsScreen(ready, "14", onProblem = {}, onRepair = {}, onUnpair = {}, onBack = {}) }
         compose.onAllNodesWithText("读取和操作", substring = true).assertCountEquals(0)
         compose.onAllNodesWithText("换了手机设置", substring = true).assertCountEquals(0)
         compose.onAllNodesWithText("满足").assertCountEquals(0)
-        compose.onNodeWithText("安卓 14").assertIsDisplayed()
+        compose.onAllNodesWithText("安卓 14").assertCountEquals(0)
     }
 
-    /** Shizuku 就绪时诊断读盘隐藏,未就绪时仍出现。 */
+    /** Shizuku 整页只有连接里的一行:装了才出现,没装也没选它就不出现。 */
     @Test
-    fun phoneOpsShizukuReadyHidesDiagnostic() {
-        var status by mutableStateOf(ready.copy(shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = true)))
+    fun phoneOpsShowsShizukuOnlyWhenInstalledOrChosen() {
+        var status by mutableStateOf(ready.copy(shellTransport = ShellTransport.Auto, shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false)))
         compose.setContent { PhoneOpsScreen(status, "14", onProblem = {}, onRepair = {}, onUnpair = {}, onBack = {}) }
-        compose.onAllNodesWithText("已安装", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithTag("phone-shizuku-status").assertCountEquals(1)
         status = status.copy(shizuku = ShizukuPlatformState(installed = false, running = false, permissionGranted = false))
-        compose.onAllNodesWithText("已安装", substring = true).assertCountEquals(1)
+        compose.onAllNodesWithTag("phone-shizuku-status").assertCountEquals(0)
     }
 
     /** 任务运行:直白开关与费用说明的副标题删掉;4 个上限值仍显示(移到行尾)。 */

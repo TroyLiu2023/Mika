@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">Shizuku\'yu aç</string>
     <string name="phone_shizuku_guide">Shizuku nasıl başlatılır</string>
     <string name="phone_shizuku_footer">Mika, Shizuku\'yu asla kendisi başlatmaz. Cihazınız Shizuku\'yu başlatmak için yalnızca kablosuz hata ayıklama sunuyorsa, kablosuz hata ayıklamayı yalnızca Shizuku\'yu başlatırken etkinleştirin.</string>
-    <string name="phone_transport_title">Shell taşıma</string>
-    <string name="phone_transport_sub">Otomatik, hazır olduğunda önce Shizuku\'yu dener, sonra kablosuz hata ayıklamaya döner. Shizuku seçildiğinde kablosuz hata ayıklama asla kullanılmaz.</string>
+    <string name="phone_transport_title">Bağlantı yöntemi</string>
+    <string name="phone_transport_sub">Otomatik: Shizuku hazırsa onu, değilse Kablosuz hata ayıklamayı kullanır</string>
     <string name="phone_transport_auto">Otomatik</string>
     <string name="phone_transport_wireless">Kablosuz hata ayıklama</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">Sorulduğunda “İzin ver”i seçin ve “Bu ağda her zaman izin ver”i işaretleyin</string>
     <string name="phone_trouble_wireless_wifi">İnternet gerekmez, Wi-Fi yeterli</string>
     <string name="phone_success_sub">Mika artık uygulamaları sizin için kullanabilir</string>
+    <string name="phone_ops_group_during">Çalışırken</string>
+    <string name="phone_ops_group_connection">Bağlantı</string>
+    <string name="phone_via_usb">USB hata ayıklama</string>
 </resources>

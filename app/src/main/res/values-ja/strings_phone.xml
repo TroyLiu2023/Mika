@@ -207,8 +207,8 @@
     <string name="phone_shizuku_open_app">Shizuku を開く</string>
     <string name="phone_shizuku_guide">Shizuku の起動方法</string>
     <string name="phone_shizuku_footer">Mika が Shizuku を自動起動することはありません。この端末で Shizuku の起動方法がワイヤレスデバッグのみの場合、Shizuku 起動中だけワイヤレスデバッグを有効にしてください。</string>
-    <string name="phone_transport_title">Shell トランスポート</string>
-    <string name="phone_transport_sub">自動は Shizuku が使えるときは優先し、なければワイヤレスデバッグに戻ります。Shizuku を選ぶとワイヤレスデバッグは使いません。</string>
+    <string name="phone_transport_title">接続方法</string>
+    <string name="phone_transport_sub">自動：Shizuku が使えるときはそれを、なければワイヤレスデバッグを使います</string>
     <string name="phone_transport_auto">自動</string>
     <string name="phone_transport_wireless">ワイヤレスデバッグ</string>
     <string name="phone_transport_shizuku">Shizuku</string>
@@ -225,4 +225,7 @@
     <string name="phone_trouble_wireless_allow">確認が出たら「許可」を選び、「このネットワークで常に許可」にチェック</string>
     <string name="phone_trouble_wireless_wifi">インターネット接続は不要。Wi-Fi につながっていれば大丈夫です</string>
     <string name="phone_success_sub">Mika がアプリを操作できるようになりました</string>
+    <string name="phone_ops_group_during">操作中</string>
+    <string name="phone_ops_group_connection">接続</string>
+    <string name="phone_via_usb">USB デバッグ</string>
 </resources>

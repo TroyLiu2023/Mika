@@ -475,7 +475,7 @@ fun PhoneSetupContent(
  * 助手本来就是这样起的([HelperRestart.UsbCommand])时,标题说「再运行一次」。
  */
 @Composable
-private fun UsbStartCard(restart: HelperRestart, command: String, onCopy: () -> Unit) {
+internal fun UsbStartCard(restart: HelperRestart, command: String, onCopy: () -> Unit) {
     val c = MikaTheme.colors
     val (title, body) = PhoneSetupCopy.usbCard(restart)
     Column(Modifier.padding(top = 12.dp).fillMaxWidth().background(c.bg, MikaShapes.Chip).padding(12.dp).testTag("setup-usb")) {

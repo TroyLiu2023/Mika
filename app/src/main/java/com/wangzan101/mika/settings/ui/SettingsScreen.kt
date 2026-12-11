@@ -164,6 +164,10 @@ fun SettingsScreen(
     var page by rememberSaveable { mutableStateOf(openPage ?: SettingsPage.Home) }
     // 直接打开的那一页:在它上面返回就离开设置
     var entry by rememberSaveable { mutableStateOf(openPage) }
+    // 设置里跨分支跳到的那页和跳出的那页(见 SettingsJump);存成两个枚举,转屏后还在
+    var jumpFrom by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    var jumpTo by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    fun setJump(v: SettingsJump?) { jumpFrom = v?.from; jumpTo = v?.to }
     // 进子页时当前页离开组合,它自己记的滚动位置随之丢掉;有子页可进的几页在这里记,回来接着刚才的位置
     val pageScrolls = rememberSaveable(saver = PageScrolls.Saver) { PageScrolls() }
     val focusHost = remember { FocusTargetHost() }
@@ -182,7 +186,7 @@ fun SettingsScreen(
 
     fun fix(f: Fix) = when (f) {
         Fix.AddModel -> onOpenModels()
-        Fix.OpenPhoneOps -> { focusHost.clear(); page = SettingsPage.PhoneOps }
+        Fix.OpenPhoneHelper -> { focusHost.clear(); page = SettingsPage.Helper }
         Fix.OpenPause -> { focusHost.clear(); page = SettingsPage.Pause }
         else -> onFix(f)
     }
@@ -268,10 +272,13 @@ fun SettingsScreen(
     // 顶栏返回按钮和系统返回键都回到上一层(见 parent()),不要在子页里另写一份;离开时丢掉还没用掉的定位请求
     val back: () -> Unit = {
         focusHost.clear()
-        when (val to = page.backTo(entry)) {
+        val from = page
+        val jump = jumpFrom?.let { f -> jumpTo?.let { t -> SettingsJump(f, t) } }
+        when (val to = page.backTo(entry, jump)) {
             null -> { entry = null; onBack() }
             else -> page = to
         }
+        if (jump?.to == from) setJump(null)
     }
 
     if (page != SettingsPage.Home) BackHandler { back() }
@@ -391,19 +398,38 @@ fun SettingsScreen(
         SettingsPage.Discord -> com.wangzan101.mika.discord.ui.DiscordSettingsScreen(discord, onBack = back)
         SettingsPage.Slack -> com.wangzan101.mika.slack.ui.SlackSettingsScreen(slack, onBack = back)
         SettingsPage.PhoneOps -> PhoneOpsScreen(
-            status, androidRelease, onProblem,
-            onRepair = { onFix(Fix.RepairPhoneHelper) }, onUnpair = { onFix(Fix.UnpairPhoneHelper) }, onBack = back,
-            onSelectTransport = { shellManager.engine.selectTransport(it) },
-            onGrantShizuku = {
-                if (!shellManager.shizuku.openGrantPermissionOrApp(context)) {
-                    openInBrowser(context, SHIZUKU_SETUP_GUIDE_URL)
-                }
-            },
-            onOpenShizukuGuide = { openInBrowser(context, SHIZUKU_SETUP_GUIDE_URL) },
+            status, androidRelease, onProblem, onBack = back,
+            onOpenHelper = { page = SettingsPage.Helper },
             onRefreshShizuku = { shellManager.refreshShizukuAsync() },
             splashSkip = splashSkip,
             onSplashSkip = { flags.setSplashSkip(it); splashSkip = it },
         )
+        SettingsPage.Helper -> {
+            // 打开这一页时把「用电脑启动」的脚本备好(助手不在时带新口令),和设置向导一样
+            LaunchedEffect(Unit) { shellManager.usbScript.refresh() }
+            val usbCommand = remember { shellManager.usbScript.command() }
+            HelperScreen(
+                status, rootPresent = rootState.suPresent,
+                usbCommand = usbCommand,
+                onCopyUsbCommand = {
+                    context.getSystemService(android.content.ClipboardManager::class.java)
+                        .setPrimaryClip(android.content.ClipData.newPlainText(PhoneSetupCopy.USB_TITLE, usbCommand))
+                    android.widget.Toast.makeText(context, PhoneSetupCopy.USB_COPIED, android.widget.Toast.LENGTH_SHORT).show()
+                },
+                onProblem = onProblem,
+                onRepair = { onFix(Fix.RepairPhoneHelper) }, onUnpair = { onFix(Fix.UnpairPhoneHelper) },
+                onSelectTransport = { shellManager.engine.selectTransport(it) },
+                onGrantShizuku = {
+                    if (!shellManager.shizuku.openGrantPermissionOrApp(context)) {
+                        openInBrowser(context, SHIZUKU_SETUP_GUIDE_URL)
+                    }
+                },
+                onOpenShizukuGuide = { openInBrowser(context, SHIZUKU_SETUP_GUIDE_URL) },
+                onRefreshShizuku = { shellManager.refreshShizukuAsync() },
+                onOpenRoot = { setJump(SettingsJump(SettingsPage.Helper, SettingsPage.Root)); page = SettingsPage.Root },
+                onBack = back,
+            )
+        }
         SettingsPage.Calls -> CallSettingsScreen((context.applicationContext as com.wangzan101.mika.MikaApp).calls, onBack = back, onOpenVoiceCatalog = onOpenVoiceCatalog)
         SettingsPage.Notifications -> NotificationsScreen(status, onFix = ::fix, onBack = back)
         SettingsPage.DuringWork -> DuringWorkScreen(

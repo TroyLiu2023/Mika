@@ -19,6 +19,15 @@ class SettingsNavigationTest {
         assertEquals(SettingsPage.Recommendations, SettingsPage.Workflows.backTo(SettingsPage.Recommendations))
     }
 
+    /** 设置里跨分支跳过去的页(内置助手 › root → 高级 › root),返回回到跳出的那页,不退到 parent 那一支。 */
+    @Test
+    fun aPageJumpedToReturnsToWhereTheJumpStarted() {
+        val jump = SettingsJump(SettingsPage.Helper, SettingsPage.Root)
+        assertEquals(SettingsPage.Helper, SettingsPage.Root.backTo(null, jump))
+        assertEquals(SettingsPage.Advanced, SettingsPage.Root.backTo(null))
+        assertEquals(SettingsPage.PhoneOps, SettingsPage.Helper.backTo(null, jump))
+    }
+
     @Test
     fun subPagesReturnToThePageTheyCameFrom() {
         assertEquals(SettingsPage.Home, SettingsPage.Home.parent())

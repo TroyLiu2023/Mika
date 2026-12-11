@@ -192,21 +192,20 @@ class SettingsScreenTest {
         compose.onNodeWithText("不支持").assertIsDisplayed()
     }
 
+    /** 内置助手页:顶上状态,无线调试一行写配对状态、点了重新配对。 */
     @Test
-    fun phoneOpsPageShowsPermissionRowsAndPairing() {
+    fun helperPageShowsStatusAndRepairsFromWirelessRow() {
         var repaired = 0
         compose.setContent {
-            PhoneOpsScreen(
-                SystemStatus(34, BuiltinShellStatus.WirelessDebuggingOff, AccessibilityState.On, notificationsAllowed = true),
-                "14", onProblem = {}, onRepair = { repaired++ }, onUnpair = {}, onBack = {},
+            HelperScreen(
+                SystemStatus(34, BuiltinShellStatus.WirelessDebuggingOff, AccessibilityState.On, notificationsAllowed = true), rootPresent = false, usbCommand = "", onCopyUsbCommand = {},
+                onProblem = {}, onRepair = { repaired++ }, onUnpair = {},
+                onSelectTransport = {}, onGrantShizuku = {}, onOpenShizukuGuide = {}, onRefreshShizuku = {}, onOpenRoot = {}, onBack = {},
             )
         }
-        compose.onNodeWithText("无障碍服务").assertIsDisplayed()
-        compose.onNodeWithText("已开启").assertIsDisplayed()
-        compose.onNodeWithText("无线调试已关").assertIsDisplayed()
-        compose.onNodeWithText("安卓 14").assertIsDisplayed()
-        compose.onNodeWithText(PhoneSetupCopy.usageNote(HelperRestart.None)).performScrollTo().assertExists()
-        compose.onNodeWithText(PhoneSetupCopy.REPAIR).performScrollTo().performClick()
+        compose.onNodeWithTag("helper-status").assertIsDisplayed()
+        compose.onAllNodesWithText("无线调试已关").assertCountEquals(1)
+        compose.onNodeWithTag("phone-wireless").performScrollTo().performClick()
         assertEquals(1, repaired)
     }
 
@@ -253,8 +252,14 @@ class SettingsScreenTest {
     @Test
     fun unpairAsksFirst() {
         var unpaired = 0
-        compose.setContent { PhoneOpsScreen(ready, "14", onProblem = {}, onRepair = {}, onUnpair = { unpaired++ }, onBack = {}) }
-        compose.onNodeWithText(PhoneSetupCopy.UNPAIR).performScrollTo().performClick()
+        compose.setContent {
+            HelperScreen(
+                ready, rootPresent = false, usbCommand = "", onCopyUsbCommand = {},
+                onProblem = {}, onRepair = {}, onUnpair = { unpaired++ },
+                onSelectTransport = {}, onGrantShizuku = {}, onOpenShizukuGuide = {}, onRefreshShizuku = {}, onOpenRoot = {}, onBack = {},
+            )
+        }
+        compose.onNodeWithTag("helper-unpair").performScrollTo().performClick()
         assertEquals(0, unpaired)
         compose.clickInDialog(PhoneSetupCopy.UNPAIR_CONFIRM)
         assertEquals(1, unpaired)
@@ -586,8 +591,9 @@ class SettingsScreenTest {
         assertEquals(1, all)
     }
 
+    /** 内置助手页的 Shizuku:状态一行点了按情况授权或看教程;装了才有开关,「优先用」对应自动/无线调试,开着时才有「不打开无线调试」;root 常驻。 */
     @Test
-    fun phoneOpsPageShowsShizukuStatusTransportChipsAndGuide() {
+    fun helperPageShizukuSwitchesMapToTransport() {
         var statusState by mutableStateOf(
             ready.copy(
                 shellTransport = ShellTransport.Auto,
@@ -600,65 +606,65 @@ class SettingsScreenTest {
         var guides = 0
         var refreshes = 0
         compose.setContent {
-            PhoneOpsScreen(
-                status = statusState,
-                androidRelease = "14",
-                onProblem = {},
-                onRepair = {},
-                onUnpair = {},
-                onBack = {},
+            HelperScreen(
+                status = statusState, rootPresent = false, usbCommand = "adb shell sh /x", onCopyUsbCommand = {},
+                onProblem = {}, onRepair = {}, onUnpair = {},
                 onSelectTransport = { selectedTransport = it; statusState = statusState.copy(shellTransport = it) },
                 onGrantShizuku = { grants++ },
                 onOpenShizukuGuide = { guides++ },
                 onRefreshShizuku = { refreshes++ },
+                onOpenRoot = {}, onBack = {},
             )
         }
-        // 没装也没选 Shizuku:整页不出现它那一行
-        compose.onNodeWithTag("phone-shizuku-status").assertDoesNotExist()
-
-        compose.onNodeWithTag("phone-transport-Shizuku").performScrollTo().performClick()
-        assertEquals(ShellTransport.Shizuku, selectedTransport)
         compose.onNodeWithText("Not installed", substring = true).assertExists()
         compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
         assertEquals(1, guides)
+        // 没装:不出开关;root 一行照样在,写这台手机没有
+        compose.onAllNodesWithTag("helper-start-prefer").assertCountEquals(0)
+        compose.onAllNodesWithTag("helper-start-only").assertCountEquals(0)
+        compose.onNodeWithTag("helper-start-root").performScrollTo().assertExists()
 
-        statusState = statusState.copy(
-            shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false),
-        )
-        compose.onNodeWithText("Installed · Not running", substring = true).assertExists()
+        statusState = statusState.copy(shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false))
+        compose.onNodeWithTag("helper-start-only").performScrollTo().performClick()
+        assertEquals(ShellTransport.Shizuku, selectedTransport)
+        compose.onNodeWithTag("helper-start-prefer").performScrollTo().performClick()
+        assertEquals(ShellTransport.WirelessDebugging, selectedTransport)
+        compose.onAllNodesWithTag("helper-start-only").assertCountEquals(0)
 
-        statusState = statusState.copy(
-            shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = false),
-        )
+        statusState = statusState.copy(shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = false))
         compose.onNodeWithText("Running · Permission needed", substring = true).assertExists()
         compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
         assertEquals(1, grants)
-
-        statusState = statusState.copy(
-            shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = true),
-        )
-        compose.onNodeWithText("Running · Permission granted").assertExists()
         assertTrue(refreshes >= 1)
+
+        compose.onNodeWithTag("helper-start-usb").performScrollTo().performClick()
+        compose.onNodeWithText("adb shell sh /x").assertExists()
     }
 
     /** 手机操作:术语副标题、修复连接的目录说明删掉;系统版本没问题时不占一行。 */
     @Test
     fun phoneOpsOmitsRedundantSubtitles() {
-        compose.setContent { PhoneOpsScreen(ready, "14", onProblem = {}, onRepair = {}, onUnpair = {}, onBack = {}) }
+        compose.setContent { PhoneOpsScreen(ready, "14", onProblem = {}, onBack = {}) }
         compose.onAllNodesWithText("读取和操作", substring = true).assertCountEquals(0)
         compose.onAllNodesWithText("换了手机设置", substring = true).assertCountEquals(0)
         compose.onAllNodesWithText("满足").assertCountEquals(0)
         compose.onAllNodesWithText("安卓 14").assertCountEquals(0)
     }
 
-    /** Shizuku 整页只有连接里的一行:装了才出现,没装也没选它就不出现。 */
+    /** 手机操作页只留状态、手机数据、操作时:Shizuku、无线调试、解除配对都在内置助手页,点内置助手一行进去。 */
     @Test
-    fun phoneOpsShowsShizukuOnlyWhenInstalledOrChosen() {
-        var status by mutableStateOf(ready.copy(shellTransport = ShellTransport.Auto, shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false)))
-        compose.setContent { PhoneOpsScreen(status, "14", onProblem = {}, onRepair = {}, onUnpair = {}, onBack = {}) }
-        compose.onAllNodesWithTag("phone-shizuku-status").assertCountEquals(1)
-        status = status.copy(shizuku = ShizukuPlatformState(installed = false, running = false, permissionGranted = false))
+    fun phoneOpsLeavesConnectionToHelperPage() {
+        var opened = 0
+        compose.setContent {
+            PhoneOpsScreen(
+                ready.copy(shizuku = ShizukuPlatformState(installed = true, running = false, permissionGranted = false)), "14",
+                onProblem = {}, onBack = {}, onOpenHelper = { opened++ },
+            )
+        }
         compose.onAllNodesWithTag("phone-shizuku-status").assertCountEquals(0)
+        compose.onAllNodesWithTag("phone-wireless").assertCountEquals(0)
+        compose.onNodeWithTag("phone-helper").performScrollTo().performClick()
+        assertEquals(1, opened)
     }
 
     /** 任务运行:直白开关与费用说明的副标题删掉;4 个上限值仍显示(移到行尾)。 */

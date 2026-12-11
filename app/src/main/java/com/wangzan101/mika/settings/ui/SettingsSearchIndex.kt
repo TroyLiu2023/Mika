@@ -49,14 +49,19 @@ internal object SettingsSearchIndex {
 
         SettingsSearchEntry("phone_ops", Page(SettingsPage.PhoneOps), R.string.settings_phone_ops, listOf(CONNECTIONS)),
         pageItem(SettingsPage.PhoneOps, SettingsFocusKey.ACCESSIBILITY, R.string.settings_a11y, listOf(CONNECTIONS, R.string.settings_phone_ops)),
-        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SHIZUKU, R.string.phone_shizuku_group, listOf(CONNECTIONS, R.string.settings_phone_ops), SettingsRequirement.Recovery),
-        pageItem(
-            SettingsPage.PhoneOps,
-            SettingsFocusKey.SHELL_TRANSPORT,
-            R.string.phone_transport_title,
-            listOf(CONNECTIONS, R.string.settings_phone_ops),
+        SettingsSearchEntry(
+            "helper", Page(SettingsPage.Helper), R.string.selfcheck_check_helper, listOf(CONNECTIONS, R.string.settings_phone_ops),
             SettingsRequirement.Recovery,
-            aliases = listOf(R.string.phone_transport_wireless),
+            aliases = listOf(R.string.phone_transport_wireless, R.string.phone_start_usb, R.string.phone_unpair, R.string.phone_helper_group_other),
+        ),
+        pageItem(SettingsPage.Helper, SettingsFocusKey.SHIZUKU, R.string.phone_shizuku_group, listOf(CONNECTIONS, R.string.settings_phone_ops, R.string.selfcheck_check_helper), SettingsRequirement.Recovery),
+        pageItem(
+            SettingsPage.Helper,
+            SettingsFocusKey.SHELL_TRANSPORT,
+            R.string.phone_start_shizuku_prefer,
+            listOf(CONNECTIONS, R.string.settings_phone_ops, R.string.selfcheck_check_helper),
+            SettingsRequirement.Recovery,
+            aliases = listOf(R.string.phone_transport_title),
         ),
         pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SPLASH_SKIP, R.string.settings_splash_skip, listOf(CONNECTIONS, R.string.settings_phone_ops)),
         SettingsSearchEntry("app_access", Page(SettingsPage.AppAccess), R.string.appaccess_title, listOf(CONNECTIONS)),

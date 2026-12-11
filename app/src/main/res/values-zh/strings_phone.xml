@@ -96,8 +96,6 @@
     <string name="phone_open_wireless">去打开无线调试</string>
     <string name="phone_reconnect">重新连接</string>
     <string name="phone_row_sub">借用无线调试,在虚拟屏上操作 App</string>
-    <string name="phone_usage_note">配对一次之后,Mika 的内置助手会常驻后台,断开 Wi-Fi 也能继续操作手机。「USB 调试」(在开发者选项里)要一直开着,关掉后手机操作会停下。手机重启后,连上 Wi-Fi 并打开「无线调试」,Mika 会自己重新连上,不用再输配对码。</string>
-    <string name="phone_usage_summary">「USB 调试」要一直开着；重启后 Mika 会自动重连</string>
     <string name="phone_wireless_off">无线调试已关</string>
     <string name="phone_connecting">正在连接</string>
     <string name="phone_error">出错了</string>
@@ -148,10 +146,7 @@
     <string name="phone_usb_again_title">再运行一次启动命令</string>
     <string name="phone_usb_again_body">用数据线连上电脑，在电脑上运行这条命令（在手机上能跑 adb 命令的其他方式也行）。手机如果弹出「允许 USB 调试吗？」，勾上「始终允许」再点允许：多数手机到下次重启前，拔掉数据线也能用，助手停了或 Mika 更新了，Mika 会自己把它拉起来；如果停了没恢复，插回数据线再运行一次即可。手机重启后也要再运行一次。</string>
     <string name="phone_success_note_usb">请保持 USB 调试开启;助手是用 USB 命令启动的,多数手机拔掉数据线后还能继续用;如果停止,插回数据线再运行一次命令即可恢复。手机重启后,先打开 Mika,再运行一次命令</string>
-    <string name="phone_usage_note_usb">Mika 的内置助手是用 USB 启动命令启动的,多数手机拔掉数据线后还能继续运行;部分系统会在拔线时停止助手,插回数据线再运行一次命令即可恢复。「USB 调试」(在开发者选项里)要一直开着,关掉后手机操作会停下。手机重启后助手不会自己回来:打开 Mika,再运行一次启动命令(在「设置手机操作」里可以复制)。如果这台手机有能用的「无线调试」,配对一次之后,重启后 Mika 就能自己重新连上。</string>
     <string name="phone_success_note_local">请保持 USB 调试开启。手机重启前，助手停了或 Mika 更新后，Mika 都会自己把它重新启动，不用插线。手机重启后，先打开 Mika，再插线运行一次命令。</string>
-    <string name="phone_usage_note_local">Mika 的内置助手是用 USB 启动命令启动的，这条命令还让手机允许 Mika 以后自己启动助手，你也在手机上点了允许。手机重启前，助手停了或 Mika 更新后，Mika 都会自己重新启动助手，不需要电脑。「USB 调试」（在开发者选项里）要一直开着，关掉后手机操作会停下。手机重启后这个许可就失效了：打开 Mika，插线再运行一次启动命令（在「设置手机操作」里可以复制）。</string>
-    <string name="phone_usage_summary_usb">「USB 调试」要一直开着；重启后需再运行一次启动命令</string>
     <string name="fail_root_denied">root 授权被拒绝了</string>
     <string name="fail_root_denied_body">Mika 没能用 root 启动手机助手。点「重试」并在授权弹框里允许 Mika,或改用无线调试。</string>
     <string name="fail_root_no_answer">root 没有回应</string>
@@ -197,19 +192,12 @@
     <string name="phone_shizuku_line_starting">手机助手未运行，正在通过 Shizuku 启动…</string>
     <string name="phone_shizuku_line_running">已通过 Shizuku 连接，Wi-Fi 或移动数据下都能用</string>
     <string name="phone_success_note_shizuku">已通过 Shizuku 启动。无需 Wi-Fi，移动数据下也能用；手机重启后请再次启动 Shizuku，Mika 会自动重连。</string>
-    <string name="phone_usage_note_shizuku">用 Shizuku 启动 Mika 内置的手机助手。启动后，手机控制无需无线调试，在 Wi-Fi 或移动数据下都能用。Mika 不会自行启动 Shizuku；手机重启后请打开 Shizuku 再次启动它（仅当这台设备启动 Shizuku 只能用无线调试时才开无线调试），Mika 会自动重连。</string>
     <string name="phone_shizuku_group">Shizuku</string>
     <string name="phone_shizuku_not_installed">未安装</string>
     <string name="phone_shizuku_not_running">已安装 · 未运行</string>
     <string name="phone_shizuku_perm_needed">运行中 · 待授权</string>
     <string name="phone_shizuku_ready">运行中 · 已授权</string>
-    <string name="phone_shizuku_grant">给 Shizuku 授权</string>
-    <string name="phone_shizuku_open_app">打开 Shizuku</string>
-    <string name="phone_shizuku_guide">如何启动 Shizuku</string>
-    <string name="phone_shizuku_footer">Mika 不会自行启动 Shizuku。如果你的设备启动 Shizuku 只能用无线调试，请仅在启动 Shizuku 期间开启无线调试。</string>
     <string name="phone_transport_title">连接方式</string>
-    <string name="phone_transport_sub">自动：Shizuku 就绪时用它，否则用无线调试</string>
-    <string name="phone_transport_auto">自动</string>
     <string name="phone_transport_wireless">无线调试</string>
     <string name="phone_transport_shizuku">Shizuku</string>
     <string name="phone_intro_short">配对一次，之后 Mika 自动连接，不需要电脑。</string>
@@ -226,6 +214,15 @@
     <string name="phone_trouble_wireless_wifi">不需要能上网，连着 Wi-Fi 就行</string>
     <string name="phone_success_sub">Mika 可以替你操作 App 了</string>
     <string name="phone_ops_group_during">操作时</string>
-    <string name="phone_ops_group_connection">连接</string>
     <string name="phone_via_usb">USB 调试</string>
+    <string name="phone_wireless_paired">已配对</string>
+    <string name="phone_wireless_not_paired">没配对</string>
+    <string name="phone_start_usb">用电脑启动（USB）</string>
+    <string name="phone_start_shizuku_prefer">优先用 Shizuku 启动</string>
+    <string name="phone_start_shizuku_only">不打开无线调试</string>
+    <string name="phone_helper_group_wireless">启动方式</string>
+    <string name="phone_helper_group_other">其他启动方式</string>
+    <string name="phone_root_none">这台手机没有</string>
+    <string name="phone_unpair_wireless">解除无线调试配对</string>
+    <string name="phone_helper_via">经 %1$s 连着</string>
 </resources>

@@ -54,7 +54,7 @@ class SettingsSearchIndexTest {
             "recovery", "recents_exclusion", "recovery_a11y", "recovery_battery", "recovery_boot", "recovery_auto_wireless",
             "self_check", "mcp_servers", "personas", "memory",
             "usage", "voice_stt", "voice_tts", "call_mode", "voice_services", "image_model", "video_model",
-            "live_task_updates", "shizuku", "shell_transport",
+            "live_task_updates", "shizuku", "shell_transport", "helper",
         )) {
             assertFalse("$id 不该无条件出现", id in none)
         }
@@ -93,7 +93,7 @@ class SettingsSearchIndexTest {
         assertEquals("appearance", SettingsSearch.search(items, "深色").first().item.entry.id)
         assertEquals("step_limit", SettingsSearch.search(items, "步数").first().item.entry.id)
         assertEquals("recovery_auto_wireless", SettingsSearch.search(items, "无线调试").first().item.entry.id)
-        assertTrue(SettingsSearch.search(items, "无线调试").any { it.item.entry.id == "shell_transport" })
+        assertTrue(SettingsSearch.search(items, "无线调试").any { it.item.entry.id == "helper" })
         assertEquals("voice_tts", SettingsSearch.search(items, "朗读").first().item.entry.id)
         assertEquals("lock_screen_credential", SettingsSearch.search(items, "锁屏").first().item.entry.id)
         assertTrue(SettingsSearch.search(items, "锁屏").any { it.item.entry.id == "lock_screen_tasks" })

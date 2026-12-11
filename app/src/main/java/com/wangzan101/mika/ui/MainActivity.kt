@@ -408,7 +408,7 @@ class MainActivity : ComponentActivity() {
             Fix.OpenPairingChannel -> openChannelSettings(PairingNotifier.ensureChannel(this).id)
             Fix.AddModel -> Unit // 设置页自己处理
             // 换页由 MikaRoot 处理
-            Fix.OpenPhoneSetup, Fix.OpenPhoneOps, Fix.RepairPhoneHelper, Fix.OpenPause -> Unit
+            Fix.OpenPhoneSetup, Fix.OpenPhoneHelper, Fix.RepairPhoneHelper, Fix.OpenPause -> Unit
             Fix.RetryPhoneHelper -> phone.pairing.scope.launch {
                 phone.sharedShell.reconnect()
                 phone.shellControl.retry()
@@ -567,8 +567,9 @@ private fun MikaRoot(
                 setupRepair = fix == Fix.RepairPhoneHelper
                 nav.push(Route.PhoneSetup)
             }
-            Fix.OpenPhoneOps -> {
-                settingsOpen = SettingsPage.PhoneOps
+            // Shizuku 没装、没授权:去内置助手页里 Shizuku 那一行
+            Fix.OpenPhoneHelper -> {
+                settingsOpen = SettingsPage.Helper
                 nav.push(Route.Settings)
             }
             // 「暂停 Mika」是设置里的一页:直接打开它。

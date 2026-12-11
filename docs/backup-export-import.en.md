@@ -48,8 +48,7 @@ All of these are written to the ZIP in plaintext.
   - `voice-models`: offline voice packs (download them again after restoring);
   - `call-recordings`: call recordings;
   - `runs/*/screens`: screenshots saved with each task run (the run record itself is
-    included);
-  - `personal/replays`: replay frames of personal-mode conversations.
+    included).
 - Wireless-debugging pairing (kept outside the files directory; re-pair after import)
   and the accessibility service setting (turn it back on in Android Settings).
 - Caches and WebView data (cookies, site storage): they live outside the files

@@ -467,12 +467,11 @@ class BackupEngineTest {
         buildSource(srcFiles, srcPrefs)
         srcFiles.write("runs/r1/screens/0001.jpg", ByteArray(16))
         srcFiles.write("runs/r1/run.json", "{}")
-        srcFiles.write("personal/replays/a/0001.jpg", ByteArray(16))
         srcFiles.write("notes/screens/keep.txt", "keep")
         val out = ByteArrayOutputStream()
         val exported = engine(srcFiles, srcPrefs, exportCipher).export { out }
         val keys = readZip(out.toByteArray()).keys
-        assertTrue(keys.none { it.contains("runs/r1/screens") || it.contains("personal/replays") })
+        assertTrue(keys.none { it.contains("runs/r1/screens") })
         assertTrue("files/runs/r1/run.json" in keys)
         assertTrue("files/notes/screens/keep.txt" in keys)
         assertTrue(exported.excluded.any { it.startsWith("runs/*/screens/") })

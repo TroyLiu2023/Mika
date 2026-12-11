@@ -157,13 +157,6 @@ Open the call record to review, edit, save and copy the draft. It stays encrypte
 
 - When you want Mika fully stopped for a while, tap "Pause Mika" on the Settings home page. Pausing stops every running and queued task, skips plans that come due, and turns away new tasks from chat, computers and message channels. It also turns off Mika's accessibility service and wireless debugging and stops the phone helper. Nothing is uninstalled or deleted and the wireless-debugging pairing stays saved; "Resume Mika" reconnects with it.
 
-## Personal Assistant
-
-- One long-running main conversation for ideas, everyday life and the things you ask Mika to do; it picks up where you left off after a restart. Turn on "Open Personal Assistant on launch" under Settings › Preferences: Mika then opens straight into it, and Settings › Capabilities gets a "Personal Assistant" row. Off by default.
-- It uses your main model and starts a background task only when you clearly ask it to do something. You can keep chatting while tasks run, and results come back to this conversation. When you add to or correct a request, or call it off, it passes that on to the matching task.
-- Tap the avatar to see tasks, memory and skills. While a phone task runs you can enlarge its screen; finished tasks can be replayed.
-- It only saves to memory when you explicitly ask it to remember. It never messages you first; reading notifications and flagging them is the separate Proactive feature.
-
 ## Use it from WeChat, Telegram, Discord or Slack
 
 - Under Settings › Capabilities › Messaging channels you can connect WeChat, Telegram, Discord or Slack, message Mika from any device and run tasks remotely; it does the work on the phone and sends text and image results back.

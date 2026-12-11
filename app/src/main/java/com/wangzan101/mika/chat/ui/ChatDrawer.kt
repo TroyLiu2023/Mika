@@ -73,7 +73,6 @@ fun ChatDrawer(
     onSearchFilterChange: (SearchArchiveFilter) -> Unit = {},
     onNew: () -> Unit,
     /** 开了个人助手时为非空:格子里多一格「个人助手」。 */
-    onPersonal: (() -> Unit)? = null,
     onPlans: () -> Unit = {},
     onMiniApps: () -> Unit = {},
     onFiles: () -> Unit = {},
@@ -162,7 +161,6 @@ fun ChatDrawer(
                 DrawerEntry(MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
                 DrawerEntry(MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
                 DrawerEntry(MikaIcons.Heart, stringResource(R.string.memory_and_skills), "drawer-memory", onMemory),
-                onPersonal?.let { DrawerEntry(MikaIcons.Message, stringResource(R.string.drawer_personal), "drawer-personal", it) },
             )
             DrawerShortcuts(entries, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             if (permanent) onShowScreen?.let {

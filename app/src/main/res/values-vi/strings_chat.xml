@@ -57,7 +57,7 @@
     <string name="chat_missing">Thiếu: %1$s</string>
     <string name="chat_go_settings">Mở Cài đặt</string>
     <string name="chat_menu">Menu</string>
-    <string name="drawer_personal">Trợ lý cá nhân</string>
+    <string name="personal_history_title">Trợ lý cá nhân</string>
     <string name="chat_new">Trò chuyện mới</string>
     <string name="chat_expand_steps">Hiện các bước</string>
     <string name="chat_view_process">Xem quá trình thực hiện</string>

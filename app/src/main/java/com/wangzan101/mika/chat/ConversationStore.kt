@@ -951,6 +951,15 @@ class ConversationStore(
         null
     }
 
+    /** 从别处搬来的一整段对话一次写进来([turns] 按时间排好);这条对话已经有了就不动,返回 false。 */
+    @Synchronized
+    fun import(conversationId: String, turns: List<Turn>): Boolean {
+        if (file(conversationId).isFile || turns.isEmpty()) return false
+        deleted -= safe(conversationId)
+        write(conversationId, turns.map { it to emptyList() })
+        return true
+    }
+
     /**
      * 往对话里存进一轮。有新的一轮就是又有动静了,归档的对话自动取消归档(和主流聊天软件一致);
      * 只改已有那一轮的 [updateTurn] 不算。

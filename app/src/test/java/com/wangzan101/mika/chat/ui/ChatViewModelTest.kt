@@ -3814,13 +3814,13 @@ class ChatViewModelTest {
         assertEquals("已有对话的草稿", vm.ui.value.input)
     }
 
-    @Test fun personalTaskCanBeOpenedWhileOrdinaryConversationIsBusyWithoutStartingWork() = runTest {
+    @Test fun workflowConversationCanBeOpenedWhileOrdinaryConversationIsBusyWithoutStartingWork() = runTest {
         val store = ConversationStore(tmp.newFolder())
         store.append("personal-work", Turn("整理资料", "整理完成", "succeeded"))
         val vm = vm(store)
         vm.send("正在做原来的事", ok)
         emit(TaskState.Running(1, "处理中"))
-        vm.openPersonalTask("personal-work")
+        vm.openWorkflowConversation("personal-work")
         assertEquals("personal-work", vm.ui.value.conversationId)
         assertEquals("整理资料", vm.ui.value.exchanges.first().goal)
         assertEquals(1, calls.count { it.startsWith("start:") })

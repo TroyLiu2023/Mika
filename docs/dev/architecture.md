@@ -18,7 +18,7 @@
           └──────────┬──────────┘
           FrontDesk(core/frontdesk,每条对话一个,DeskRegistry 管):陪用户说话,派单、补充、转达回答、取消
                      │ DeskTaskPort(app/frontdesk/AppDeskTaskPort.kt)
- 其他来源  定时/条件触发 │ 父任务(子任务)│ 电脑(CLI / MCP)│ 微信/Telegram/Discord/Slack 渠道 │ 流程 │ 个人助手
+ 其他来源  定时/条件触发 │ 父任务(子任务)│ 电脑(CLI / MCP)│ 微信/Telegram/Discord/Slack 渠道 │ 流程
                      │
           TaskService(前台服务,安卓宿主)
           TaskCenter(每个对话一个 Run、并行上限、排队)· RunStore · Outbox
@@ -74,7 +74,6 @@
 | `frontdesk/` | 前台:陪用户说话、派单、任务板与汇报(§18) |
 | `calls/` | AI 电话能力:`PhoneCallsCapability` 和 `phone_call_*` 工具、电话端口(§19) |
 | `proactive/` | 通知主动学习:筛选、判定、归纳、话题与联系人(§21) |
-| `personal/` | 个人助手(`PersonalAgent`) |
 | `trigger/` | 定时与条件触发(§10) |
 | `mcp/`、`remote/` | Mika 作为 MCP 服务端给电脑的工具;远程 CLI / MCP 的本机服务、中继客户端与任务接口 |
 | `search/`、`net/` | 网页搜索服务商;HTTP、代理、本机地址与限流 |
@@ -97,7 +96,6 @@
 | `wechat/`、`telegram/`、`discord/`、`slack/` | 微信渠道、Telegram Bot 私聊渠道、Discord Bot 私信渠道、Slack 应用私信渠道(§2「送达」) |
 | `workflow/` | 流程(§22) |
 | `proactive/` | 通知主动学习的监听、判定与归纳(§21) |
-| `personal/` | 个人助手的运行时与页面 |
 | `teach/` | 教 Mika(§11) |
 | `capsule/`、`assistant/` | 悬浮胶囊与扇形入口;Mika 当默认数字助理时叫出的面板 |
 | `pocket/` | 口袋防误触:任务运行时手机被遮挡且环境暗,盖上一层防误触,可选停下后锁屏 |
@@ -326,8 +324,8 @@ REST 和长连接都经 `NetProxy`。
   学习与回放只认 Done:准入只有一处判断 `LearnGate.done`(`core/agent/LearnGate.kt`):交出了回答、判下来是 Done、没有退回一次后仍没对上的值;核查跑过的还要核实通过(跑过没通过照样挡住,没跑不挡)。
   个人技能和 App 知识的起草、试用转正式、经验路线的记录和成功计数都只问它(见 §9、§11);记不记路线由 `LearnGate.shouldSaveRoute` 一处判断(开着路线、办成、有运行编号、目标不带用户屏幕)。
 - **独立核查**:`Grounding`(回答里的数字、编号、引文在读过的内容里有没有,算式对不对)和 `Verifier`(独立的核查模型)都在 `core/safety/verify/`,由 `reviewFinalAnswer` 开关控制。产品目前关着(`app/task/RunAgentStage.kt` 和 `app/task/RunToolStage.kt` 里 `reviewFinalAnswer = false`),所以回答都记为「未核实」,见 roadmap「已知问题」;学习看的是结局判定,不受它影响。
-- **模型给的名字一律过 `ModelName`**(`core/model/ModelName.kt`):对话标题、前台派出去的事的名字、个人助手的任务名都是模型起的,统一收:取第一行、去掉引号前缀和结尾标点,超过上限(标题中日韩文 16 字、其余 40;任务名 24 / 60)就不收,绝不截一段凑数。模型有时不起名字而是回答、解释或拒绝那句话(「抱歉，我无法……」),截下来的半句回答会一直挂在列表和卡片上。不收时各自退回:起标题换下一个模型、都不行就不记(界面用第一句话);任务名退回用户的原话。新加由模型起名字的地方照这条走。
-- **一件事的名字只有一份**:派单时定下的名字记成那件事对话的标题(`DeskTaskPort.named`、个人助手 `PersonalActions.start`),卡片、汇报、重开对话后接回都用它,不在别处另起或从目标里截。模型起的标题和用户改的名字分开记(`ConversationStore.titleByModel`),以后要整理模型起的标题时不碰用户改的。
+- **模型给的名字一律过 `ModelName`**(`core/model/ModelName.kt`):对话标题、前台派出去的事的名字都是模型起的,统一收:取第一行、去掉引号前缀和结尾标点,超过上限(标题中日韩文 16 字、其余 40;任务名 24 / 60)就不收,绝不截一段凑数。模型有时不起名字而是回答、解释或拒绝那句话(「抱歉，我无法……」),截下来的半句回答会一直挂在列表和卡片上。不收时各自退回:起标题换下一个模型、都不行就不记(界面用第一句话);任务名退回用户的原话。新加由模型起名字的地方照这条走。
+- **一件事的名字只有一份**:派单时定下的名字记成那件事对话的标题(`DeskTaskPort.named`),卡片、汇报、重开对话后接回都用它,不在别处另起或从目标里截。模型起的标题和用户改的名字分开记(`ConversationStore.titleByModel`),以后要整理模型起的标题时不碰用户改的。
 
 ## 4. 唯一执行入口与工具
 
@@ -847,15 +845,10 @@ REST 和长连接都经 `NetProxy`。
 - **安装时告知**(`PluginDisclosure`):插件带工具或会改写提示词时,装好后弹窗写明它会得到哪些工具、风险等级、会不会改提示词,并说明脚本以 Mika 的身份运行、能读到对话、记忆和模型密钥,也能改动 Mika 的数据和设置。只带技能的插件是纯文字,插件页的空状态说明同样分开讲这两种。
 - 官方插件在仓库的 `plugins/`,给插件作者看的示例在 `plugins/examples/`。
 
-## 24. 个人助手
+## 24. 个人助手(已退役)
 
-个人助手是一条长期保留的主对话(`core/personal/PersonalAgent.kt`,App 侧 `app/personal/`),设计见 [personal-agent.md](personal-agent.md)。
-设置 › 偏好 ›「启动时打开个人助手」打开后,App 启动直接进入它,设置 › 能力里也多出「个人助手」一行;默认关。
-
-- 它自己不操作设备、不占任务执行器:收到消息调主模型,需要办事时经自己的工具 `delegate_task` 派新任务(`TaskService`)、`revise_task` 给进行中的任务补充要求、`cancel_task` 停止任务,用户明确说「记住」时 `remember` 写长期记忆,`recall_history` 读之前的对话。
-- 派出的任务在跑时照样能聊天;任务结果回流到这条对话。历史超过 30 条时滚动生成摘要(`PersonalState` 的 `summary`、`covered`)。
-- 数据存在 `files/personal/main-v1.json`(`FilePersonalStore`),手机任务的回放画面在 `files/personal/replays`(`PersonalReplayStore`)。
-- 不要和 `app/assistant/` 混淆:那是安卓「默认数字助理」角色(长按电源键叫出),见 [assistant.md](assistant.md)。
+个人助手曾是一条单独的长期主对话,能派任务、改任务、记事;主对话的前台做成同样的事以后它就退役了,代码已删除。
+用过的人的历史不丢:启动时 `app/chat/PersonalHistoryImport.kt` 把旧的 `files/personal/main-v1.json` 搬成侧栏里一条普通对话(编号 `personal-main`,标题「个人助手」),每句用户的话一轮、后面的回复接在回答里,搬完删掉整个 `files/personal/`(含回放画面);已经搬过就不再覆盖,恢复旧备份带回来的旧文件也照此处理。
 
 ## 25. 备份
 

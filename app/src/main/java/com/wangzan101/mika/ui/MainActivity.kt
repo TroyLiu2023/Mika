@@ -130,7 +130,6 @@ import com.wangzan101.mika.files.ui.FileLibraryScreen
 import com.wangzan101.mika.memory.ui.MemoryDataScreen
 import com.wangzan101.mika.memory.ui.rememberMemoryViewModel
 import com.wangzan101.mika.memory.ui.Segment
-import com.wangzan101.mika.personal.ui.PersonalAgentScreen
 import com.wangzan101.mika.settings.ui.Fix
 import com.wangzan101.mika.settings.ui.LanguagePromptDialog
 import com.wangzan101.mika.settings.ui.PersonaScreen
@@ -552,8 +551,7 @@ private fun MikaRoot(
 ) {
     val context = LocalContext.current
     var focusedCallHistoryId by remember { mutableStateOf<String?>(null) }
-    val personalStart = remember { FeatureFlags.get(context).personalStart() }
-    val nav = rememberNavStack(if (personalStart && requestedConversation == null) Route.Personal else Route.Chat)
+    val nav = rememberNavStack(Route.Chat)
     var filesFromDrawer by rememberSaveable { mutableStateOf(false) }
     var filesConversation by rememberSaveable { mutableStateOf<String?>(null) }
     // 从设置页「重新配对」进来时先回到配对一步
@@ -648,11 +646,8 @@ private fun MikaRoot(
     val mirrorScope = rememberCoroutineScope()
     LaunchedEffect(requestedConversation) {
         if (requestedConversation != null) {
-            if (requestedConversation == "personal-main") nav.show(Route.Personal)
-            else {
-                app.chat.openConversation(requestedConversation)
-                nav.reset()
-            }
+            app.chat.openConversation(requestedConversation)
+            nav.reset()
             onConversationOpened()
         }
     }
@@ -749,7 +744,7 @@ private fun MikaRoot(
         }
     }
     LaunchedEffect(Unit) {
-        if (onboarding == null && requestedConversation == null && nav.current != Route.Personal) {
+        if (onboarding == null && requestedConversation == null) {
             Onboarding.start(onboardingInputs())?.let(::goOnboarding)
         }
     }
@@ -758,9 +753,9 @@ private fun MikaRoot(
     BackHandler(enabled = nav.canGoBack) { nav.back() }
     val back: () -> Unit = { nav.back() }
     // 各页离开组合树时保留列表位置和输入内容:还在返回栈里的页按返回原样恢复,出栈的页丢掉、下次进来从头开始;
-    // 对话页和个人助理是来回切的根页面,一直留着
-    val screenStates = rememberPageStates(keep = { it == Route.Chat.name || it == Route.Personal.name })
-    val sidebarPage = nav.current in setOf(Route.Chat, Route.Personal, Route.Plans, Route.Memory, Route.Browser)
+    // 对话页是根页面,一直留着
+    val screenStates = rememberPageStates(keep = { it == Route.Chat.name })
+    val sidebarPage = nav.current in setOf(Route.Chat, Route.Plans, Route.Memory, Route.Browser)
     // 通话页不在最上面时,顶上一条「通话中 · 回到通话」;下面的页面从它下面开始
     val liveCall = voiceCall.liveCall()
     val callBar = liveCall != null && nav.current != Route.VoiceCall
@@ -797,7 +792,7 @@ private fun MikaRoot(
                 },
             )
         }
-        Route.Chat, Route.Personal -> {
+        Route.Chat -> {
             // 对话页重新看得见(回到前台、从别的页面回来):补上别处存进来的轮次,接上别处开始的任务
             LifecycleStartEffect(Unit) {
                 app.chat.refresh()
@@ -812,16 +807,7 @@ private fun MikaRoot(
                     val readyRelease = readyUpdate?.takeIf { autoUpdate && it.apkUrl == updateState.update?.apkUrl }
                     val updateBackdrop = if (readyRelease != null) rememberGlassBackdrop() else null
                     Box(Modifier.fillMaxSize().glassSource(updateBackdrop)) {
-                        if (route == Route.Personal) PersonalAgentScreen(
-                            runtime = app.personal,
-                            voice = app.voice,
-                            onOpenDrawer = openDrawer,
-                            onOpenTask = { id -> app.chat.openPersonalTask(id); nav.reset() },
-                            memoryRuntime = memoryRuntime,
-                            onModels = { nav.push(Route.Models) },
-                            onPickSpeech = { nav.push(Route.SpeechModel) },
-                            onOpenVoicePacks = { nav.push(Route.VoicePacks) },
-                        ) else ChatScreen(
+                        ChatScreen(
                             vm = app.chat,
                             check = check,
                             frames = app.taskState.frames,
@@ -886,7 +872,6 @@ private fun MikaRoot(
                 onOpenRun = { runId = it; nav.push(Route.Run) },
                 onOpenModels = { nav.push(Route.Models) },
                 onOpenFiles = { filesFromDrawer = false; filesConversation = app.chat.ui.value.conversationId; nav.push(Route.Files) },
-                onOpenPersonal = { nav.show(Route.Personal) },
                 onOpenPlans = { nav.push(Route.Plans) },
                 onOpenMiniApps = { nav.push(Route.MiniApps) },
                 // 流程页的「查看执行对话」:切到那一步的对话,回到对话页
@@ -1076,9 +1061,9 @@ private fun MikaRoot(
     }
         }
         val permanent = LocalAdaptiveLayout.current.hasNavigation
-        if (nav.current == Route.Chat || nav.current == Route.Personal || (permanent && sidebarPage)) {
+        if (nav.current == Route.Chat || (permanent && sidebarPage)) {
             fun openFromSidebar(route: Route) {
-                if (permanent && nav.current != Route.Chat && nav.current != Route.Personal) nav.reset()
+                if (permanent && nav.current != Route.Chat) nav.reset()
                 nav.pushFromDrawer(route)
             }
             ChatWithDrawer(
@@ -1098,7 +1083,6 @@ private fun MikaRoot(
                 onRegularChat = nav::reset,
                 resetKey = nav.resetSerial,
                 // 个人助手开着才在侧栏露出入口(开关在设置「偏好」)
-                onPersonal = if (FeatureFlags.get(context).personalStart()) ({ nav.show(Route.Personal) }) else null,
                 onPlans = { openFromSidebar(Route.Plans) },
                 onMiniApps = { openFromSidebar(Route.MiniApps) },
                 onFiles = { filesFromDrawer = true; filesConversation = app.chat.ui.value.conversationId; openFromSidebar(Route.Files) },
@@ -1109,7 +1093,7 @@ private fun MikaRoot(
                 onCalls = { openFromSidebar(Route.Calls) },
                 frames = if (nav.current == Route.Chat) app.taskState.frames else null,
                 operationRun = app.taskState::run,
-                chatActive = nav.current == Route.Chat || nav.current == Route.Personal,
+                chatActive = nav.current == Route.Chat,
                 content = { openDrawer ->
                     openDrawerAction[0] = openDrawer
                     movablePage(page)

@@ -75,10 +75,6 @@ internal class ChatConversationOps(private val vm: ChatViewModel, private val se
         vm.live.follow(conversationId, vm.live.unpark(conversationId))
     }
 
-    fun openPersonalTask(conversationId: String) {
-        openWorkflowConversation(conversationId)
-    }
-
     /**
      * 打开某个对话并跳到指定消息。已经在这个对话里时只设跳转,不重新载入;
      * 打不开时(比如对话正在删)跳转也不会留下,调用方可以用 [ChatUi.conversationId] 判断是否成功。

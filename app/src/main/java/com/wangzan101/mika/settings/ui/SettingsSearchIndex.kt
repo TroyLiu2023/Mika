@@ -118,7 +118,6 @@ internal object SettingsSearchIndex {
         SettingsSearchEntry("notifications", Page(SettingsPage.Notifications), R.string.notifications_title, listOf(PREFERENCES)),
         pageItem(SettingsPage.Notifications, SettingsFocusKey.SCHEDULED_QUIET, R.string.settings_scheduled_quiet, listOf(PREFERENCES, R.string.notifications_title)),
         pageItem(SettingsPage.Notifications, SettingsFocusKey.LIVE_TASK_UPDATES, R.string.settings_live_task_updates, listOf(PREFERENCES, R.string.notifications_title), SettingsRequirement.LiveTaskUpdates),
-        pageItem(SettingsPage.Home, SettingsFocusKey.PERSONAL_START, R.string.settings_personal_start, listOf(PREFERENCES)),
 
         SettingsSearchEntry("backup", Page(SettingsPage.Backup), R.string.backup_title, listOf(DATA)),
         SettingsSearchEntry("auto_archive", SettingsDestination.AutoArchive, R.string.settings_auto_archive, listOf(DATA)),
@@ -160,7 +159,6 @@ internal object SettingsSearchIndex {
         SettingsSearchEntry("checklists", Page(SettingsPage.Checklists), R.string.checklists_title, listOf(SIDEBAR, R.string.recommendations_title)),
         SettingsSearchEntry("workflows", Page(SettingsPage.Workflows), R.string.workflows_title, listOf(SIDEBAR, R.string.recommendations_title)),
         SettingsSearchEntry("memory", SettingsDestination.Memory, R.string.memory_and_skills, listOf(SIDEBAR), SettingsRequirement.Memory),
-        SettingsSearchEntry("personal", SettingsDestination.Personal, R.string.drawer_personal, listOf(SIDEBAR), SettingsRequirement.PersonalStart),
     )
 
     /** 设置里有、但不进搜索的子页,和不登记的原因。 */

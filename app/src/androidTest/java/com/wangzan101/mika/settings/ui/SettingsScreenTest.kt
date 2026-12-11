@@ -94,7 +94,7 @@ class SettingsScreenTest {
                 onOpenCalls = {}, onOpenMessagingChannels = {}, onOpenProactive = {}, onOpenAppAccess = {}, onOpenSmsLogin = {},
                 onOpenDuringWork = {}, capsuleMode = CapsuleMode.Always, onOpenCapsule = {}, onOpenNotifications = {},
                 onOpenBackup = {}, onOpenPersonas = {}, onOpenAdvanced = {},
-                versionName = "0.1.0", onOpenAbout = {}, onPersonalStart = {}, autoArchiveDays = 7, onOpenAutoArchive = {},
+                versionName = "0.1.0", onOpenAbout = {}, autoArchiveDays = 7, onOpenAutoArchive = {},
             )
         }
         val staticCopy = listOf(

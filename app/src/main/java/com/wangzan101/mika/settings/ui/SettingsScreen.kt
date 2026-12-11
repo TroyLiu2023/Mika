@@ -128,7 +128,6 @@ fun SettingsScreen(
     onOpenModels: () -> Unit,
     onOpenMemory: (() -> Unit)? = null,
     onOpenFiles: () -> Unit = {},
-    onOpenPersonal: () -> Unit = {},
     onOpenPlans: () -> Unit = {},
     /** 小应用列表页(设置「能力」里「小应用」一行)。 */
     onOpenMiniApps: () -> Unit = {},
@@ -205,7 +204,6 @@ fun SettingsScreen(
     val slack = remember { (context.applicationContext as com.wangzan101.mika.MikaApp).slack }
     val mikaPaused by com.wangzan101.mika.settings.MikaPause.get(context).state.collectAsState()
     val flags = remember { FeatureFlags.get(context) }
-    var personalStart by remember { mutableStateOf(flags.personalStart()) }
     var splashSkip by remember { mutableStateOf(flags.splashSkip()) }
     var parallelMax by remember { mutableIntStateOf(flags.parallelMax()) }
     var keepScreenOn by remember { mutableStateOf(flags.keepScreenOn()) }
@@ -286,7 +284,6 @@ fun SettingsScreen(
         if (mcpServers != null) add(SettingsRequirement.McpServers)
         if (rootState.suPresent) add(SettingsRequirement.Root)
         if (showDeveloper) add(SettingsRequirement.Developer)
-        if (personalStart) add(SettingsRequirement.PersonalStart)
         if (onOpenPersonas != null) add(SettingsRequirement.Personas)
         if (onOpenMemory != null) add(SettingsRequirement.Memory)
         if (onOpenModelRoute != null) add(SettingsRequirement.ModelSubPages)
@@ -309,7 +306,6 @@ fun SettingsScreen(
             SettingsDestination.Plans -> onOpenPlans()
             SettingsDestination.Files -> onOpenFiles()
             SettingsDestination.MiniApps -> onOpenMiniApps()
-            SettingsDestination.Personal -> onOpenPersonal()
             SettingsDestination.Personas -> onOpenPersonas?.invoke()
             SettingsDestination.Memory -> onOpenMemory?.invoke()
             SettingsDestination.AutoArchive -> editingAutoArchive = true
@@ -347,8 +343,6 @@ fun SettingsScreen(
             capsuleMode = capsuleMode, onOpenCapsule = { page = SettingsPage.Capsule },
             onOpenNotifications = { page = SettingsPage.Notifications },
             language = language, onOpenLanguage = { page = SettingsPage.Language },
-            personalStart = personalStart,
-            onPersonalStart = { flags.setPersonalStart(it); personalStart = it },
             autoArchiveDays = autoArchiveDays,
             onOpenAutoArchive = { editingAutoArchive = true },
             onOpenBackup = { page = SettingsPage.Backup },
@@ -616,8 +610,6 @@ internal fun SettingsContent(
     versionName: String = "",
     updateVersion: String? = null,
     onOpenAbout: () -> Unit = {},
-    personalStart: Boolean = false,
-    onPersonalStart: ((Boolean) -> Unit)? = null,
     /** 自动归档:多久没有新消息的对话自动归档;0 表示关闭。 */
     autoArchiveDays: Int = 0,
     onOpenAutoArchive: () -> Unit = {},
@@ -689,13 +681,6 @@ internal fun SettingsContent(
             ListRow(MikaIcons.Bell, StatusCopy.NOTIFICATIONS, onClick = onOpenNotifications) {
                 RowValue(notifText, notifTone)
                 RowChevron()
-            }
-            // 个人助手的总开关:开着时启动就进个人助手,侧栏也多一格入口;关着时整个功能藏起来,所以开关不能放进个人助手页里
-            onPersonalStart?.let { change ->
-                val label = stringResource(R.string.settings_personal_start)
-                ListRow(MikaIcons.Spark, label, modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PERSONAL_START)) {
-                    MikaSwitch(personalStart, change, Modifier.semantics { contentDescription = label })
-                }
             }
         }
 

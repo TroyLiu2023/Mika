@@ -110,11 +110,11 @@ class BackupEngine(
 
     /**
      * Directories under [filesDir] that are deliberately not backed up (large or not transferable; voice packs are
-     * re-downloaded after restore; run screenshots and personal replays are bulky media that only serve the local device).
+     * re-downloaded after restore; run screenshots are bulky media that only serve the local device).
      * Paths are relative to [filesDir]; `*` matches one directory name. Replace-on-import also leaves these alone.
      */
     private val excludedDirs = listOf(
-        "sandbox", "library-attachments", "voice-models", "call-recordings", "runs/*/screens", "personal/replays",
+        "sandbox", "library-attachments", "voice-models", "call-recordings", "runs/*/screens",
     )
 
     private fun excluded(dir: File): Boolean {

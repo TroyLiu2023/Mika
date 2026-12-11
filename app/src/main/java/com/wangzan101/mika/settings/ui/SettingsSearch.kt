@@ -14,7 +14,6 @@ internal sealed interface SettingsDestination {
     data object Plans : SettingsDestination
     data object Files : SettingsDestination
     data object MiniApps : SettingsDestination
-    data object Personal : SettingsDestination
     data object Personas : SettingsDestination
     data object Memory : SettingsDestination
     data object AutoArchive : SettingsDestination
@@ -37,7 +36,6 @@ internal enum class SettingsRequirement {
     /** 调试版与性能测试版才有的开发者选项。 */
     Developer,
     /** 「个人助手设为首屏」打开着。 */
-    PersonalStart,
     Personas,
     Memory,
     /** 接入了模型下的子页路由。 */

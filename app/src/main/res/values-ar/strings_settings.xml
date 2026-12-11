@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
     <string name="language_prompt_title">اللغة</string>
     <string name="language_prompt_hint">اختر اللغة التي يستخدمها Mika للتفكير وشرح الخطوات والردود.</string>

@@ -92,7 +92,6 @@ fun ChatWithDrawer(
     /** 侧栏搜索用的索引;没有时侧栏不显示搜索框。 */
     search: ConversationSearch? = null,
     /** 开了个人助手时为非空:侧栏格子里多一格。 */
-    onPersonal: (() -> Unit)? = null,
     onPlans: () -> Unit = {},
     onMiniApps: () -> Unit = {},
     onFiles: () -> Unit = {},
@@ -439,7 +438,6 @@ fun ChatWithDrawer(
                     permanent = permanent,
                     open = open,
                     onShowScreen = if (screenAvailable) ({ preferConversations = false; vm.expandPip() }) else null,
-                    onPersonal = onPersonal?.let { open -> { leave(open) } },
                     onPlans = { leave(onPlans) },
                     onMiniApps = { leave(onMiniApps) },
                     onFiles = { leave(onFiles) },

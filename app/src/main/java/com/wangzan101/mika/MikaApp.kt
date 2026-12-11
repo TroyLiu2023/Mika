@@ -480,7 +480,6 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     }
 
     /** 长期个人主会话与其独立任务，由进程持有。 */
-    val personal by lazy { com.wangzan101.mika.personal.PersonalRuntime(this) }
 
     /** Mika 自己的界面此刻看不看得见。 */
     val foreground = AppForeground()
@@ -791,6 +790,9 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             runCatching {
                 conversations.dropOldCutTitles { com.wangzan101.mika.core.model.ModelName.looksCut(it, com.wangzan101.mika.core.model.ModelName.Title) }
             }
+            // 个人助手已退役:它的长期主对话搬成侧栏里一条普通对话
+            runCatching { com.wangzan101.mika.chat.PersonalHistoryImport.run(filesDir, conversations, getString(R.string.personal_history_title)) }
+                .onFailure { MikaLog.w("MikaImport", "Could not import personal assistant history", it) }
             runCatching { updateMirrors.ensureLoaded() }
             runCatching { com.wangzan101.mika.task.AndroidDeviceFiles.cleanupStaging(SandboxDirs(this@MikaApp)) }
                 .onFailure { MikaLog.w("MikaImport", "Could not clean device import staging", it) }

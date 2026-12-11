@@ -36,7 +36,6 @@ Apart from the knowledge format, the developer docs are in Chinese for now.
 | [persona.md](persona.md) | Named custom instructions (persona): prompt position, storage, per-chat binding and safety boundaries |
 | [account-signin.md](account-signin.md) | Design of signing in to model providers with an account (no key), and what is deliberately left out |
 | [chatgpt-signin-check.md](chatgpt-signin-check.md) | Walking through "Sign in with ChatGPT" on a computer with the app's own code, before trying it on a phone |
-| [personal-agent.md](personal-agent.md) | A long-lived personal main conversation, delegating separate tasks and bringing results back |
 | [remote-mcp.md](remote-mcp.md) | Self-hosted remote CLI / MCP: deployment, phone authentication and disconnect semantics; [English deployment guide](../../companions/relay/README.md) |
 | [teach-mika.md](teach-mika.md) | How a demonstration becomes a skill draft waiting for review |
 | [anywhere.md](anywhere.md) | Phone-side endpoints for the read-only web console: contract for conversations and running tasks, safety boundaries, known limits and checks; gateway side: [CONSOLE.md](../../companions/relay/CONSOLE.md) |

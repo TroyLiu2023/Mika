@@ -30,8 +30,7 @@ files 目录和 SharedPreferences 里除下面列出的目录以外的全部内�
   - `library-attachments`：文件库附件；
   - `voice-models`：离线语音包（恢复后重新下载）；
   - `call-recordings`：通话录音；
-  - `runs/*/screens`：每次任务运行存下的截图（运行记录本身会备份）；
-  - `personal/replays`：个人模式对话的回放画面。
+  - `runs/*/screens`：每次任务运行存下的截图（运行记录本身会备份）。
 - 无线调试配对（不在 files 目录里；导入后重新配对）和无障碍服务开关（到 Android 设置里重新打开）。
 - 缓存和 WebView 数据（Cookie、网站存储）：它们不在 files 目录里。
 

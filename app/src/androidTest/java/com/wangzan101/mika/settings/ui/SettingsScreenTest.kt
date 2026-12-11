@@ -92,7 +92,7 @@ class SettingsScreenTest {
         compose.setContent {
             SettingsContent(
                 status = ready, androidRelease = "14", mainModel = "DeepSeek", onBack = {}, onProblem = {}, onOpenModels = {},
-                onOpenCalls = {}, onOpenMessagingChannels = {}, onOpenProactive = {}, onOpenAppAccess = {}, onOpenSmsLogin = {},
+                onOpenCalls = {}, onOpenMessagingChannels = {}, onOpenProactive = {}, onOpenAppAccess = {},
                 onOpenDuringWork = {}, capsuleMode = CapsuleMode.Always, onOpenCapsule = {}, onOpenNotifications = {},
                 onOpenBackup = {}, onOpenPersonas = {}, onOpenAdvanced = {},
                 versionName = "0.1.0", onOpenAbout = {}, autoArchiveDays = 7, onOpenAutoArchive = {},

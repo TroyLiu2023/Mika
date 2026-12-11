@@ -61,7 +61,6 @@ internal suspend fun TaskRun.assemblePhone(a: RunAssembly): RunPhone {
     var watcher by a::watcher
     var afterTask by a::afterTask
     var accessGuard by a::accessGuard
-    var smsPrivacy by a::smsPrivacy
     val appAccess = (service.application as MikaApp).appAccess
     val metrics = phoneRuntime.mainScreenMetrics()
     // 在 App 里操作的节奏(设置 › 任务运行,未覆盖的 App 跟随全局;评测、真机验收按钩子覆盖,
@@ -94,9 +93,8 @@ internal suspend fun TaskRun.assemblePhone(a: RunAssembly): RunPhone {
         protectedUi = { appAccess.sensitiveUi }, ownPackage = service.packageName,
         windowToken = { ScreenAccessibility.windowGeneration() },
     ).also { accessGuard = it }
-    val privatePhone = com.wangzan101.mika.core.cap.phone.sms.SmsPrivateScreen(accessedPhone).also { smsPrivacy = it }
     afterTask = phoneScreen.afterTask
-    return RunPhone(appAccess, metrics, pace, shellUp, states, phoneScreen, accessedPhone, privatePhone)
+    return RunPhone(appAccess, metrics, pace, shellUp, states, phoneScreen, accessedPhone)
 }
 
 /**

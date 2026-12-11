@@ -65,7 +65,6 @@ internal object SettingsSearchIndex {
         ),
         pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SPLASH_SKIP, R.string.settings_splash_skip, listOf(CONNECTIONS, R.string.settings_phone_ops)),
         SettingsSearchEntry("app_access", Page(SettingsPage.AppAccess), R.string.appaccess_title, listOf(CONNECTIONS)),
-        SettingsSearchEntry("sms_login", Page(SettingsPage.SmsLogin), R.string.sms_login_title, listOf(CONNECTIONS)),
         SettingsSearchEntry("proactive", Page(SettingsPage.Proactive), R.string.proactive_title, listOf(CONNECTIONS)),
         SettingsSearchEntry("messaging_channels", Page(SettingsPage.MessagingChannels), R.string.messaging_channels_title, listOf(CONNECTIONS)),
         SettingsSearchEntry("wechat", Page(SettingsPage.Wechat), R.string.wechat_title, listOf(CONNECTIONS, R.string.messaging_channels_title)),

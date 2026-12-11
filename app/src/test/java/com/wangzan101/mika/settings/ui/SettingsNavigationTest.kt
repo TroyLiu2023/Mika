@@ -33,7 +33,7 @@ class SettingsNavigationTest {
         assertEquals(SettingsPage.Home, SettingsPage.Home.parent())
 
         for (page in listOf(
-            SettingsPage.Advanced, SettingsPage.AppAccess, SettingsPage.SmsLogin, SettingsPage.PhoneOps,
+            SettingsPage.Advanced, SettingsPage.AppAccess, SettingsPage.PhoneOps,
             SettingsPage.Calls, SettingsPage.MessagingChannels, SettingsPage.DuringWork, SettingsPage.Capsule,
             SettingsPage.Language, SettingsPage.Notifications, SettingsPage.Recommendations,
             SettingsPage.Proactive, SettingsPage.Backup, SettingsPage.Pause,

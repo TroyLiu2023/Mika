@@ -345,7 +345,6 @@ fun SettingsScreen(
             slack = slack,
             onOpenProactive = { page = SettingsPage.Proactive },
             onOpenAppAccess = { page = SettingsPage.AppAccess },
-            onOpenSmsLogin = { page = SettingsPage.SmsLogin },
             onOpenDuringWork = { page = SettingsPage.DuringWork },
             capsuleMode = capsuleMode, onOpenCapsule = { page = SettingsPage.Capsule },
             onOpenNotifications = { page = SettingsPage.Notifications },
@@ -378,7 +377,6 @@ fun SettingsScreen(
             scrollState = pageScrolls.of(SettingsPage.Advanced),
         )
         SettingsPage.AppAccess -> AppAccessScreen(onBack = back)
-        SettingsPage.SmsLogin -> SmsLoginSettingsScreen(onBack = back)
         SettingsPage.MessagingChannels -> MessagingChannelsScreen(
             wechatState = wechatState,
             wechatBound = wechat.store.account() != null,
@@ -618,7 +616,6 @@ internal fun SettingsContent(
     /** 「主动能力」的入口,在「连接与授权」里。 */
     onOpenProactive: () -> Unit = {},
     onOpenAppAccess: () -> Unit = {},
-    onOpenSmsLogin: () -> Unit = {},
     onOpenDuringWork: () -> Unit = {},
     /** 悬浮胶囊此刻的选择,写在「悬浮胶囊」一行的右边。 */
     capsuleMode: CapsuleMode = CapsuleMode.DEFAULT,
@@ -676,7 +673,6 @@ internal fun SettingsContent(
                 RowChevron()
             }
             ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
-            ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
             ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
             ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), onClick = onOpenMessagingChannels) {
                 MessagingChannelsSummary(wechatState, telegramState, discord, slack)

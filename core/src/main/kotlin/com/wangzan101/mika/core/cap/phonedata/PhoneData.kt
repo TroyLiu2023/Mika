@@ -24,7 +24,7 @@ const val PHONE_DATA = "phonedata"
 /** 读哪类数据;App 侧按这些名字分发。 */
 object PhoneDataKinds {
     val read = listOf(
-        "sms", "sms_thread", "call_log", "contacts", "contact", "calendar", "health", "media",
+        "sms", "sms_code", "sms_thread", "call_log", "contacts", "contact", "calendar", "health", "media",
         "clipboard", "device_status", "location", "app_usage", "app_storage", "apps", "system_setting", "notifications", "system_audio",
     )
     val write = listOf(
@@ -109,7 +109,7 @@ internal object PhoneDataRead : PhoneDataTool {
     ) + commonProps + mapOf(
         "type" to str("Sub-type: health record type (steps, heart_rate, sleep, distance, calories, weight...), media type (image, video, audio, file), sms box (inbox, sent, draft, all), setting namespace (system, secure, global)."),
         "key" to str("Setting key for system_setting; package name for app_usage or apps."),
-        "seconds" to int("system_audio only: how long to record, 1-600 (default 15).", 1, 600),
+        "seconds" to int("system_audio: how long to record (default 15); sms_code: how long to wait for the code (default 60). 1-600.", 1, 600),
     ), listOf("kind"))
 
     override suspend fun execute(a: Args, ctx: ToolContext): ToolExecution {

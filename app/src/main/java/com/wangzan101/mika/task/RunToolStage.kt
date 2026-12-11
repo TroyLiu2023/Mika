@@ -36,7 +36,6 @@ import com.wangzan101.mika.core.cap.web.WEB
 
 // 运行装配:工具分发器
 internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: RunPhone, mem: RunMemory, rec: RunRecord, pr: RunPrompt, web: LazyWebPort?): RunTools {
-    var smsLogin by a::smsLogin
     var webStack by a::webStack
     var dispatcher by a::dispatcher
     var approval by a::approval
@@ -50,7 +49,6 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
     val metrics = ph.metrics
     val pace = ph.pace
     val accessedPhone = ph.accessedPhone
-    val privatePhone = ph.privatePhone
     val speed = mem.speed
     val memory = mem.memory
     val taskMemory = mem.taskMemory
@@ -111,7 +109,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
                 WebStack.childPort(service, childSpec.id.value, metrics.widthPixels, metrics.heightPixels,
                     metrics.densityDpi, childResources, env.evalHooks.webAssetLoaders)
             } else web
-            val childTools = toolDispatcher(privatePhone, model.capabilities.vision,
+            val childTools = toolDispatcher(accessedPhone, model.capabilities.vision,
                 web = childWeb, webPacing = { PagePacing.human() }, webPlacePace = { PlacePace.of(catalog.sitePace(it)) },
                 webIdleScroll = { IdleScroll(Random.Default) },
                 appPacing = { pace.appPacing() }, appTempo = { pace.of(it).tempo }, appCapped = { pace.capped(it) }, appIdleScroll = { IdleScroll(Random.Default) },
@@ -151,12 +149,8 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
             resolveWorkspace = { workspaceKey }, conversationIdFor = { conversationId },
             limits = { FeatureFlags.get(service).attachmentLimits() })
     } else null
-    val tools = toolDispatcher(privatePhone, model.capabilities.vision, catalog, recordFrames = true,
+    val tools = toolDispatcher(accessedPhone, model.capabilities.vision, catalog, recordFrames = true,
         vision = visionService,
-        smsLogin = if (allowed.smsLogin && !conditionCheck && !runSpec.readOnly) {
-            com.wangzan101.mika.cap.phone.sms.AndroidSmsLogin(service, phoneServices.smsLogin, appAccess,
-                accessedPhone, privatePhone) { phone?.screen }.also { smsLogin = it }
-        } else null,
         phoneData = (service.application as MikaApp).phoneData.takeIf { !conditionCheck },
         mediaImporter = mediaImports?.takeIf { !conditionCheck }?.let { imports ->
             val phoneData = (service.application as MikaApp).phoneData

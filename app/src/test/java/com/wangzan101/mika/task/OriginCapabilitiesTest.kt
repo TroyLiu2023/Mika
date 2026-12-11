@@ -10,7 +10,7 @@ class OriginCapabilitiesTest {
 
     @Test fun onlyPhoneUiGetsPersonalCapabilities() {
         val personal = listOf<(OriginCapabilities) -> Boolean>(
-            { it.selfPort }, { it.deviceImports }, { it.smsLogin }, { it.notices }, { it.channelOwner },
+            { it.selfPort }, { it.deviceImports }, { it.notices }, { it.channelOwner },
         )
         for (origin in RunOrigin.entries) {
             val caps = OriginCapabilities.of(origin)

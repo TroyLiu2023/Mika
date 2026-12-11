@@ -61,6 +61,7 @@ class AndroidPhoneData(
     override suspend fun read(kind: String, args: JsonObject): JsonObject = run(kind) {
         when (kind) {
             "sms" -> comms.sms(args)
+            "sms_code" -> comms.smsCode(args)
             "sms_thread" -> comms.thread(args)
             "call_log" -> comms.calls(args)
             "contacts" -> comms.contacts(args)

@@ -34,7 +34,7 @@ directories listed below. That covers:
 - The device unlock credential (the PIN or password Mika uses to unlock the phone,
   if you set one) and project environment variables.
 - Settings, including web search/fetch keys, voice/speech accounts, call history and
-  settings, SMS login consent, device directory settings, and the app language.
+  settings, device directory settings, and the app language.
 
 All of these are written to the ZIP in plaintext.
 

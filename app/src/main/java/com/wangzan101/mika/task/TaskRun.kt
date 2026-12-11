@@ -752,7 +752,7 @@ class TaskRun(
                 if (c.connection != null) runCatching { recovery.releaseAnimations(phone?.shell?.takeIf { !shellDied }) }
                 c.watcher?.close()
             } finally {
-                try { c.resources.close() } finally { c.smsLogin?.close() }
+                c.resources.close()
             }
         }
         phone = null

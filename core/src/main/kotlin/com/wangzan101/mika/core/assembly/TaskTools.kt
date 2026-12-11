@@ -182,7 +182,6 @@ fun toolDispatcher(
     phoneData: com.wangzan101.mika.core.cap.phonedata.PhoneDataPort? = null,
     /** 把相册里找到的文件复制进工作区;为空时不提供 copy_media_to_workspace。 */
     mediaImporter: com.wangzan101.mika.core.cap.phonedata.MediaImporter? = null,
-    smsLogin: com.wangzan101.mika.core.cap.phone.sms.SmsLoginPort? = null,
     /** 跨会话任务摘要;给了才提供 task_memory_search / task_memory_timeline / task_memory_step。 */
     taskMemory: com.wangzan101.mika.core.learn.memory.TaskMemoryStore? = null,
     /** 这两天的通知原文和存着的各天、各周、各月的归纳(主动能力攒下的、够格带进任务的);给了才提供 notices_read。 */
@@ -217,7 +216,7 @@ fun toolDispatcher(
     val providers: List<CapabilityProvider> = listOf(
         object : CapabilityProvider {
             override val id = PHONE
-            override fun open(spec: RunSpec) = PhoneCapability(screen, deepLinks, appPacing(), appTempo, appCapped, appIdleScroll(), smsLogin)
+            override fun open(spec: RunSpec) = PhoneCapability(screen, deepLinks, appPacing(), appTempo, appCapped, appIdleScroll())
         },
         object : CapabilityProvider {
             override val id = WEB

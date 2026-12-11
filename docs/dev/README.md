@@ -26,7 +26,6 @@
 
 | 文档 | 讲什么 |
 | --- | --- |
-| [sms-login.md](sms-login.md) | 用户可控短信验证码登录、权限与隐私边界 |
 | [phone-data.md](phone-data.md) | 手机数据直读直写：短信、通话、联系人、日历、健康、设置、开关、App 管理、通知、系统声音 |
 | [main-screen.md](main-screen.md) | 接手用户屏幕上的 App、做完放回用户屏幕 |
 | [app-access.md](app-access.md) | 应用访问规则、主动分享授权与标准手机工具的限制边界 |

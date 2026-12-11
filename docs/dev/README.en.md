@@ -28,7 +28,6 @@ Apart from the knowledge format, the developer docs are in Chinese for now.
 
 | Doc | What it covers |
 | --- | --- |
-| [sms-login.md](sms-login.md) | User-controlled SMS code sign-in, permissions and privacy boundaries |
 | [phone-data.md](phone-data.md) | Reading and writing phone data directly: SMS, calls, contacts, calendar, health, settings, toggles, app management, notifications, system audio |
 | [main-screen.md](main-screen.md) | Taking over an app on the user's screen and handing it back when done |
 | [app-access.md](app-access.md) | App access rules, user-initiated sharing and the limits of the standard phone tools |

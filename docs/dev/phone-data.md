@@ -6,13 +6,13 @@
 
 | 工具 | 风险 | 做什么 |
 |---|---|---|
-| `phone_data_read` | 只读 | `kind` 选一类：sms、sms_thread、call_log、contacts、contact、calendar、health、media、clipboard、device_status、location、app_usage、app_storage、apps、system_setting、notifications、system_audio |
+| `phone_data_read` | 只读 | `kind` 选一类：sms、sms_code、sms_thread、call_log、contacts、contact、calendar、health、media、clipboard、device_status、location、app_usage、app_storage、apps、system_setting、notifications、system_audio |
 | `phone_data_write` | 写 | sms_insert / sms_mark_read / sms_delete、call_log_delete、contact_save / contact_delete、calendar_save / calendar_delete、health_write、clipboard、system_setting、toggle（wifi、bluetooth、mobile_data、airplane、location、nfc、dnd、auto_rotate）、app（force_stop、clear_data、disable、enable、uninstall、grant、revoke）、screen |
 | `sms_send` | 写 | 用 SmsManager 发短信，会等系统的发送回执，最多等 30 秒 |
 
 - 删除、卸载、清数据、发短信都先问用户，审批档位是 Irreversible。其它写操作的档位是 Change。
 - 写操作的结果都带回读字段：`before` / `after` / `expected`、`changed`、`verified`，以及 `state_change_unconfirmed`，模型据此判断到底改成了没有。
-- 验证码不打码，模型读 `kind=sms` 时把 `from` 设成几分钟前即可。
+- 短信验证码：登录等要验证码时，模型点了 App 的「获取验证码」后读 `kind=sms_code`：先看最近 2 分钟收到的，没有就每秒看一次，最多等 `seconds` 秒（默认 60），返回最新一条带验证码短信里的码、发件人和原文，`query` 可以只看某个 App 或服务名的短信；模型自己把码填进去。认码规则在 `VerificationCode`（验证码、校验码、动态码、code、OTP 这类字旁边的 4–8 位数字）。验证码不打码，所有安卓手机通用，不用任何设置；原来那套要先登记 App、控件 ID 的「短信验证码登录」已退役。
 - `from`、`to` 只写日期时按手机时区算：`from` 从当天 0 点起，`to` 到当天结束（`parseTimeEnd`）。`from`、`to` 写同一天，读到的就是这一整天。带时间的值和时间戳照原样（没写时区的仍按手机时区）。
 
 ## 通知与系统声音
@@ -31,7 +31,7 @@
 - 有的系统另加「读取应用列表」运行时权限（`com.android.permission.GET_INSTALLED_APPS`，努比亚、小米等）：系统里定义了这项权限时，`Apps`、`Usage` 两组把它算进去，由助手 `pm grant` 补上；原版安卓没有这项权限，不算。努比亚安卓 16 上实测：没授权时 `getInstalledApplications` 只返回自己，`queryIntentActivities`（桌面入口）不受影响。
 - 设置 → 手机操作 → 手机数据 → 「一键全部授权」可以一次授完，并显示哪几组没授上。
 - 标准接口写不进去的，改由助手以 shell 身份去做，例如非默认短信 App 写短信库、`settings put`、`svc`、`pm`、`cmd`、`dumpsys notification`。
-- 授不上、助手也不在时，如实返回 `permission_missing` / `shell_unavailable`。模型这时照旧去操作 App 的界面。原有的工具（phone_add_calendar_event、phone_system_command、notices_read、短信验证码登录）一个没动。
+- 授不上、助手也不在时，如实返回 `permission_missing` / `shell_unavailable`。模型这时照旧去操作 App 的界面。原有的工具（phone_add_calendar_event、phone_system_command、notices_read）一个没动。
 
 ## 代码
 

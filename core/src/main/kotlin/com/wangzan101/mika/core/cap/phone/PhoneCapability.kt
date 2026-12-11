@@ -39,7 +39,6 @@ internal class PhoneCapability(
     appTempo: (String) -> AppTempo = { AppTempo.NORMAL },
     appCapped: (String) -> Boolean = { false },
     idle: IdleScroll? = null,
-    val smsLogin: com.wangzan101.mika.core.cap.phone.sms.SmsLoginPort? = null,
 ) : Capability {
     val dwell = AppDwell(pacing, appTempo, appCapped, idle)
 

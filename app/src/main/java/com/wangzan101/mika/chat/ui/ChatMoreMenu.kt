@@ -41,11 +41,10 @@ import com.wangzan101.mika.ui.theme.MikaSize
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
 
-/** 聊天页右上角 ⋯:新对话、通话记录、这个对话里的事、通话设置、导出对话(对话里有消息时才有)。 */
+/** 聊天页右上角 ⋯:通话记录、这个对话里的事、通话设置、导出对话(对话里有消息时才有)。新对话在顶栏的笔和侧栏里,这里不重复。 */
 @Composable
 internal fun ChatMoreMenu(
     backdrop: GlassBackdrop?,
-    onNew: () -> Unit,
     onRecords: () -> Unit,
     onTasks: () -> Unit,
     onCallSettings: () -> Unit,
@@ -69,7 +68,6 @@ internal fun ChatMoreMenu(
         }
         // 圆角跟着顶栏那几块按钮走(TopBarShape,14dp),不再用卡片那档 16dp
         DropdownMenu(open, { open = false }, shape = TopBarShape) {
-            MenuRow(R.string.chat_new, MikaIcons.New, "chat-menu-new") { open = false; onNew() }
             MenuRow(R.string.voicecall_records, MikaIcons.Clock, "chat-menu-records") { open = false; onRecords() }
             MenuRow(R.string.chat_menu_tasks, MikaIcons.ListChecks, "chat-menu-tasks") { open = false; onTasks() }
             MenuRow(R.string.voicecall_settings, MikaIcons.Handset, "chat-menu-call-settings") { open = false; onCallSettings() }

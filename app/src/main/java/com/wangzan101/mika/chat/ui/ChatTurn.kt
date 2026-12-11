@@ -105,14 +105,15 @@ internal fun LazyListScope.exchange(
     highlightKey: String? = null,
     /** 终态后的两个新运行入口:true 从摘要断点继续,false 按原目标重新开始。 */
     recover: (Boolean) -> Unit = {},
-    /** 前台回的话紧接在上一条前台回话下面(Mika 连发):左上角收小、和上一条靠近。 */
-    joinedAbove: Boolean = false,
-    /** 下一条前台回话紧接在这条下面。 */
-    joinedBelow: Boolean = false,
+    /** 这一轮前台回的话上面多留的距离(见 [turnGapAbove])。 */
+    gapAbove: androidx.compose.ui.unit.Dp = 0.dp,
+    /** 前台这一轮派出、要画卡片的几件事,和卡片上「查看过程」。 */
+    deskCards: List<com.wangzan101.mika.core.frontdesk.DeskTaskView> = emptyList(),
+    onTaskDetail: (String) -> Unit = {},
 ) {
     // 前台的一轮:用户的话、前台回的话;不走任务那套步骤和状态卡
     if (ex.deskReply != null) {
-        deskExchange(index, ex, conversationId, reduceMotion, highlightKey, joinedAbove, joinedBelow, vm)
+        deskExchange(index, ex, conversationId, reduceMotion, highlightKey, gapAbove, vm, deskCards, onTaskDetail)
         return
     }
     if (ex.goal.isNotEmpty()) item("u$index") {
@@ -371,23 +372,20 @@ internal val ReplyGap = 8.dp
  * 短的贴着字宽,长的铺满;前台回话、汇报、旧式回答都用这一种。
  */
 @Composable
-internal fun Modifier.answerSurface(joinedAbove: Boolean = false): Modifier =
-    background(MikaTheme.colors.answer, if (joinedAbove) MikaShapes.AnswerBubbleJoined else MikaShapes.AnswerBubble)
+internal fun Modifier.answerSurface(): Modifier =
+    background(MikaTheme.colors.answer, MikaShapes.AnswerBubble)
         .padding(horizontal = 13.dp, vertical = 10.dp)
 
-/** Mika 连发时两条回话之间的距离。 */
-internal val JoinedReplyGap = 3.dp
+/** Mika 两次说话(不同两轮)之间的距离;同一轮里几块之间是 [ReplyGap]。 */
+internal val TurnGap = 12.dp
 
 /**
- * 第 [i] 轮前台回的话是否紧接在上一轮前台回话下面:这一轮没有用户的话,上一轮的回话画出来了,
- * 中间也没有时间线、通话线隔开。
+ * 第 [i] 轮前台回的话上面要多留的距离:这一轮没有用户的话(汇报、Mika 接着说)、上面又是别的轮时,
+ * 补到 [TurnGap],让人看出是 Mika 另一次说话;有用户的话隔开或是第一轮时不多留。
  */
-internal fun replyJoinsAbove(exchanges: List<Exchange>, i: Int, calls: CallMarks): Boolean {
-    if (i <= 0 || i > exchanges.lastIndex) return false
-    val ex = exchanges[i]
-    val prev = exchanges[i - 1]
-    if (ex.deskReply == null || ex.goal.isNotEmpty() || !deskReplyShown(ex) || !deskReplyShown(prev)) return false
-    return calls.before(i).isEmpty() && timeMarkAt(exchanges, i, calls) == null
+internal fun turnGapAbove(exchanges: List<Exchange>, i: Int): androidx.compose.ui.unit.Dp {
+    val ex = exchanges.getOrNull(i) ?: return 0.dp
+    return if (i > 0 && ex.deskReply != null && ex.goal.isEmpty()) TurnGap - ReplyGap else 0.dp
 }
 
 // ---------- 进度 ----------

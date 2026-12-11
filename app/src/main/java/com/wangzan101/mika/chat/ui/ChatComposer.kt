@@ -77,7 +77,7 @@ import kotlinx.coroutines.flow.collectLatest
 
 /**
  * 玻璃胶囊输入栏:左边「＋」,右边发送(没内容时灰);任务在跑时多一个停止,补充消息先排在输入栏上方。
- * 聊天走前台:前台在办的事在输入栏上方一条([DeskTray]),输入栏不因为后台任务变忙。
+ * 聊天走前台:前台在办的事画在对话里那一轮下面([deskTaskCards]);卡片滚出屏幕时输入栏上方一行提示([DeskPill]),输入栏不因为后台任务变忙。
  * 「＋」打开功能面板([onPlus],对话页里是从底部升起的列表)。待发的附件在输入栏上方一排([PendingTray])。
  */
 @Composable
@@ -141,14 +141,10 @@ internal fun Composer(
     onVoiceHolding: (Boolean) -> Unit = {},
     sendFromIme: Boolean = false,
     draftKey: String? = null,
-    /** 这条会话前台派过的任务:有在办的就在输入栏上方一条进度条。 */
-    deskTasks: List<com.wangzan101.mika.core.frontdesk.DeskTaskView> = emptyList(),
-    /** 进度条里一件的「停止」。 */
-    onStopTask: (String) -> Unit = {},
-    /** 进度条里一件的「查看详细过程」。 */
-    onTaskDetail: (String) -> Unit = {},
-    /** 进度条里等手机座位的那一行:跳到占着手机的对话。 */
-    onTaskJump: (String) -> Unit = {},
+    /** 前台在办、此刻卡片不在屏幕上的几件:有就在输入栏上方一行提示。 */
+    deskHidden: List<com.wangzan101.mika.core.frontdesk.DeskTaskView> = emptyList(),
+    /** 点那行提示:滚回那件事的卡片。 */
+    onTaskOpen: (String) -> Unit = {},
 ) {
     val c = MikaTheme.colors
     var fieldFocused by remember { mutableStateOf(false) }
@@ -201,7 +197,7 @@ internal fun Composer(
             .padding(start = ComposerInset, end = ComposerInset, top = 10.dp, bottom = 6.dp),
     ) {
         Column(Modifier.fillMaxWidth()) {
-            DeskTray(deskTasks, reduceMotion, backdrop, onStopTask, onTaskDetail, onTaskJump)
+            DeskPill(deskHidden, reduceMotion, backdrop, onTaskOpen)
             FollowUpTray(
                 queued, active = mode != ComposerMode.Idle,
                 onEdit = onEditQueued, onCancel = onCancelQueued, onStartNow = onStartQueued, onActions = onQueueActions,

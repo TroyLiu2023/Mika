@@ -143,19 +143,11 @@ fun TriggerDefinition.toCopyPlanDraft(nowMs: Long): PlanDraft {
     val draft = toPlanDraft().copy(enabled = false)
     return when {
         draft.repeat == PlanRepeat.Daily || draft.repeat == PlanRepeat.Weekly -> draft
-        nextAtMs > nowMs -> {
-            val firstAt = roundedCopyFirstAt(nextAtMs, draft.zone)
-            draft.copy(firstAt = formatPlanEditorTime(firstAt.toLocalDateTime()))
-        }
+        nextAtMs > nowMs -> draft.withCopiedFirstAt(nextAtMs)
         intervalMs != null -> {
             // 首次时间沿原排期递进，执行窗口只在计算实际执行时间时生效。
             val schedule = copy(executionWindowZone = null, executionWindows = emptyList())
-            val firstAt = roundedCopyFirstAt(upcoming(schedule, nowMs + 1, 1).single(), draft.zone)
-            val local = firstAt.toLocalDateTime()
-            draft.copy(
-                firstAt = formatPlanEditorTime(local),
-                copiedFirstAt = firstAt.takeIf { it.offset != local.atZone(it.zone).offset },
-            )
+            draft.withCopiedFirstAt(upcoming(schedule, nowMs + 1, 1).single())
         }
         else -> draft.copy(firstAt = newPlanDraft(nowMs, ZoneId.of(draft.zone)).firstAt)
     }
@@ -168,6 +160,20 @@ fun TriggerDefinition.toCopyPlanDraft(nowMs: Long): PlanDraft {
 private fun roundedCopyFirstAt(atMs: Long, zone: String): ZonedDateTime {
     val time = Instant.ofEpochMilli(atMs).atZone(ZoneId.of(zone))
     return if (time.second == 0 && time.nano == 0) time else time.withSecond(0).withNano(0).plusMinutes(1)
+}
+
+/**
+ * 复制的首次执行时刻：下一次还在将来的，和过期间隔的下一个班次，都从这里走。
+ * 页面只写当地钟点；它恰好是回拨后重复的钟点时(那个钟点当天出现两次)，按钟点解析会落到早的那一次，
+ * 早的那次已经过去就存不下来，所以记下它的偏移([PlanDraft.copiedFirstAt])，保存时照这个还原。
+ */
+private fun PlanDraft.withCopiedFirstAt(atMs: Long): PlanDraft {
+    val firstAt = roundedCopyFirstAt(atMs, zone)
+    val local = firstAt.toLocalDateTime()
+    return copy(
+        firstAt = formatPlanEditorTime(local),
+        copiedFirstAt = firstAt.takeIf { it.offset != local.atZone(it.zone).offset },
+    )
 }
 
 /**

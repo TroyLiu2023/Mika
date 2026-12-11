@@ -1,5 +1,7 @@
 package com.wangzan101.mika.core.frontdesk
 
+import com.wangzan101.mika.core.model.ModelName
+import com.wangzan101.mika.core.model.takeWhole
 import com.wangzan101.mika.core.net.scalar
 import com.wangzan101.mika.core.agent.QuoteMessage
 import com.wangzan101.mika.core.agent.TaskState
@@ -92,7 +94,8 @@ class DeskToolExecutor(
         val fragment = args.scalar("words").orEmpty()
         val words = verifiedWords(args) ?: return wordsRejected()
         val note = args.scalar("note").orEmpty()
-        val title = args.scalar("title")?.ifBlank { null } ?: fragment.take(DESK_LINE_MAX_CHARS)
+        // 名字按 [ModelName] 收:不像名字(超长,在回答或解释)就不收,退回用户的原话,不截一段模型的话凑数
+        val title = ModelName.accept(args.scalar("title"), ModelName.Task) ?: fragment.trim().takeWhole(DESK_LINE_MAX_CHARS)
         // 查重看前台要的是哪件(摘的那段、备注、标题):一句话可以派几件,各件带的整句相同
         val asked = listOf(fragment.trim(), note.trim(), title.trim()).joinToString("\n")
         return dispatching.withLock {
@@ -153,6 +156,8 @@ class DeskToolExecutor(
 
     private fun record(entry: DeskTaskEntry, asked: String = entry.words) {
         ledger.add(entry, asked)
+        // 派单时的名字存下来:重开对话、重启之后这件事还叫这个名字,不再另起一个
+        tasks.named(entry.taskId, entry.title)
         onDispatched(entry)
     }
 

@@ -326,6 +326,8 @@ REST 和长连接都经 `NetProxy`。
   学习与回放只认 Done:准入只有一处判断 `LearnGate.done`(`core/agent/LearnGate.kt`):交出了回答、判下来是 Done、没有退回一次后仍没对上的值;核查跑过的还要核实通过(跑过没通过照样挡住,没跑不挡)。
   个人技能和 App 知识的起草、试用转正式、经验路线的记录和成功计数都只问它(见 §9、§11);记不记路线由 `LearnGate.shouldSaveRoute` 一处判断(开着路线、办成、有运行编号、目标不带用户屏幕)。
 - **独立核查**:`Grounding`(回答里的数字、编号、引文在读过的内容里有没有,算式对不对)和 `Verifier`(独立的核查模型)都在 `core/safety/verify/`,由 `reviewFinalAnswer` 开关控制。产品目前关着(`app/task/RunAgentStage.kt` 和 `app/task/RunToolStage.kt` 里 `reviewFinalAnswer = false`),所以回答都记为「未核实」,见 roadmap「已知问题」;学习看的是结局判定,不受它影响。
+- **模型给的名字一律过 `ModelName`**(`core/model/ModelName.kt`):对话标题、前台派出去的事的名字、个人助手的任务名都是模型起的,统一收:取第一行、去掉引号前缀和结尾标点,超过上限(标题中日韩文 16 字、其余 40;任务名 24 / 60)就不收,绝不截一段凑数。模型有时不起名字而是回答、解释或拒绝那句话(「抱歉，我无法……」),截下来的半句回答会一直挂在列表和卡片上。不收时各自退回:起标题换下一个模型、都不行就不记(界面用第一句话);任务名退回用户的原话。新加由模型起名字的地方照这条走。
+- **一件事的名字只有一份**:派单时定下的名字记成那件事对话的标题(`DeskTaskPort.named`、个人助手 `PersonalActions.start`),卡片、汇报、重开对话后接回都用它,不在别处另起或从目标里截。模型起的标题和用户改的名字分开记(`ConversationStore.titleByModel`),以后要整理模型起的标题时不碰用户改的。
 
 ## 4. 唯一执行入口与工具
 

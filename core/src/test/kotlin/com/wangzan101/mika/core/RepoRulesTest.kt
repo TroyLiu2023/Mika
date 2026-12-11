@@ -74,6 +74,21 @@ class RepoRulesTest {
         assertTrue("core 新开的顶层包文件太少 $bad：先放进已有的组（agent、run、tool、cap、screen、safety、learn、model、device……）", bad.isEmpty())
     }
 
+    // ── 模型输出 ──
+
+    /**
+     * 模型起的名字(对话标题、任务名)过 ModelName.accept:超长就不收、退回用户原话,不截一段凑数。
+     * 起因:轻量模型回答了那句话(「抱歉，我无法……」),被截到 16 字存成标题,任务卡上一直挂着半句回答。
+     * 这里拦的是:存标题(setTitle / rename)、读模型给的 title / name 参数的同一行里用 .take( 截短。
+     */
+    @Test fun modelNamesAreNotCutToFit() {
+        val namedHere = Regex("""(setTitle|rename)\(|(arg|scalar|str|string)\("(title|name)"\)""")
+        val bad = (kt(app) + kt(core)).flatMap { f ->
+            codeLines(f).filter { (_, l) -> namedHere.containsMatchIn(l) && ".take(" in l }.map { (i, _) -> "${rel(f)}:${i + 1}" }
+        }.toList()
+        assertTrue("模型起的名字被截短 $bad:改用 ModelName.accept(超长不收),不收时退回用户原话或不记;见 docs/dev/architecture.md「模型给的名字」", bad.isEmpty())
+    }
+
     // ── 界面 ──
 
     /**

@@ -78,7 +78,8 @@ interface PersonalStore {
 }
 /** Only the Android adapter operates devices. A personal conversation never occupies the task runner. */
 interface PersonalActions {
-    fun start(conversationId: String, goal: String)
+    /** 开始一件任务;[title] 是任务卡上的名字,也记成那个对话的标题,两处一致。 */
+    fun start(conversationId: String, goal: String, title: String)
     fun revise(conversationId: String, instruction: String): String
     fun cancel(conversationId: String): String
     fun remember(text: String, quote: String): String
@@ -292,9 +293,12 @@ class PersonalAgent(
                 val goal = arg("goal").also { require(it.isNotBlank() && it.length <= 12_000) { "任务目标不能为空或过长。" } }
                 val existing = state.value.tasks.find { it.sourceId == source.id && it.goal == goal }
                 if (existing != null) return jsonResult("task_id", existing.id)
-                val task = PersonalTask(ids(), ids(), arg("title").ifBlank { goal.take(36) }.take(80), goal, source.id, clock())
+                // 名字按 ModelName 收:不像名字(超长,在回答或解释)就不收,退回用户这句原话,不截一段模型的话凑数
+                val name = ModelName.accept(arg("title"), ModelName.Task)
+                    ?: source.text.trim().lineSequence().first().takeWhole(FALLBACK_NAME_CHARS)
+                val task = PersonalTask(ids(), ids(), name, goal, source.id, clock())
                 store.update { it.copy(tasks = it.tasks + task, messages = it.messages + entry("task", task.title, task.id)) }
-                try { actions.start(task.conversationId, goal) }
+                try { actions.start(task.conversationId, goal, task.title) }
                 catch (e: Exception) { updateTask(task.id, "failed", result = e.message ?: "任务启动失败", resultSystemType = if (e.message == null) "task_start_failed" else null); throw e }
                 jsonResult("task_id", task.id)
             }
@@ -355,3 +359,6 @@ class PersonalAgent(
         )
     }
 }
+
+/** 模型没给像样的任务名时,用用户那句话的开头当名字,最多这么长(卡片上省略号收尾)。 */
+private const val FALLBACK_NAME_CHARS = 36

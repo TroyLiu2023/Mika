@@ -16,6 +16,9 @@ interface DeskTaskPort {
     suspend fun dispatchWithFiles(parentConversation: String, prepare: suspend (child: String) -> String?): DispatchOutcome =
         DispatchOutcome.Failed("files_unsupported")
 
+    /** 记下派单时给这件任务起的名字([DeskTaskEntry.title]),重开对话时按它接回;不记名字的端口什么也不做。 */
+    fun named(taskId: String, title: String) {}
+
     /** 这件任务的状态;不认识这个编号时为 null。 */
     fun state(taskId: String): StateFlow<TaskState>?
 

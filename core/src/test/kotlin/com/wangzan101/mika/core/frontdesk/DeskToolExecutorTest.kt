@@ -53,6 +53,10 @@ class DeskToolExecutorTest {
         override fun steer(taskId: String, words: String): Boolean = accept.also { steered += taskId to words }
         override fun answer(taskId: String, words: String): Boolean = accept.also { answered += taskId to words }
         override fun cancel(taskId: String): Boolean = accept.also { cancelled += taskId }
+
+        /** 派单时记下的名字(任务编号到名字)。 */
+        val names = HashMap<String, String>()
+        override fun named(taskId: String, title: String) { names[taskId] = title }
     }
 
     private var now = 1_000_000L
@@ -81,6 +85,15 @@ class DeskToolExecutorTest {
 
     private fun dispatch(words: String = "帮我订明天的会议室") =
         run(DeskTools.DISPATCH, "words" to words, "note" to "上午十点左右", "title" to "订会议室")
+
+    /** 名字按 ModelName 收:像名字的照用并存下;不像名字(在回答、解释)的不收,退回用户原话,不截一段凑数。 */
+    @Test
+    fun dispatchKeepsAGoodNameAndRefusesAReplyAsAName() {
+        run(DeskTools.DISPATCH, "words" to "打开设置看看电池", "title" to "查看电池")
+        run(DeskTools.DISPATCH, "words" to "打开设置看看存储", "title" to "抱歉，我无法直接打开您设备上的设置，但可以告诉你怎么在设置里查看")
+        assertEquals(listOf("查看电池", "打开设置看看存储"), ledger.all().map { it.title })
+        assertEquals(mapOf("t1" to "查看电池", "t2" to "打开设置看看存储"), port.names)
+    }
 
     @Test
     fun dispatchRejectsUnverifiedWords() {

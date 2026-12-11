@@ -53,7 +53,7 @@ object DeskTools {
     ) {
         string("words", WORDS_DESCRIPTION)
         string("note", "Your own context for the task (what you understood, details agreed earlier). Kept apart from the user's words.")
-        string("title", "A short label for the task, a few words, in the user's language.")
+        string("title", "A short label for the task, a few words, in the user's language: at most 24 characters if it has Chinese, Japanese or Korean, otherwise 60. Just the label, never a sentence or a reply.")
         string(RESULT_OF, RESULT_OF_DESCRIPTION)
     }
 

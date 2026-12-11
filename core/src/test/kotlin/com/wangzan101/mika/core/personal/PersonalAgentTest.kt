@@ -19,7 +19,8 @@ class PersonalAgentTest {
     private class Actions : PersonalActions {
         val started = mutableListOf<Pair<String, String>>()
         val revised = mutableListOf<Pair<String, String>>()
-        override fun start(conversationId: String, goal: String) { started += conversationId to goal }
+        val titles = mutableListOf<String>()
+        override fun start(conversationId: String, goal: String, title: String) { started += conversationId to goal; titles += title }
         override fun revise(conversationId: String, instruction: String): String { revised += conversationId to instruction; return "已补充" }
         override fun cancel(conversationId: String) = "已请求停止"
         override fun remember(text: String, quote: String) = "已记住"
@@ -88,6 +89,26 @@ class PersonalAgentTest {
         assertEquals(1, store.state.value.messages.count { it.role == "assistant" && it.taskId == task.id })
         assertFalse(store.state.value.messages.single { it.role == "assistant" && it.taskId == task.id }.systemType != null)
         assertTrue(store.state.value.tasks.single().delivered)
+    }
+
+    /** 任务名按 ModelName 收:像名字的照用,对话标题和卡片同一个;不像名字的不收,退回用户原话,不截一段目标凑数。 */
+    @Test fun taskNameIsCheckedAndSharedWithItsConversation() = runTest {
+        val store = Store()
+        val actions = Actions()
+        var invocation = 0
+        val long = "抱歉，我没法直接替你在网上查找资料，不过我可以把这件事交给后台去查找开源个人助手项目"
+        val model = Model {
+            when (invocation++) {
+                0 -> call("c1", "delegate_task", """{"title":"整理资料","goal":"查找开源个人助手项目"}""")
+                2 -> call("c2", "delegate_task", """{"title":"$long","goal":"查找开源个人助手项目的许可证"}""")
+                else -> text("好")
+            }
+        }
+        val agent = PersonalAgent(store, backgroundScope, { model }, actions)
+        agent.send("帮我查几个开源个人助手项目"); runCurrent()
+        agent.send("再看看它们的许可证"); runCurrent()
+        assertEquals(listOf("整理资料", "再看看它们的许可证"), store.state.value.tasks.map { it.title })
+        assertEquals(store.state.value.tasks.map { it.title }, actions.titles)
     }
 
     @Test fun explicitAmendmentTargetsOwnedTaskWithoutCreatingNewOne() = runTest {

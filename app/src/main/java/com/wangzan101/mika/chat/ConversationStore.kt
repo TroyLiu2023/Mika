@@ -387,18 +387,51 @@ class ConversationStore(
     }
 
     /**
-     * 给对话记下起好的标题;已经有标题(起好的或用户改的)就不动(标题只起一次)。写进去了返回 true。
-     * 所以后台起标题晚到时,用户先改的名字不会被盖掉。
+     * 给对话记下起好的标题(模型起的、派单时给的名字);已经有标题(起好的或用户改的)就不动(标题只起一次)。写进去了返回 true。
+     * 所以后台起标题晚到时,用户先改的名字不会被盖掉。旁边记一个 `.title_auto` 标记,和用户改的名字分开([titleByModel])。
      */
     @Synchronized
     fun setTitle(conversationId: String, title: String): Boolean {
         if (title(conversationId) != null) return false
-        return writeTitle(conversationId, title)
+        val ok = writeTitle(conversationId, title)
+        if (ok) runCatching { autoTitleFile(conversationId).writeText("") }
+        return ok
     }
 
-    /** 用户给对话改名:不管有没有标题都换成 [title];空的不改。写进去了返回 true。 */
+    /** 用户给对话改名:不管有没有标题都换成 [title];空的不改。写进去了返回 true。改过就不再算模型起的。 */
     @Synchronized
-    fun rename(conversationId: String, title: String): Boolean = writeTitle(conversationId, title)
+    fun rename(conversationId: String, title: String): Boolean {
+        val ok = writeTitle(conversationId, title)
+        if (ok) autoTitleFile(conversationId).delete()
+        return ok
+    }
+
+    /** 这个标题是模型起的(或派单时给的),不是用户改的。分开记之前存下的旧标题两样都不是。 */
+    @Synchronized
+    fun titleByModel(conversationId: String): Boolean = autoTitleFile(conversationId).isFile
+
+    /**
+     * 一次性清掉以前起坏的标题:以前模型的回复超长时被截到正好上限存下([shouldDrop] 认这种),名字成了半句回答。
+     * 只看分开记之前的旧标题(没有模型标记的);删掉后界面退回第一句话。做过一次就记下,之后不再扫。返回清掉几个。
+     */
+    @Synchronized
+    fun dropOldCutTitles(shouldDrop: (String) -> Boolean): Int {
+        val done = File(dir, TITLES_CHECKED)
+        if (done.isFile) return 0
+        var dropped = 0
+        dir.listFiles { f -> f.name.endsWith(".title") }?.forEach { f ->
+            val id = f.name.removeSuffix(".title")
+            val title = runCatching { f.readText().trim() }.getOrNull() ?: return@forEach
+            if (autoTitleFile(id).isFile || !shouldDrop(title)) return@forEach
+            if (f.delete()) {
+                dropped++
+                touch(id) { it.copy(title = null) }
+                _changes.tryEmit(id)
+            }
+        }
+        if (dir.isDirectory) runCatching { done.writeText("1") }
+        return dropped
+    }
 
     private fun writeTitle(conversationId: String, title: String): Boolean {
         val t = title.trim()
@@ -1059,11 +1092,15 @@ class ConversationStore(
         /** 对话自己的运行设置；不是一轮对话，不进入列表、归档或导出。 */
         private const val SETTINGS_SUFFIX = ".settings.json"
         private const val DESK_PARENT_SUFFIX = ".desk_parent"
+        /** 旧标题清理做过的标记(见 [dropOldCutTitles])。 */
+        private const val TITLES_CHECKED = "titles-checked"
     }
 
     // id 来自 newConversation 或外部传入,只留安全字符,免得拼出目录外的路径
     private fun file(id: String) = File(dir, "${safe(id)}.json")
     private fun titleFile(id: String) = File(dir, "${safe(id)}.title")
+    /** 标题是模型起的标记;跟在对话文件名后面,删对话时一起删。 */
+    private fun autoTitleFile(id: String) = File(dir, "${safe(id)}.json.title_auto")
     private fun pinFile(id: String) = File(dir, "${safe(id)}.pin")
     private fun pageFile(id: String) = File(dir, "${safe(id)}.page")
     private fun branchFile(id: String) = File(dir, "${safe(id)}.branch")

@@ -77,6 +77,11 @@ class AppDeskTaskPort(
 
     private val followed = HashMap<String, Followed>()
 
+    /** 派单时的名字记成子会话的标题(模型标记,用户改名照样优先);重开对话时 [DeskRegistry] 按它接回。 */
+    override fun named(taskId: String, title: String) {
+        conversations.setTitle(taskId, title)
+    }
+
     /** 前台会话里用户早先发过的文件一并放进子会话,在说明后面列出来,后台任务能直接打开。 */
     override fun dispatch(words: String, note: String, parentConversation: String): DispatchOutcome {
         val child = openChild(parentConversation)

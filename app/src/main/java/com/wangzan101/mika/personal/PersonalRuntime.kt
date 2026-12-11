@@ -69,8 +69,9 @@ class PersonalRuntime(private val app: MikaApp) {
     val store = FilePersonalStore(File(app.filesDir, "personal/main-v1.json"))
     private val replays by lazy { PersonalReplayStore(File(app.filesDir, "personal/replays")) }
     private val actions = object : PersonalActions {
-        override fun start(conversationId: String, goal: String) {
-            app.conversations.setTitle(conversationId, goal.take(50))
+        override fun start(conversationId: String, goal: String, title: String) {
+            // 对话标题和任务卡上的名字同一个,不再从交给后台的长目标里截一段
+            app.conversations.setTitle(conversationId, title)
             TaskService.start(app, goal, conversationId)
         }
         override fun revise(conversationId: String, instruction: String): String {

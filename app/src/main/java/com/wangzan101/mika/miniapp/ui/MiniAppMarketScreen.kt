@@ -1,6 +1,8 @@
 package com.wangzan101.mika.miniapp.ui
 
 import android.text.format.Formatter
+import com.wangzan101.mika.ui.components.ErrorNote
+import com.wangzan101.mika.ui.components.LoadingNote
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -101,7 +103,7 @@ internal fun MiniAppMarketScreen(onBack: () -> Unit) {
             }
         }
         when {
-            current == null -> EmptyNote(stringResource(R.string.loading))
+            current == null -> LoadingNote()
             current.isEmpty() -> {
                 EmptyNote(stringResource(R.string.miniapp_market_no_repo))
                 RowActions { MikaButton(stringResource(R.string.miniapp_market_set_repo), { editing = true }, size = ButtonSize.Small) }
@@ -111,11 +113,8 @@ internal fun MiniAppMarketScreen(onBack: () -> Unit) {
                 GroupLabel(stringResource(R.string.miniapp_market_apps))
                 GroupCard {
                     when {
-                        index.error != null -> {
-                            EmptyNote(stringResource(R.string.miniapp_market_failed))
-                            RowActions { MikaButton(stringResource(R.string.retry), { refresh++ }, size = ButtonSize.Small) }
-                        }
-                        index.value == null -> EmptyNote(stringResource(R.string.loading))
+                        index.error != null -> ErrorNote(stringResource(R.string.miniapp_market_failed), onRetry = { refresh++ })
+                        index.value == null -> LoadingNote()
                         index.value.isEmpty() -> EmptyNote(stringResource(R.string.miniapp_market_empty))
                         else -> index.value.forEachIndexed { i, app ->
                             ListRow(

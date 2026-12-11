@@ -4,6 +4,10 @@
 
 - **样式**:颜色(浅色、深色两套,跟随系统;强调色可在设置 › 语言与外观里换,`ThemeAccent`,只替换 `accent` / `accentSoft` / `onAccent`,默认蓝色即原来两套,`Colors.kt` 的 `palette`;还可以设背景图片,见下)、字号、尺寸、圆角、动效时长都是令牌,在 `app/ui/theme/`(`Theme.kt` 的 `MikaTheme`、`Colors.kt`、`Tokens.kt`);线条图标在 `app/ui/theme/Icons.kt`;分组卡片、列表行、开关、按钮、顶栏、玻璃输入栏等通用组件在 `app/ui/components/`。
   页面只从这里取色和取组件,不写死色值。
+  Material 的字号表也换成了 `MikaType`(`Theme.kt` 里的字号表),没写 style 的文字和 Material 组件自带的字都落在同一套字号上。
+  弹窗、底部面板、输入框、按钮用 `MikaDialog()`、`MikaSheet()`(选项列表用 `ActionSheet`)、`MikaTextField()`、`MikaButton()`,页面里不直接用 Material 原件(`RepoRulesTest.pagesUseMikaComponents` 守着)。
+  列表的三种状态用同一组组件,位置一致、换来换去不跳:空的是 `EmptyNote()`,还在读是 `LoadingNote()`,整块读失败是 `ErrorNote()`(可带重试);页面里某个操作失败的提示用 `NoticeBanner()`。
+  页面整体样式按路由定(`Navigation.kt` 的 `Route.style`:浅灰页、纯白分组的简约列表,或页面自己定),`MikaRoot()` 统一套上,调用处不再各自包 `PlainListTheme()`;新加页面时这张穷举表要求选一种。
   玻璃输入栏在安卓 12 起做背景模糊,更早的系统用不透明底。
 - **背景图片**(`app/ui/theme/SkinImage.kt`、`SkinAccent.kt`,设置在 `settings/SkinSpec.kt`):设置 › 语言与外观里从系统照片选择器选一张图,缩到屏幕大小、重新编码成 WebP 存在 `files/skin/`(不带原图 EXIF),导入时顺带取出图上的主色相。
   页面底(`app/ui/components/Surfaces.kt`)铺满图片(裁掉多出的部分,上下位置可调)再盖一层页面底色的遮罩(75%–92%),卡片照旧不透明;模糊靠先缩小再放大,安卓 11 也能用。

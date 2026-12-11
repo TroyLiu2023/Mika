@@ -425,7 +425,7 @@ private fun CallSettingsWorkspace(
     }
 
     pendingReuse?.let { (number, brief) ->
-        AlertDialog(
+        MikaDialog(
             onDismissRequest = { pendingReuse = null },
             title = { Text(stringResource(R.string.calls_task_replace_title)) },
             text = { Text(stringResource(R.string.calls_task_replace_note)) },
@@ -504,7 +504,7 @@ internal fun CurrentCallCard(
     var showActiveTask by rememberSaveable(state.callId) { mutableStateOf(false) }
     if (showActiveTask && state.activeTask != null) {
         val task = state.activeTask
-        AlertDialog(
+        MikaDialog(
             onDismissRequest = { showActiveTask = false },
             title = { Text(stringResource(R.string.calls_record_brief)) },
             text = {
@@ -590,16 +590,13 @@ internal fun CurrentCallCard(
                             showTakeover -> Triple(R.string.calls_takeover, onTakeover, "call-takeover")
                             else -> Triple(R.string.calls_answer, onAnswer, "call-answer")
                         }
-                        Button(onClick = action.second, enabled = if (cancelManual || showTakeover) canControl else canAnswer,
-                            modifier = Modifier.weight(1.25f).heightIn(min = 48.dp).testTag(action.third),
-                            shape = MikaShapes.Button, contentPadding = PaddingValues(horizontal = 7.dp, vertical = 6.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = MikaTheme.colors.accent, contentColor = MikaTheme.colors.onAccent),
-                        ) { Text(stringResource(action.first), textAlign = TextAlign.Center) }
+                        MikaButton(stringResource(action.first), action.second,
+                            Modifier.weight(1.25f).testTag(action.third),
+                            enabled = if (cancelManual || showTakeover) canControl else canAnswer, maxLines = 2)
                     }
-                    if (cancelAuto) OutlinedButton(onClick = onCancelAuto, enabled = canControl,
-                        modifier = Modifier.weight(1.25f).heightIn(min = 48.dp).testTag("call-cancel-auto"),
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
-                    ) { Text(stringResource(R.string.calls_auto_cancel), textAlign = TextAlign.Center) }
+                    if (cancelAuto) MikaButton(stringResource(R.string.calls_auto_cancel), onCancelAuto,
+                        Modifier.weight(1.25f).testTag("call-cancel-auto"),
+                        kind = ButtonKind.Secondary, enabled = canControl, maxLines = 2)
                     if (state.canHangUp) TextButton(onClick = onHangup, enabled = canControl,
                         modifier = Modifier.weight(.85f).heightIn(min = 48.dp).testTag("call-hangup"),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
@@ -860,11 +857,7 @@ internal fun CallExpandIcon(expanded: Boolean) {
 
 @Composable
 internal fun CallPrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(
-        onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
-        shape = MikaShapes.Button,
-        colors = ButtonDefaults.buttonColors(containerColor = MikaTheme.colors.accent, contentColor = MikaTheme.colors.onAccent),
-    ) { Text(text) }
+    MikaButton(text, onClick, modifier.fillMaxWidth(), enabled = enabled)
 }
 
 @Composable
@@ -899,7 +892,7 @@ private fun CallProfileDialog(config: CallConfig, onDismiss: () -> Unit, onSave:
     var error by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val duration = seconds.toIntOrNull()?.takeIf { it == 0 || it in CallPolicy.MIN_SECONDS..CallPolicy.MAX_SECONDS }
-    AlertDialog(
+    MikaDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(stringResource(R.string.calls_profile)) },
         text = {

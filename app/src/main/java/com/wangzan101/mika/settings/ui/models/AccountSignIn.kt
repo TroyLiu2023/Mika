@@ -1,6 +1,7 @@
 package com.wangzan101.mika.settings.ui.models
 
 import android.content.ClipData
+import com.wangzan101.mika.ui.components.MikaSheet
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
@@ -14,9 +15,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,11 +124,8 @@ class SignInSheetActions(
 @Composable
 internal fun SignInSheet(ui: ModelSetupUi, kind: SignInKind, actions: SignInSheetActions) {
     val c = MikaTheme.colors
-    ModalBottomSheet(
+    MikaSheet(
         onDismissRequest = actions.dismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = c.surface,
-        shape = MikaShapes.SheetTop,
     ) {
         SignInSheetBody(ui, kind, actions)
     }

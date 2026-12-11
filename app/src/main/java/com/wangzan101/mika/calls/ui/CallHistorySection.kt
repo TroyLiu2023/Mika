@@ -226,7 +226,7 @@ internal fun CallHistorySection(
         }
     }
 
-    if (pendingClear) AlertDialog(
+    if (pendingClear) MikaDialog(
         onDismissRequest = { pendingClear = false },
         title = { Text(stringResource(R.string.calls_history_clear)) },
         text = { Text(stringResource(R.string.calls_history_clear_confirm)) },
@@ -244,7 +244,7 @@ internal fun CallHistorySection(
     )
 
     val toDelete = history.firstOrNull { it.id == pendingDelete }
-    if (toDelete != null) AlertDialog(
+    if (toDelete != null) MikaDialog(
         onDismissRequest = { pendingDelete = null },
         title = { Text(stringResource(R.string.calls_history_delete)) },
         text = {

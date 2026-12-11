@@ -93,7 +93,7 @@ fun SmsLoginSettingsScreen(onBack: () -> Unit) {
         if (ok) editing = false
         ok
     }
-    if (disclosure) AlertDialog(
+    if (disclosure) MikaDialog(
         onDismissRequest = { disclosure = false },
         title = { Text(stringResource(R.string.sms_login_title)) },
         text = { Text(stringResource(R.string.sms_login_disclosure)) },
@@ -125,7 +125,7 @@ private fun SmsProfileEditor(initial: SmsLoginProfile?, onCancel: () -> Unit, on
             "success" to p.successView, "successText" to p.successText, "successAccount" to p.successAccountView)) }
     } }
     var failed by remember { mutableStateOf(false) }
-    AlertDialog(onDismissRequest = onCancel, title = { Text(stringResource(R.string.sms_profile_title)) }, text = {
+    MikaDialog(onDismissRequest = onCancel, title = { Text(stringResource(R.string.sms_profile_title)) }, text = {
         Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.sms_profile_help))
             labels.forEach { (key, label) -> MikaTextField(values.getValue(key), { values[key] = it.trim().take(250) },

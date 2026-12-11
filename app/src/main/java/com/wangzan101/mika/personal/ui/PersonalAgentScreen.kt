@@ -1,6 +1,10 @@
 package com.wangzan101.mika.personal.ui
 
 import androidx.compose.foundation.rememberScrollState
+import com.wangzan101.mika.ui.components.MikaDialog
+import com.wangzan101.mika.ui.components.MikaSheet
+import com.wangzan101.mika.ui.components.LoadingNote
+import com.wangzan101.mika.ui.components.EmptyNote
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -293,7 +297,7 @@ fun PersonalAgentScreen(
         }
     }
     val actionErrorText = actionError?.let { personalStopErrorText(context, it) }
-    (sendError ?: actionErrorText)?.let { error -> AlertDialog(onDismissRequest = { sendError = null; runtime.clearError() }, text = { Text(error) },
+    (sendError ?: actionErrorText)?.let { error -> MikaDialog(onDismissRequest = { sendError = null; runtime.clearError() }, text = { Text(error) },
         confirmButton = { TextButton(onClick = { sendError = null; runtime.clearError() }) { Text(stringResource(R.string.personal_ok)) } }) }
 }
 
@@ -387,7 +391,7 @@ internal fun PersonalProfileDialog(
                 Box(Modifier.fillMaxWidth().heightIn(min = 136.dp, max = maxContentHeight)) {
                     if (tab == PersonalProfileTab.Tasks) {
                         if (tasks.isEmpty()) {
-                            Text(stringResource(R.string.personal_no_tasks), Modifier.align(Alignment.Center), style = MikaType.Body, color = c.ink2)
+                            EmptyNote(stringResource(R.string.personal_no_tasks), Modifier.align(Alignment.Center))
                         } else {
                             LazyColumn(
                                 Modifier.fillMaxWidth(),
@@ -401,7 +405,7 @@ internal fun PersonalProfileDialog(
                         val model by rememberMemoryViewModel(memoryRuntime)
                         val vm = model
                         if (vm == null) {
-                            CircularProgressIndicator(Modifier.align(Alignment.Center).size(24.dp))
+                            LoadingNote(modifier = Modifier.align(Alignment.Center))
                         } else {
                             val ui by vm.ui.collectAsState()
                             key(tab) {
@@ -607,10 +611,8 @@ private fun PersonalTaskSheet(
     val c = MikaTheme.colors
     val tone = personalTaskTone(task)
     val context = LocalContext.current
-    ModalBottomSheet(
+    MikaSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = c.surface,
     ) {
         Column(
             Modifier.fillMaxWidth().heightIn(max = 580.dp).padding(horizontal = MikaSpace.S20)

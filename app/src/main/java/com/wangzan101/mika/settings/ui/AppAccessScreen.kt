@@ -304,10 +304,9 @@ fun AppAccessScreen(
                 )
             ) {
                 AppAccessListMode.Loading -> {
-                    EmptyNote(
+                    LoadingNote(
                         stringResource(R.string.appaccess_loading),
                         Modifier.testTag("appaccess-loading"),
-                        loading = true,
                     )
                 }
                 AppAccessListMode.EmptySearch -> {

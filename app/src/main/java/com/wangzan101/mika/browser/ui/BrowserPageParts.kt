@@ -1,6 +1,7 @@
 package com.wangzan101.mika.browser.ui
 
 import com.wangzan101.mika.R
+import com.wangzan101.mika.ui.components.MikaSheet
 import com.wangzan101.mika.i18n.tr
 import android.graphics.BitmapFactory
 import android.util.LruCache
@@ -33,11 +34,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import com.wangzan101.mika.ui.components.MikaTextField
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -313,7 +312,7 @@ fun BrowserMoreSheet(
     onClearData: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = c.surface, shape = MikaShapes.SheetTop) {
+    MikaSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 8.dp).testTag("browser-more")) {
             if (face != null && host != null) {
                 Row(
@@ -377,11 +376,8 @@ fun BookmarksSheet(
     val c = MikaTheme.colors
     var editing by rememberSaveable { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<PageBookmark?>(null) }
-    ModalBottomSheet(
+    MikaSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = c.surface,
-        shape = MikaShapes.SheetTop,
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 8.dp).testTag("browser-bookmarks")) {
             Row(

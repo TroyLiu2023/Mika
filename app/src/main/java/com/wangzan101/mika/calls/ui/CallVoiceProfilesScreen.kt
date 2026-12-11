@@ -118,7 +118,7 @@ internal fun CallVoiceProfilesScreen(runtime: CallRuntime, onBack: () -> Unit) {
         }
     }
     deleting?.let { profile ->
-        AlertDialog(
+        MikaDialog(
             onDismissRequest = { deleting = null },
             title = { Text(stringResource(R.string.calls_voice_delete)) },
             text = { Text(stringResource(R.string.calls_voice_delete_confirm, profile.name)) },
@@ -154,7 +154,7 @@ private fun CallVoiceProfileDialog(
     val configured = profile?.credentialsConfigured == true
     val valid = name.isNotBlank() && endpoint.startsWith("wss://") && model.isNotBlank() &&
         (!legacy || (appId.isBlank() && accessKey.isBlank()) || (appId.isNotBlank() && accessKey.isNotBlank()))
-    AlertDialog(
+    MikaDialog(
         onDismissRequest = { if (!externalBusy) onDismiss() },
         title = { Text(stringResource(if (profile == null) R.string.calls_voice_add else R.string.calls_voice_edit)) },
         text = {

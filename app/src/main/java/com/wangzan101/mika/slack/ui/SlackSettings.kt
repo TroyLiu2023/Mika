@@ -1,6 +1,7 @@
 package com.wangzan101.mika.slack.ui
 
 import android.content.Intent
+import com.wangzan101.mika.ui.components.MikaTextField
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -211,7 +210,7 @@ fun SlackSettingsScreen(
                         Modifier.fillMaxWidth().padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        OutlinedTextField(
+                        MikaTextField(
                             value = rawBotToken,
                             onValueChange = {
                                 rawBotToken = it
@@ -236,7 +235,7 @@ fun SlackSettingsScreen(
                                 }
                             },
                         )
-                        OutlinedTextField(
+                        MikaTextField(
                             value = rawAppToken,
                             onValueChange = {
                                 rawAppToken = it
@@ -438,12 +437,7 @@ fun SlackSettingsScreen(
             )
 
             if (socketDisabled || current is ChannelConnectionState.NeedsBinding) {
-                OutlinedButton(
-                    onClick = { openUrl(SlackApi.APPS_PORTAL_URL) },
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                ) {
-                    Text(stringResource(R.string.slack_open_portal))
-                }
+                MikaButton(stringResource(R.string.slack_open_portal), { openUrl(SlackApi.APPS_PORTAL_URL) }, Modifier.fillMaxWidth().padding(bottom = 12.dp), kind = ButtonKind.Secondary)
             }
 
             GroupLabel(stringResource(R.string.slack_account_section))

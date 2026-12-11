@@ -24,6 +24,11 @@ data class PendingChannelMessage(
     @SerialName("imageFailure") val noticeOnly: Boolean = false,
     /** Null identifies journal records written before image replies were marked explicitly. */
     val requireMatchingAsk: Boolean? = null,
+    /**
+     * 起任务的那条消息里还带着收不了的附件(图片和文件混在一条消息里,图片照常起任务):交出任务之前另回这一句。
+     * 跟着这条记录一起落盘,重投时和任务一起重来。
+     */
+    val alsoNotice: String? = null,
 )
 
 /**
@@ -31,7 +36,8 @@ data class PendingChannelMessage(
  * - 任务正在等用户回答时,新消息带上那个提问的编号,网关才会把它当作回答而不是新任务;
  * - 没引用回复的纯「停止」不带编号,让它停掉整条线;
  * - 带图的消息在收图前后提问换了,就只确认收下,不当回答;
- * - 图片收不下来、消息类型不支持([isUnsupported])的消息只回一条 [Delivery.Notice] 再确认,不起任务。
+ * - 图片收不下来、消息类型不支持([isUnsupported])的消息只回一条 [Delivery.Notice] 再确认,不起任务;
+ * - 一条消息里图片和别的附件混在一起时,图片照常起任务,收不了的那几个另回一句提示([PendingChannelMessage.alsoNotice])。
  *
  * 各渠道只在确认了是已绑定的主人(或群聊开关让收的群里那一方)之后才把消息交到这里,别人的消息照旧在渠道里忽略。
  * 群里每个发言人各有一条线(见 ChannelPeer.group),提问编号、停止、取消都只在自己那条线上,碰不到别人的任务。
@@ -59,6 +65,15 @@ class ChannelInbox(
     /** 不支持的消息回给主人的那句话,按 App 当前语言。 */
     fun unsupportedText(): String = tr(R.string.channel_unsupported_message)
 
+    /**
+     * 一条消息能带多个附件的渠道(Discord、Slack)怎么收这一条:[unsupported] 为真时整条只回提示、不起任务;
+     * 否则 [alsoNotice] 是交出任务之前要另回的那句:图片和别的附件混在一条里时,不让收不了的那几个把图片一起拖下水,
+     * 图片照常起任务(同 Telegram 相册里混着视频)。
+     */
+    fun verdict(text: String, hasImages: Boolean, otherAttachments: Boolean): Pair<Boolean, String?> =
+        if (hasImages) false to if (otherAttachments) unsupportedText() else null
+        else isUnsupported(text, hasImages = false, otherAttachments) to null
+
     suspend fun dispatch(
         pending: PendingChannelMessage,
         sink: ChannelInputSink,
@@ -74,6 +89,12 @@ class ChannelInbox(
             reportNotice(pending.peer, notice)
             acknowledge()
         } else {
+            // 先回那句提示再交任务,和只回提示的那条路顺序一样
+            pending.alsoNotice?.let {
+                reportNotice(pending.peer, Delivery.Notice(
+                    "$channelId:notice:${pending.peer.threadId}:${pending.messageId}:attachments", pending.peer.threadId, it,
+                ))
+            }
             sink.receive(ChannelInput.Text(pending.peer, pending.messageId, pending.text, pending.replyToAskId, requireMatchingAsk))
         }
     }

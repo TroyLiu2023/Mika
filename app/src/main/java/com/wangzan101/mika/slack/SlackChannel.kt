@@ -159,7 +159,8 @@ class SlackChannel(
         }
         val askId = incoming.askId
         val hasImages = message.files.any { it.isImage() }
-        val pending = if (inbox.isUnsupported(text, hasImages, otherAttachments = message.files.any { !it.isImage() })) {
+        val (unsupported, alsoNotice) = inbox.verdict(text, hasImages, otherAttachments = message.files.any { !it.isImage() })
+        val pending = if (unsupported) {
             PendingChannelMessage(message.eventId, peer, inbox.unsupportedText(), noticeOnly = true)
         } else if (!hasImages) {
             PendingChannelMessage(
@@ -181,6 +182,7 @@ class SlackChannel(
                     message.eventId, peer, AttachmentLines.composeBytes(text, saved.map { it.workspacePath to it.bytes }),
                     replyToAskId = askId,
                     requireMatchingAsk = askId != null,
+                    alsoNotice = alsoNotice,
                 )
             } catch (e: CancellationException) {
                 throw e

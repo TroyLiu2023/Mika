@@ -62,7 +62,7 @@ class SettingsScreenTest {
                 onOpenMessagingChannels = { opened += "messaging" }, onOpenProactive = { opened += "proactive" },
                 capsuleMode = CapsuleMode.DuringTasks, onOpenCapsule = { opened += "capsule" }, onOpenNotifications = { opened += "notifications" },
                 onOpenLanguage = { opened += "language" }, onOpenAppAccess = { opened += "access" },
-                onOpenMemory = { opened += "memory" }, onOpenAdvanced = { opened += "advanced" },
+                onOpenAdvanced = { opened += "advanced" },
                 versionName = "0.1.0", onOpenAbout = { opened += "about" },
             )
         }
@@ -93,7 +93,7 @@ class SettingsScreenTest {
                 status = ready, androidRelease = "14", mainModel = "DeepSeek", onBack = {}, onProblem = {}, onOpenModels = {},
                 onOpenCalls = {}, onOpenMessagingChannels = {}, onOpenProactive = {}, onOpenAppAccess = {}, onOpenSmsLogin = {},
                 onOpenDuringWork = {}, capsuleMode = CapsuleMode.Always, onOpenCapsule = {}, onOpenNotifications = {},
-                onOpenMemory = {}, onOpenBackup = {}, onOpenRecommendations = {}, onOpenPersonas = {}, onOpenAdvanced = {},
+                onOpenBackup = {}, onOpenPersonas = {}, onOpenAdvanced = {},
                 versionName = "0.1.0", onOpenAbout = {}, onPersonalStart = {}, autoArchiveDays = 7, onOpenAutoArchive = {},
             )
         }
@@ -127,12 +127,13 @@ class SettingsScreenTest {
     fun homeRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
         home(opened = opened)
-        // 「主动能力」在「微信」和「任务运行」之间
-        for (t in listOf("模型", "手机操作", "微信", "主动能力", "任务运行", "悬浮胶囊", "语言与外观", "通知", "记忆与数据", "应用访问", "高级与其他", "关于 Mika")) {
+        // 首页只放配置:连接与授权、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
+        for (t in listOf("模型", "手机操作", "应用访问", "主动能力", "消息渠道", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
             scrollTo(t)
             compose.onNodeWithText(t).performClick()
         }
-        assertEquals(listOf("models", "phone", "wechat", "proactive", "work", "capsule", "language", "notifications", "memory", "access", "advanced", "about"), opened)
+        assertEquals(listOf("models", "phone", "access", "proactive", "messaging", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
+        for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
     }
 
     /** 高级与其他集中放连接、维护和工程入口,各行仍打开原来的子页。 */

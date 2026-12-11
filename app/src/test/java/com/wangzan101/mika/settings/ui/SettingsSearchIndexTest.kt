@@ -103,6 +103,17 @@ class SettingsSearchIndexTest {
         assertTrue(sandbox.path.startsWith(ResFileTexts.chinese.strings.getValue("settings_advanced")))
     }
 
+    /** 侧栏格子里的功能不在设置里;搜索照样找得到,位置写「侧栏」,不写一个设置里找不到的分组。 */
+    @Test
+    fun sidebarFeaturesAreFoundUnderTheSidebar() {
+        val sidebar = listOf("plans", "miniapps", "files", "recommendations", "checklists", "workflows", "memory", "personal")
+        for (id in sidebar) {
+            val e = entries.single { it.id == id }
+            assertEquals(id, com.wangzan101.mika.R.string.settings_path_sidebar, e.path.first())
+        }
+        assertTrue(entries.filter { it.id !in sidebar }.none { it.path.firstOrNull() == com.wangzan101.mika.R.string.settings_path_sidebar })
+    }
+
     private companion object {
         val LANGUAGES = listOf(
             "values" to Locale.ENGLISH,

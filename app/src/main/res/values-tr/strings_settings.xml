@@ -281,9 +281,11 @@
     <string name="settings_scheduled_quiet_start">Başlangıç saati</string>
     <string name="settings_scheduled_quiet_end">Bitiş saati</string>
     <string name="settings_scheduled_quiet_equal">Bildirimleri susturmak için farklı başlangıç ve bitiş saatleri seçin.</string>
-    <string name="settings_capabilities">Yetenekler</string>
     <string name="settings_preferences">Tercihler</string>
-    <string name="settings_data">Veriler</string>
+    <string name="settings_connections">Bağlantılar ve izinler</string>
+    <string name="settings_data_privacy">Veri ve gizlilik</string>
+    <string name="settings_system">Sistem</string>
+    <string name="settings_path_sidebar">Kenar çubuğu</string>
     <string name="settings_keep_run_screens">Çalışma ekran görüntülerini sakla</string>
     <string name="settings_keep_run_screens_sub">Çalışma kayıtları, görevi sonra inceleyebilmeniz için Mika\'nın okuduğu ekranları saklar. Kapatırsanız artık kaydedilmez ve kayıtlı olanlar silinir.</string>
     <string name="settings_extensions">Uzantılar ve bağlantılar</string>

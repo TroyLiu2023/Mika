@@ -127,7 +127,6 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
     onOpenMemory: (() -> Unit)? = null,
-    onOpenBrowser: () -> Unit = {},
     onOpenFiles: () -> Unit = {},
     onOpenPersonal: () -> Unit = {},
     onOpenPlans: () -> Unit = {},
@@ -147,11 +146,12 @@ fun SettingsScreen(
     mcpServers: com.wangzan101.mika.settings.McpServerStore? = null,
     /** 人格设置;为空时不显示入口。 */
     onOpenPersonas: (() -> Unit)? = null,
-    openPhoneOps: Boolean = false,
-    onPhoneOpsOpened: () -> Unit = {},
-    /** 别处的「去暂停页」(如助手已暂停的提示)直接打开「暂停 Mika」页。 */
-    openPause: Boolean = false,
-    onPauseOpened: () -> Unit = {},
+    /**
+     * 别处要直接打开的子页(修复里的「去手机操作」、助手已暂停提示的「去暂停页」、侧栏的「常用任务」)。
+     * 这样打开的页返回时回到原来的地方,不先退到设置首页;从它再点进去的下一层照常一层层返回。
+     */
+    openPage: SettingsPage? = null,
+    onPageOpened: () -> Unit = {},
     /** 模型下的子页(用量、语音输入、朗读、通话方式、语音服务、图片/视频模型),由 Activity 路由打开。 */
     onOpenModelRoute: ((SettingsModelRoute) -> Unit)? = null,
     /** 打开流程某一步的执行对话(流程页的「查看执行对话」)。 */
@@ -162,13 +162,9 @@ fun SettingsScreen(
     val groups by store.groups.collectAsState()
     // 开发者选项里的「看图定位已验证」跟着看图模型(看图用主模型时是主模型那条配置)
     val visionConfig = remember(configs, roles) { store.configFor(ModelRole.Vision) }
-    var page by rememberSaveable { mutableStateOf(
-        when {
-            openPhoneOps -> SettingsPage.PhoneOps
-            openPause -> SettingsPage.Pause
-            else -> SettingsPage.Home
-        },
-    ) }
+    var page by rememberSaveable { mutableStateOf(openPage ?: SettingsPage.Home) }
+    // 直接打开的那一页:在它上面返回就离开设置
+    var entry by rememberSaveable { mutableStateOf(openPage) }
     // 进子页时当前页离开组合,它自己记的滚动位置随之丢掉;有子页可进的几页在这里记,回来接着刚才的位置
     val pageScrolls = rememberSaveable(saver = PageScrolls.Saver) { PageScrolls() }
     val focusHost = remember { FocusTargetHost() }
@@ -176,18 +172,12 @@ fun SettingsScreen(
     // 「完全退出」先问一句:任务、胶囊和通知都会停
     var confirmingQuit by remember { mutableStateOf(false) }
 
-    LaunchedEffect(openPhoneOps) {
-        if (openPhoneOps) {
+    LaunchedEffect(openPage) {
+        if (openPage != null) {
             focusHost.clear()
-            page = SettingsPage.PhoneOps
-            onPhoneOpsOpened()
-        }
-    }
-    LaunchedEffect(openPause) {
-        if (openPause) {
-            focusHost.clear()
-            page = SettingsPage.Pause
-            onPauseOpened()
+            page = openPage
+            entry = openPage
+            onPageOpened()
         }
     }
 
@@ -278,7 +268,13 @@ fun SettingsScreen(
     // 主动能力不在里面:入口在设置首页,每个版本都有,默认关着
     val showDeveloper = com.wangzan101.mika.record.DetailedTraces.supportedBuild
     // 顶栏返回按钮和系统返回键都回到上一层(见 parent()),不要在子页里另写一份;离开时丢掉还没用掉的定位请求
-    val back: () -> Unit = { focusHost.clear(); page = page.parent() }
+    val back: () -> Unit = {
+        focusHost.clear()
+        when (val to = page.backTo(entry)) {
+            null -> { entry = null; onBack() }
+            else -> page = to
+        }
+    }
 
     if (page != SettingsPage.Home) BackHandler { back() }
 
@@ -353,22 +349,13 @@ fun SettingsScreen(
             language = language, onOpenLanguage = { page = SettingsPage.Language },
             personalStart = personalStart,
             onPersonalStart = { flags.setPersonalStart(it); personalStart = it },
-            splashSkip = splashSkip,
-            onSplashSkip = { flags.setSplashSkip(it); splashSkip = it },
             autoArchiveDays = autoArchiveDays,
             onOpenAutoArchive = { editingAutoArchive = true },
-            onOpenMemory = onOpenMemory,
             onOpenBackup = { page = SettingsPage.Backup },
             onOpenPause = { page = SettingsPage.Pause },
             mikaPaused = mikaPaused,
-            onOpenRecommendations = { page = SettingsPage.Recommendations },
             onOpenPersonas = onOpenPersonas,
             onOpenAdvanced = { page = SettingsPage.Advanced },
-            onOpenBrowser = onOpenBrowser,
-            onOpenFiles = onOpenFiles,
-            onOpenPersonal = onOpenPersonal,
-            onOpenPlans = onOpenPlans,
-            onOpenMiniApps = onOpenMiniApps,
             versionName = BuildConfig.VERSION_NAME, updateVersion = updateVersion, onOpenAbout = onOpenAbout,
             searchQuery = searchQuery, onSearchQuery = { searchQuery = it },
             searchAvailable = searchAvailable, onOpenSearchResult = openSearchResult,
@@ -420,6 +407,8 @@ fun SettingsScreen(
             },
             onOpenShizukuGuide = { openInBrowser(context, SHIZUKU_SETUP_GUIDE_URL) },
             onRefreshShizuku = { shellManager.refreshShizukuAsync() },
+            splashSkip = splashSkip,
+            onSplashSkip = { flags.setSplashSkip(it); splashSkip = it },
         )
         SettingsPage.Calls -> CallSettingsScreen((context.applicationContext as com.wangzan101.mika.MikaApp).calls, onBack = back, onOpenVoiceCatalog = onOpenVoiceCatalog)
         SettingsPage.Notifications -> NotificationsScreen(status, onFix = ::fix, onBack = back)
@@ -606,7 +595,7 @@ internal fun SettingsContent(
     telegramState: ChannelConnectionState = ChannelConnectionState.NeedsBinding,
     discord: com.wangzan101.mika.discord.DiscordRuntime? = null,
     slack: com.wangzan101.mika.slack.SlackRuntime? = null,
-    /** 「主动能力」的入口,在「微信」和「任务运行」之间。 */
+    /** 「主动能力」的入口,在「连接与授权」里。 */
     onOpenProactive: () -> Unit = {},
     onOpenAppAccess: () -> Unit = {},
     onOpenSmsLogin: () -> Unit = {},
@@ -618,27 +607,17 @@ internal fun SettingsContent(
     /** 此刻选的界面语言,写在「语言与外观」一行的右边。 */
     language: AppLanguage = AppLanguage.System,
     onOpenLanguage: () -> Unit = {},
-    onOpenMemory: (() -> Unit)? = null,
     onOpenBackup: (() -> Unit)? = null,
     /** 「暂停 Mika」页的入口;暂停着时首页这一行写「已暂停」。 */
     onOpenPause: (() -> Unit)? = null,
     mikaPaused: Boolean = false,
-    onOpenRecommendations: () -> Unit = {},
     onOpenPersonas: (() -> Unit)? = null,
     onOpenAdvanced: () -> Unit = {},
-    onOpenBrowser: () -> Unit = {},
-    onOpenFiles: () -> Unit = {},
-    onOpenPersonal: () -> Unit = {},
-    onOpenPlans: () -> Unit = {},
-    /** 小应用列表页(设置「能力」里「小应用」一行)。 */
-    onOpenMiniApps: () -> Unit = {},
     versionName: String = "",
     updateVersion: String? = null,
     onOpenAbout: () -> Unit = {},
     personalStart: Boolean = false,
     onPersonalStart: ((Boolean) -> Unit)? = null,
-    splashSkip: Boolean = true,
-    onSplashSkip: ((Boolean) -> Unit)? = null,
     /** 自动归档:多久没有新消息的对话自动归档;0 表示关闭。 */
     autoArchiveDays: Int = 0,
     onOpenAutoArchive: () -> Unit = {},
@@ -671,25 +650,19 @@ internal fun SettingsContent(
             }
         }
 
-        GroupLabel(stringResource(R.string.settings_capabilities))
+        // 设置只放改一次就不管的配置;用户自己的东西(定时任务、小应用、文件、常用任务、记忆……)在侧栏格子里,见 docs/dev/ui.md「东西放哪」
+        GroupLabel(stringResource(R.string.settings_connections))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
                 PhoneOpsPill(status)
                 RowChevron()
             }
-            ListRow(MikaIcons.Clock, stringResource(R.string.drawer_plans), onClick = onOpenPlans) { RowChevron() }
-            ListRow(MikaIcons.Paperclip, stringResource(R.string.file_library_title), onClick = onOpenFiles) { RowChevron() }
+            ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
+            ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
+            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
             ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), onClick = onOpenMessagingChannels) {
                 MessagingChannelsSummary(wechatState, telegramState, discord, slack)
                 RowChevron()
-            }
-            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
-            // 小应用的入口在这里（列表页能新建、导入、管理）
-            ListRow(MikaIcons.Apps, stringResource(R.string.miniapp_flag_title), onClick = onOpenMiniApps) { RowChevron() }
-            // 小应用目录的仓库（设计稿 §12.3），默认空
-            com.wangzan101.mika.miniapp.ui.MiniAppRepoRow()
-            if (personalStart) {
-                ListRow(MikaIcons.Message, stringResource(R.string.drawer_personal), onClick = onOpenPersonal) { RowChevron() }
             }
         }
 
@@ -717,32 +690,24 @@ internal fun SettingsContent(
                 RowValue(notifText, notifTone)
                 RowChevron()
             }
+            // 个人助手的总开关:开着时启动就进个人助手,侧栏也多一格入口;关着时整个功能藏起来,所以开关不能放进个人助手页里
             onPersonalStart?.let { change ->
                 val label = stringResource(R.string.settings_personal_start)
                 ListRow(MikaIcons.Spark, label, modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PERSONAL_START)) {
                     MikaSwitch(personalStart, change, Modifier.semantics { contentDescription = label })
                 }
             }
-            onSplashSkip?.let { change ->
-                val label = stringResource(R.string.settings_splash_skip)
-                ListRow(MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub)) {
-                    MikaSwitch(splashSkip, change, Modifier.semantics { contentDescription = label })
-                }
-            }
         }
 
-        GroupLabel(stringResource(R.string.settings_data))
+        GroupLabel(stringResource(R.string.settings_data_privacy))
         GroupCard {
-            onOpenMemory?.let {
-                ListRow(MikaIcons.Heart, stringResource(R.string.memory_and_skills), first = true, onClick = it) { RowChevron() }
-            }
             onOpenBackup?.let {
-                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
+                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = true, onClick = it) { RowChevron() }
             }
             ListRow(
                 MikaIcons.Archive,
                 stringResource(R.string.settings_auto_archive),
-                first = onOpenMemory == null && onOpenBackup == null,
+                first = onOpenBackup == null,
                 onClick = onOpenAutoArchive,
             ) {
                 RowValue(
@@ -751,13 +716,6 @@ internal fun SettingsContent(
                 )
                 RowChevron()
             }
-            ListRow(
-                MikaIcons.Message,
-                stringResource(R.string.recommendations_title),
-                onClick = onOpenRecommendations,
-            ) { RowChevron() }
-            ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
-            ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
             val runContext = LocalContext.current
             var keepScreens by remember { mutableStateOf(FeatureFlags.get(runContext).keepRunScreens()) }
             val setKeepScreens: (Boolean) -> Unit = { on ->
@@ -771,17 +729,14 @@ internal fun SettingsContent(
             ) { MikaSwitch(keepScreens, setKeepScreens, Modifier.testTag("keep-run-screens")) }
         }
 
-        GroupLabel(stringResource(R.string.settings_advanced))
+        GroupLabel(stringResource(R.string.settings_system))
         GroupCard {
             ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
-        }
-        // 暂停是少用的总闸:像「退出 Mika」一样单独一块,放在首页下面
-        onOpenPause?.let {
-            GroupCard {
+            // 暂停是少用的总闸,放在高级和关于之间
+            onOpenPause?.let {
                 ListRow(
                     MikaIcons.Power, stringResource(R.string.pause_title),
                     stringResource(if (mikaPaused) R.string.pause_row_sub_paused else R.string.pause_row_sub_active),
-                    first = true,
                     onClick = it,
                 ) {
                     RowValue(
@@ -791,9 +746,7 @@ internal fun SettingsContent(
                     RowChevron()
                 }
             }
-        }
-        GroupCard {
-            ListRow(MikaIcons.Info, stringResource(R.string.settings_about), first = true, onClick = onOpenAbout) {
+            ListRow(MikaIcons.Info, stringResource(R.string.settings_about), onClick = onOpenAbout) {
                 TrailingValue(AboutCopy.settingsValue(updateVersion, versionName))
                 RowChevron()
             }

@@ -54,7 +54,7 @@ import com.wangzan101.mika.ui.theme.MikaType
 import com.wangzan101.mika.ui.theme.WordmarkWeight
 
 /**
- * 侧栏:从起始边随聊天卡片一起滑出。顶部是标志和状态;导航入口;中间是进行中(段标题右边进「后台屏」页)和最近的对话;最底下设置和关于并排。
+ * 侧栏:从起始边随聊天卡片一起滑出。顶部是标志;功能格子;搜索框和新对话一行;中间是进行中(段标题右边进「后台屏」页)和最近的对话;最底下设置和关于并排。
  * 打开和关上由外面的抽屉管,这里只摆内容,点了什么交给回调。
  */
 @Composable
@@ -72,8 +72,12 @@ fun ChatDrawer(
     searchFilter: SearchArchiveFilter = SearchArchiveFilter.All,
     onSearchFilterChange: (SearchArchiveFilter) -> Unit = {},
     onNew: () -> Unit,
-    onPersonal: () -> Unit = {},
+    /** 开了个人助手时为非空:格子里多一格「个人助手」。 */
+    onPersonal: (() -> Unit)? = null,
     onPlans: () -> Unit = {},
+    onMiniApps: () -> Unit = {},
+    onFiles: () -> Unit = {},
+    onSavedTasks: () -> Unit = {},
     onMemory: () -> Unit = {},
     onBrowser: () -> Unit = {},
     onTeach: () -> Unit = {},
@@ -144,20 +148,38 @@ fun ChatDrawer(
         ) {
             MikaLogo(32.dp, corner = 9.dp)
             Text("Mika", Modifier.weight(1f), style = MikaType.Title.copy(fontWeight = WordmarkWeight), color = c.ink)
-            // 新对话放在标题右边;搜索、多选、归档时收起
-            if (!searchActive && !selecting && !archivedView) NewConversationButton(onNew)
             // 多选从长按菜单进;进去以后这里换成「取消」,返回键同样能退出
             if (selecting) HeaderAction(stringResource(R.string.cancel), "drawer-select-cancel", c.ink2, onExitSelect)
         }
         if (!searchActive && !selecting && !archivedView) {
-            // 三项主要能力常驻在顶上;其余功能在设置里
-            DrawerShortcuts(onBrowser, onTeach, onCalls, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+            // 用户自己的东西和常用功能都在顶上的格子里;设置里只放配置
+            val entries = listOfNotNull(
+                DrawerEntry(MikaIcons.Clock, stringResource(R.string.drawer_plans), "drawer-plans", onPlans),
+                DrawerEntry(MikaIcons.Apps, stringResource(R.string.miniapp_flag_title), "drawer-miniapps", onMiniApps),
+                DrawerEntry(MikaIcons.Paperclip, stringResource(R.string.file_library_title), "drawer-files", onFiles),
+                DrawerEntry(MikaIcons.Star, stringResource(R.string.recommendations_title), "drawer-saved-tasks", onSavedTasks),
+                DrawerEntry(MikaIcons.Globe, stringResource(R.string.drawer_browser), "drawer-browser", onBrowser),
+                DrawerEntry(MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
+                DrawerEntry(MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
+                DrawerEntry(MikaIcons.Heart, stringResource(R.string.memory_and_skills), "drawer-memory", onMemory),
+                onPersonal?.let { DrawerEntry(MikaIcons.Message, stringResource(R.string.drawer_personal), "drawer-personal", it) },
+            )
+            DrawerShortcuts(entries, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             if (permanent) onShowScreen?.let {
                 Column(Modifier.padding(horizontal = 12.dp)) { NavEntry(MikaIcons.Screens, stringResource(R.string.screens_preview), onClick = it) }
             }
         }
-        if (canSearch && !selecting && !archivedView) {
-            DrawerSearchField(query, onQueryChange, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp))
+        // 搜索框和新对话一行,挨着下面的对话列表:管对话的放在一起。正在搜索时按钮让开、搜索框占满;
+        // 还没有对话(没东西可搜,不显示搜索框)时这一行只留按钮,靠右;多选、归档时整行收起
+        if (!selecting && !archivedView) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            ) {
+                if (canSearch) DrawerSearchField(query, onQueryChange, Modifier.weight(1f))
+                if (!searchActive) NewConversationButton(onNew)
+            }
         }
         // 搜索时搜索框下面按归档状态筛;归档视图里没有搜索,自然也没有这一行
         if (searchActive) SearchArchiveFilterRow(searchFilter, onSearchFilterChange)

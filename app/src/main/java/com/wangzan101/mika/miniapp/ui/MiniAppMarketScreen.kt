@@ -178,27 +178,6 @@ private fun <T> load(fetch: () -> T): Load<T> = produceState(Load<T>()) {
     }
 }.value
 
-/** 设置里的「小应用目录仓库」一行：读写设置都在后台，点开改。 */
-@Composable
-fun MiniAppRepoRow() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var repo by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { repo = withContext(Dispatchers.IO) { MiniAppMarket.repo(context) } }
-    var editing by rememberSaveable { mutableStateOf(false) }
-    ListRow(MikaIcons.Globe, stringResource(R.string.miniapp_market_repo), onClick = { editing = true }, modifier = Modifier.testTag("settings-miniapp-repo")) {
-        repo?.let { RowValue(it.ifEmpty { stringResource(R.string.miniapp_market_repo_none) }) }
-        RowChevron()
-    }
-    if (editing) {
-        MiniAppRepoDialog(repo.orEmpty(), onDismiss = { editing = false }) { value ->
-            editing = false
-            repo = value
-            scope.launch(Dispatchers.IO) { MiniAppMarket.setRepo(context, value) }
-        }
-    }
-}
-
 /** 填目录仓库：owner/repository，不合规时存不了；清空就是不用目录。 */
 @Composable
 private fun MiniAppRepoDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {

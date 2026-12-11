@@ -276,9 +276,11 @@
     <string name="settings_scheduled_quiet_start">Waktu mulai</string>
     <string name="settings_scheduled_quiet_end">Waktu selesai</string>
     <string name="settings_scheduled_quiet_equal">Pilih waktu mulai dan selesai yang berbeda untuk membisukan notifikasi.</string>
-    <string name="settings_capabilities">Kemampuan</string>
     <string name="settings_preferences">Preferensi</string>
-    <string name="settings_data">Data</string>
+    <string name="settings_connections">Koneksi &amp; izin</string>
+    <string name="settings_data_privacy">Data &amp; privasi</string>
+    <string name="settings_system">Sistem</string>
+    <string name="settings_path_sidebar">Bilah samping</string>
     <string name="settings_keep_run_screens">Simpan tangkapan layar proses</string>
     <string name="settings_keep_run_screens_sub">Catatan proses menyimpan layar yang dibaca Mika agar tugas bisa ditinjau nanti. Matikan untuk berhenti menyimpannya dan menghapus yang sudah tersimpan.</string>
     <string name="settings_extensions">Ekstensi &amp; koneksi</string>

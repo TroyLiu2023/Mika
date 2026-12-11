@@ -9,6 +9,16 @@ import org.junit.Test
  * 以前两处各写一套,插件、清单和工作流在返回时跳过了上一层,直接回到设置首页。
  */
 class SettingsNavigationTest {
+    /** 从别处直接打开的页(侧栏的常用任务、修复里的手机操作、暂停提示的暂停页):返回回到原处,不先退到设置首页;往里点的下一层照常一层层回。 */
+    @Test
+    fun aPageOpenedDirectlyReturnsToWhereItWasOpenedFrom() {
+        for (page in listOf(SettingsPage.Recommendations, SettingsPage.PhoneOps, SettingsPage.Pause)) {
+            assertEquals("$page 直接打开时返回离开设置", null, page.backTo(page))
+            assertEquals("$page 从设置首页进来时回首页", SettingsPage.Home, page.backTo(null))
+        }
+        assertEquals(SettingsPage.Recommendations, SettingsPage.Workflows.backTo(SettingsPage.Recommendations))
+    }
+
     @Test
     fun subPagesReturnToThePageTheyCameFrom() {
         assertEquals(SettingsPage.Home, SettingsPage.Home.parent())

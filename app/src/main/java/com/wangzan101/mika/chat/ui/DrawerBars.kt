@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 
 import androidx.compose.material3.Text
@@ -231,8 +230,10 @@ internal fun NavEntry(
 internal fun NewConversationButton(onClick: () -> Unit) {
     val c = MikaTheme.colors
     Box(
-        Modifier.size(38.dp).clip(CircleShape).background(c.fill)
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_new), onClick = onClick),
+        // 和搜索框一样高、一样的圆角,浅灰底和上面的功能格子一套
+        Modifier.size(38.dp).clip(NavShape).background(c.fill)
+            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_new), onClick = onClick)
+            .testTag("drawer-new"),
         contentAlignment = Alignment.Center,
     ) {
         Icon(MikaIcons.New, stringResource(R.string.chat_new), Modifier.size(18.dp), tint = c.ink)

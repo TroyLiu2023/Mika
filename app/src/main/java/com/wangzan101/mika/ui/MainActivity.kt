@@ -135,6 +135,7 @@ import com.wangzan101.mika.settings.ui.Fix
 import com.wangzan101.mika.settings.ui.LanguagePromptDialog
 import com.wangzan101.mika.settings.ui.PersonaScreen
 import com.wangzan101.mika.settings.ui.PhoneSetupScreen
+import com.wangzan101.mika.settings.ui.SettingsPage
 import com.wangzan101.mika.settings.ui.SettingsModelRoute
 import com.wangzan101.mika.settings.ui.SettingsScreen
 import com.wangzan101.mika.settings.ui.UsageScreen
@@ -559,8 +560,8 @@ private fun MikaRoot(
     var setupRepair by rememberSaveable { mutableStateOf(false) }
     // 首次上手正在走哪一步;为空时不在上手流程里。配置模型页从哪儿来就回哪儿去
     var onboarding by rememberSaveable { mutableStateOf<OnboardingStep?>(null) }
-    var openPhoneOps by rememberSaveable { mutableStateOf(false) }
-    var openPause by rememberSaveable { mutableStateOf(false) }
+    // 别处要直接打开的设置子页(手机操作、暂停、侧栏的常用任务);设置页接手后清空
+    var settingsOpen by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
     val onFix: (Fix) -> Unit = { fix ->
         when (fix) {
             Fix.AddModel -> nav.push(Route.Models)
@@ -569,12 +570,12 @@ private fun MikaRoot(
                 nav.push(Route.PhoneSetup)
             }
             Fix.OpenPhoneOps -> {
-                openPhoneOps = true
+                settingsOpen = SettingsPage.PhoneOps
                 nav.push(Route.Settings)
             }
             // 「暂停 Mika」是设置里的一页:直接打开它。
             Fix.OpenPause -> {
-                openPause = true
+                settingsOpen = SettingsPage.Pause
                 nav.push(Route.Settings)
             }
             else -> activityFix(fix)
@@ -884,7 +885,6 @@ private fun MikaRoot(
             SettingsScreen(store, status, release, onFix, onBack = back, onOpenMemory = { nav.push(Route.Memory) },
                 onOpenRun = { runId = it; nav.push(Route.Run) },
                 onOpenModels = { nav.push(Route.Models) },
-                onOpenBrowser = { nav.push(Route.Browser) },
                 onOpenFiles = { filesFromDrawer = false; filesConversation = app.chat.ui.value.conversationId; nav.push(Route.Files) },
                 onOpenPersonal = { nav.show(Route.Personal) },
                 onOpenPlans = { nav.push(Route.Plans) },
@@ -896,8 +896,7 @@ private fun MikaRoot(
                 updateVersion = updateState.update?.version, onOpenAbout = { nav.push(Route.About) },
                 onOpenVoiceCatalog = { nav.push(Route.VoiceServices) },
                 mcpServers = app.mcpServers,
-                openPhoneOps = openPhoneOps, onPhoneOpsOpened = { openPhoneOps = false },
-                openPause = openPause, onPauseOpened = { openPause = false },
+                openPage = settingsOpen, onPageOpened = { settingsOpen = null },
                 onOpenModelRoute = { route ->
                     nav.push(when (route) {
                         SettingsModelRoute.Usage -> Route.Usage
@@ -1098,8 +1097,12 @@ private fun MikaRoot(
                 onReopened = nav::drawerReopened,
                 onRegularChat = nav::reset,
                 resetKey = nav.resetSerial,
-                onPersonal = { nav.show(Route.Personal) },
+                // 个人助手开着才在侧栏露出入口(开关在设置「偏好」)
+                onPersonal = if (FeatureFlags.get(context).personalStart()) ({ nav.show(Route.Personal) }) else null,
                 onPlans = { openFromSidebar(Route.Plans) },
+                onMiniApps = { openFromSidebar(Route.MiniApps) },
+                onFiles = { filesFromDrawer = true; filesConversation = app.chat.ui.value.conversationId; openFromSidebar(Route.Files) },
+                onSavedTasks = { settingsOpen = SettingsPage.Recommendations; openFromSidebar(Route.Settings) },
                 onMemory = { openFromSidebar(Route.Memory) },
                 onBrowser = { openFromSidebar(Route.Browser) },
                 onTeach = { app.teach.prefill(""); openFromSidebar(Route.Teach) },

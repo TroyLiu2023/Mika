@@ -291,9 +291,11 @@
     <string name="settings_scheduled_quiet_start">Время начала</string>
     <string name="settings_scheduled_quiet_end">Время окончания</string>
     <string name="settings_scheduled_quiet_equal">Чтобы отключить звук уведомлений, выберите разное время начала и окончания.</string>
-    <string name="settings_capabilities">Возможности</string>
     <string name="settings_preferences">Настройки</string>
-    <string name="settings_data">Данные</string>
+    <string name="settings_connections">Подключения и разрешения</string>
+    <string name="settings_data_privacy">Данные и конфиденциальность</string>
+    <string name="settings_system">Система</string>
+    <string name="settings_path_sidebar">Боковая панель</string>
     <string name="settings_keep_run_screens">Сохранять снимки экрана при выполнении</string>
     <string name="settings_keep_run_screens_sub">В записях выполнения сохраняются экраны, которые читал Mika, чтобы задачу можно было просмотреть позже. Выключите, чтобы не сохранять их и удалить уже сохранённые.</string>
     <string name="settings_extensions">Расширения и подключения</string>

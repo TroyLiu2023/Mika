@@ -286,9 +286,11 @@
     <string name="settings_scheduled_quiet_start">Hora de início</string>
     <string name="settings_scheduled_quiet_end">Hora de término</string>
     <string name="settings_scheduled_quiet_equal">Escolha horários de início e término diferentes para silenciar as notificações.</string>
-    <string name="settings_capabilities">Recursos</string>
     <string name="settings_preferences">Preferências</string>
-    <string name="settings_data">Dados</string>
+    <string name="settings_connections">Conexões e permissões</string>
+    <string name="settings_data_privacy">Dados e privacidade</string>
+    <string name="settings_system">Sistema</string>
+    <string name="settings_path_sidebar">Barra lateral</string>
     <string name="settings_keep_run_screens">Manter capturas das execuções</string>
     <string name="settings_keep_run_screens_sub">Os registros de execução guardam as telas que o Mika leu para você revisar a tarefa depois. Desative para parar de salvá-las e apagar as já salvas.</string>
     <string name="settings_extensions">Extensões e conexões</string>

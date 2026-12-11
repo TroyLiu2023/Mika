@@ -1,5 +1,8 @@
 package com.wangzan101.mika.settings.ui
 
+import com.wangzan101.mika.ui.components.MikaSwitch
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import com.wangzan101.mika.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
@@ -58,6 +61,9 @@ fun PhoneOpsScreen(
     onGrantShizuku: () -> Unit = {},
     onOpenShizukuGuide: () -> Unit = {},
     onRefreshShizuku: () -> Unit = {},
+    /** 「自动跳过开屏广告」:Mika 替你操作手机时的行为,所以放在这一页;为空时不显示。 */
+    splashSkip: Boolean = true,
+    onSplashSkip: ((Boolean) -> Unit)? = null,
 ) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onRefreshShizuku() }
     val check = Prerequisites.check(status, hasMainModel = true)
@@ -184,6 +190,18 @@ fun PhoneOpsScreen(
             }
 
             PhoneDataSection()
+
+            onSplashSkip?.let { change ->
+                GroupCard {
+                    val label = stringResource(R.string.settings_splash_skip)
+                    ListRow(
+                        MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub), first = true,
+                        modifier = Modifier.focusHighlightTarget(SettingsFocusKey.SPLASH_SKIP),
+                    ) {
+                        MikaSwitch(splashSkip, change, Modifier.semantics { contentDescription = label })
+                    }
+                }
+            }
 
             GroupLabel(stringResource(R.string.phone_channel))
             GroupCard {

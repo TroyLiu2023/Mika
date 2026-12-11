@@ -1,7 +1,7 @@
 package com.wangzan101.mika.settings.ui
 
 /** 设置里能进入的子页面;[Home] 是设置首页,[Advanced] 集中放置连接、维护和工程能力。 */
-internal enum class SettingsPage { Home, Advanced, AppAccess, SmsLogin, PhoneOps, Calls, MessagingChannels, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause }
+enum class SettingsPage { Home, Advanced, AppAccess, SmsLogin, PhoneOps, Calls, MessagingChannels, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause }
 
 /**
  * 子页的上一层。顶栏返回按钮和系统返回键都按这张表走,不要在各子页各记一遍——
@@ -22,6 +22,12 @@ internal fun SettingsPage.parent(): SettingsPage = when (this) {
     SettingsPage.SelfCheck -> SettingsPage.Recovery
     SettingsPage.DeviceDirectories, SettingsPage.RunStats -> SettingsPage.Developer
 }
+
+/**
+ * 在这一页按返回去哪:[entry] 是从别处直接打开的那一页(见 SettingsScreen 的 openPage),在它上面返回就离开设置(null),
+ * 回到打开它的地方;其余的页照 [parent] 一层层回去。
+ */
+internal fun SettingsPage.backTo(entry: SettingsPage?): SettingsPage? = if (this == entry) null else parent()
 
 /** Depth in the settings hierarchy for directional NavSlide transitions. */
 internal fun SettingsPage.depth(): Int = when (this) {

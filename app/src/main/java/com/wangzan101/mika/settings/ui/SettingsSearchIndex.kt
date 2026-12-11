@@ -13,10 +13,13 @@ import com.wangzan101.mika.settings.ui.SettingsDestination.Page
  */
 internal object SettingsSearchIndex {
     private val MODEL = R.string.settings_model
-    private val CAPABILITIES = R.string.settings_capabilities
+    private val CONNECTIONS = R.string.settings_connections
     private val PREFERENCES = R.string.settings_preferences
-    private val DATA = R.string.settings_data
+    private val DATA = R.string.settings_data_privacy
+    private val SYSTEM = R.string.settings_system
     private val ADVANCED = R.string.settings_advanced
+    /** 侧栏格子里的功能不在设置里,搜索照样能找到,位置写「侧栏」。 */
+    private val SIDEBAR = R.string.settings_path_sidebar
 
     private fun pageItem(
         page: SettingsPage,
@@ -44,27 +47,26 @@ internal object SettingsSearchIndex {
         modelRoute("image_model", SettingsModelRoute.Image, R.string.role_image),
         modelRoute("video_model", SettingsModelRoute.Video, R.string.role_video),
 
-        SettingsSearchEntry("phone_ops", Page(SettingsPage.PhoneOps), R.string.settings_phone_ops, listOf(CAPABILITIES)),
-        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.ACCESSIBILITY, R.string.settings_a11y, listOf(CAPABILITIES, R.string.settings_phone_ops)),
-        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SHIZUKU, R.string.phone_shizuku_group, listOf(CAPABILITIES, R.string.settings_phone_ops), SettingsRequirement.Recovery),
+        SettingsSearchEntry("phone_ops", Page(SettingsPage.PhoneOps), R.string.settings_phone_ops, listOf(CONNECTIONS)),
+        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.ACCESSIBILITY, R.string.settings_a11y, listOf(CONNECTIONS, R.string.settings_phone_ops)),
+        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SHIZUKU, R.string.phone_shizuku_group, listOf(CONNECTIONS, R.string.settings_phone_ops), SettingsRequirement.Recovery),
         pageItem(
             SettingsPage.PhoneOps,
             SettingsFocusKey.SHELL_TRANSPORT,
             R.string.phone_transport_title,
-            listOf(CAPABILITIES, R.string.settings_phone_ops),
+            listOf(CONNECTIONS, R.string.settings_phone_ops),
             SettingsRequirement.Recovery,
             aliases = listOf(R.string.phone_transport_wireless),
         ),
-        SettingsSearchEntry("plans", SettingsDestination.Plans, R.string.drawer_plans, listOf(CAPABILITIES)),
-        SettingsSearchEntry("files", SettingsDestination.Files, R.string.file_library_title, listOf(CAPABILITIES)),
-        SettingsSearchEntry("miniapps", SettingsDestination.MiniApps, R.string.miniapp_flag_title, listOf(CAPABILITIES)),
-        SettingsSearchEntry("messaging_channels", Page(SettingsPage.MessagingChannels), R.string.messaging_channels_title, listOf(CAPABILITIES)),
-        SettingsSearchEntry("wechat", Page(SettingsPage.Wechat), R.string.wechat_title, listOf(CAPABILITIES, R.string.messaging_channels_title)),
-        SettingsSearchEntry("telegram", Page(SettingsPage.Telegram), R.string.telegram_title, listOf(CAPABILITIES, R.string.messaging_channels_title)),
-        SettingsSearchEntry("discord", Page(SettingsPage.Discord), R.string.discord_title, listOf(CAPABILITIES, R.string.messaging_channels_title)),
-        SettingsSearchEntry("slack", Page(SettingsPage.Slack), R.string.slack_title, listOf(CAPABILITIES, R.string.messaging_channels_title)),
-        SettingsSearchEntry("proactive", Page(SettingsPage.Proactive), R.string.proactive_title, listOf(CAPABILITIES)),
-        SettingsSearchEntry("personal", SettingsDestination.Personal, R.string.drawer_personal, listOf(CAPABILITIES), SettingsRequirement.PersonalStart),
+        pageItem(SettingsPage.PhoneOps, SettingsFocusKey.SPLASH_SKIP, R.string.settings_splash_skip, listOf(CONNECTIONS, R.string.settings_phone_ops)),
+        SettingsSearchEntry("app_access", Page(SettingsPage.AppAccess), R.string.appaccess_title, listOf(CONNECTIONS)),
+        SettingsSearchEntry("sms_login", Page(SettingsPage.SmsLogin), R.string.sms_login_title, listOf(CONNECTIONS)),
+        SettingsSearchEntry("proactive", Page(SettingsPage.Proactive), R.string.proactive_title, listOf(CONNECTIONS)),
+        SettingsSearchEntry("messaging_channels", Page(SettingsPage.MessagingChannels), R.string.messaging_channels_title, listOf(CONNECTIONS)),
+        SettingsSearchEntry("wechat", Page(SettingsPage.Wechat), R.string.wechat_title, listOf(CONNECTIONS, R.string.messaging_channels_title)),
+        SettingsSearchEntry("telegram", Page(SettingsPage.Telegram), R.string.telegram_title, listOf(CONNECTIONS, R.string.messaging_channels_title)),
+        SettingsSearchEntry("discord", Page(SettingsPage.Discord), R.string.discord_title, listOf(CONNECTIONS, R.string.messaging_channels_title)),
+        SettingsSearchEntry("slack", Page(SettingsPage.Slack), R.string.slack_title, listOf(CONNECTIONS, R.string.messaging_channels_title)),
 
         SettingsSearchEntry("during_work", Page(SettingsPage.DuringWork), R.string.settings_during_work, listOf(PREFERENCES)),
         pageItem(SettingsPage.DuringWork, SettingsFocusKey.AUTONOMOUS, R.string.dev_autonomy, listOf(PREFERENCES, R.string.settings_during_work)),
@@ -118,17 +120,11 @@ internal object SettingsSearchIndex {
         pageItem(SettingsPage.Notifications, SettingsFocusKey.LIVE_TASK_UPDATES, R.string.settings_live_task_updates, listOf(PREFERENCES, R.string.notifications_title), SettingsRequirement.LiveTaskUpdates),
         pageItem(SettingsPage.Home, SettingsFocusKey.PERSONAL_START, R.string.settings_personal_start, listOf(PREFERENCES)),
 
-        SettingsSearchEntry("memory", SettingsDestination.Memory, R.string.memory_and_skills, listOf(DATA), SettingsRequirement.Memory),
         SettingsSearchEntry("backup", Page(SettingsPage.Backup), R.string.backup_title, listOf(DATA)),
         SettingsSearchEntry("auto_archive", SettingsDestination.AutoArchive, R.string.settings_auto_archive, listOf(DATA)),
-        SettingsSearchEntry("recommendations", Page(SettingsPage.Recommendations), R.string.recommendations_title, listOf(DATA)),
-        SettingsSearchEntry("checklists", Page(SettingsPage.Checklists), R.string.checklists_title, listOf(DATA, R.string.recommendations_title)),
-        SettingsSearchEntry("workflows", Page(SettingsPage.Workflows), R.string.workflows_title, listOf(DATA, R.string.recommendations_title)),
-        SettingsSearchEntry("app_access", Page(SettingsPage.AppAccess), R.string.appaccess_title, listOf(DATA)),
-        SettingsSearchEntry("sms_login", Page(SettingsPage.SmsLogin), R.string.sms_login_title, listOf(DATA)),
 
-        SettingsSearchEntry("advanced", Page(SettingsPage.Advanced), ADVANCED),
-        SettingsSearchEntry("pause", Page(SettingsPage.Pause), R.string.pause_title),
+        SettingsSearchEntry("advanced", Page(SettingsPage.Advanced), ADVANCED, listOf(SYSTEM)),
+        SettingsSearchEntry("pause", Page(SettingsPage.Pause), R.string.pause_title, listOf(SYSTEM)),
         SettingsSearchEntry("computer_access", Page(SettingsPage.ComputerAccess), R.string.mcp_title, listOf(ADVANCED, R.string.settings_extensions)),
         pageItem(SettingsPage.ComputerAccess, SettingsFocusKey.MCP_HISTORY, R.string.mcp_history_title, listOf(ADVANCED, R.string.mcp_title)),
         pageItem(SettingsPage.ComputerAccess, SettingsFocusKey.REMOTE_DEVICE_ACCESS, R.string.device_access_title, listOf(ADVANCED, R.string.mcp_title)),
@@ -154,7 +150,17 @@ internal object SettingsSearchIndex {
         SettingsSearchEntry("run_stats", Page(SettingsPage.RunStats), R.string.metrics_title, listOf(ADVANCED, R.string.settings_developer), SettingsRequirement.Developer),
         SettingsSearchEntry("quit", SettingsDestination.Quit, R.string.quit_title, listOf(ADVANCED)),
 
-        SettingsSearchEntry("about", SettingsDestination.About, R.string.settings_about),
+        SettingsSearchEntry("about", SettingsDestination.About, R.string.settings_about, listOf(SYSTEM)),
+
+        // 侧栏格子里的功能,和侧栏一样的顺序
+        SettingsSearchEntry("plans", SettingsDestination.Plans, R.string.drawer_plans, listOf(SIDEBAR)),
+        SettingsSearchEntry("miniapps", SettingsDestination.MiniApps, R.string.miniapp_flag_title, listOf(SIDEBAR)),
+        SettingsSearchEntry("files", SettingsDestination.Files, R.string.file_library_title, listOf(SIDEBAR)),
+        SettingsSearchEntry("recommendations", Page(SettingsPage.Recommendations), R.string.recommendations_title, listOf(SIDEBAR)),
+        SettingsSearchEntry("checklists", Page(SettingsPage.Checklists), R.string.checklists_title, listOf(SIDEBAR, R.string.recommendations_title)),
+        SettingsSearchEntry("workflows", Page(SettingsPage.Workflows), R.string.workflows_title, listOf(SIDEBAR, R.string.recommendations_title)),
+        SettingsSearchEntry("memory", SettingsDestination.Memory, R.string.memory_and_skills, listOf(SIDEBAR), SettingsRequirement.Memory),
+        SettingsSearchEntry("personal", SettingsDestination.Personal, R.string.drawer_personal, listOf(SIDEBAR), SettingsRequirement.PersonalStart),
     )
 
     /** 设置里有、但不进搜索的子页,和不登记的原因。 */

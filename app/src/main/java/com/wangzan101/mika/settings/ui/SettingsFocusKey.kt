@@ -35,6 +35,7 @@ object SettingsFocusKey {
     const val ACCESSIBILITY = "accessibility"
     const val SHIZUKU = "shizuku"
     const val SHELL_TRANSPORT = "shell_transport"
+    const val SPLASH_SKIP = "splash_skip"
 
     // 语言与外观
     const val APPEARANCE = "appearance"
@@ -98,6 +99,7 @@ object SettingsFocusKey {
         ACCESSIBILITY,
         SHIZUKU,
         SHELL_TRANSPORT,
+        SPLASH_SKIP,
         APPEARANCE,
         ACCENT_COLOR,
         BACKGROUND_SKIN,

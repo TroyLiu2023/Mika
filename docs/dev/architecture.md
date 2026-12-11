@@ -206,20 +206,22 @@
 任务记录保存来源 `ChannelPeer`,提问、结果与 `RunRecovery` 都按来源路由。
 渠道接口 `Channel`、`ChannelGateway`(主人身份、提问编号对应、付款确认只能在能确认的渠道上做,`Channel.confirms`)在 `core/run/`;微信 `confirms=false`,付款确认与手机接管仍走手机。
 
-`TelegramChannel`(`app/telegram/`,协议客户端在 `core/cap/telegram/`)是同样形态的第三渠道:用户自建的 Telegram Bot,只收绑定主人的私聊文字和图片;bot token 加密保存在本机,配对时用户在 Telegram 里给 bot 发一次性 `/start` 配对码;独立前台服务长轮询 `getUpdates`,同样走 `ChannelGateway`、`TaskCenter` 去重和 `Outbox`,`confirms=false`。
+`TelegramChannel`(`app/telegram/`,协议客户端在 `core/cap/telegram/`)是同样形态的第三渠道:用户自建的 Telegram Bot,默认只收绑定主人的私聊文字和图片,群聊开关打开后也收群里 @ 它的消息(见下文「群聊 @」);bot token 加密保存在本机,配对时用户在 Telegram 里给 bot 发一次性 `/start` 配对码;独立前台服务长轮询 `getUpdates`,同样走 `ChannelGateway`、`TaskCenter` 去重和 `Outbox`,`confirms=false`。
 token 被拒(401/404,`isRevokedToken`)时和微信凭证失效一样关掉接收、状态改回「需要重新绑定」、停掉保活服务,不无限重试。
 
-`DiscordChannel`(`app/discord/`,协议客户端在 `core/cap/discord/`)是第四渠道,形态同 Telegram:用户自建的 Discord Bot,只收绑定主人在私信里发的文字和图片,服务器频道一律忽略;配对时用户在私信里给 bot 发一次性 `!pair` 配对码。
-它不轮询,而是连 Gateway WebSocket,只申请 `DIRECT_MESSAGES` intent:私信正文不受 Message Content 特权 intent 限制,用户不必去开发者后台打开它。
+`DiscordChannel`(`app/discord/`,协议客户端在 `core/cap/discord/`)是第四渠道,形态同 Telegram:用户自建的 Discord Bot,默认只收绑定主人在私信里发的文字和图片,服务器频道里 @ 它的消息要群聊开关打开才收(见下文「群聊 @」);配对时用户在私信里给 bot 发一次性 `!pair` 配对码。
+它不轮询,而是连 Gateway WebSocket,默认只申请 `DIRECT_MESSAGES` intent:私信正文不受 Message Content 特权 intent 限制,用户不必去开发者后台打开它;群聊开关打开后连网关时再加申请服务器消息的 intent(DiscordGateway 的 INTENT_GUILD_MESSAGES)。
 服务端要求重连或会话结束时带续接信息重连(配对等待也一样,不会因会话结束卡住);token 被拒(REST 401、Gateway 4004)同 Telegram 处理。
 每次连上后补收离线期间漏掉的主人私信(`DiscordChannel.catchUp`):从收过的消息里编号最大的那条之后取私信历史(`after=`),走和实时消息同一个 `handleIncoming`,按消息编号去重;刚配对还没收过消息时不补。
 REST 和长连接都经 `NetProxy` 走用户的代理设置。
 
-`SlackChannel`(`app/slack/`,协议客户端在 `core/cap/slack/`)是第五渠道,形态同 Discord:用户按应用里给的清单自建 Slack 应用,只收绑定主人在和应用的私信里发的文字和图片,频道一律忽略;配对同样是在私信里发一次性 `!pair` 配对码。
-它走 Socket Mode(应用级 token 调 `apps.connections.open` 拿 WebSocket 地址),不需要公网服务器;清单只申请私信用得到的权限(`im:history` 收私信、`chat:write` 回消息、`files:read`/`files:write` 收发图片),订阅 `message.im`,并打开 App Home 的 Messages 标签让用户能私信应用。
+`SlackChannel`(`app/slack/`,协议客户端在 `core/cap/slack/`)是第五渠道,形态同 Discord:用户按应用里给的清单自建 Slack 应用,默认只收绑定主人在和应用的私信里发的文字和图片,频道里 @ 它的消息(`app_mention`)要群聊开关打开才收(见下文「群聊 @」);配对同样是在私信里发一次性 `!pair` 配对码。
+它走 Socket Mode(应用级 token 调 `apps.connections.open` 拿 WebSocket 地址),不需要公网服务器;清单申请的权限是私信用得到的(`im:history` 收私信、`chat:write` 回消息、`files:read`/`files:write` 收发图片)加上频道里收 @ 的 `app_mentions:read`,订阅 `message.im` 和 `app_mention`,并打开 App Home 的 Messages 标签让用户能私信应用。
 每次连上后的第一轮收件先补收离线期间的主人私信(`SlackChannel.catchUp`):从收过的最大 ts 之后取 `conversations.history`(`oldest=`),走和实时事件同一个 `stageIncoming`,按 ts 去重(历史消息没有事件编号);消息列里的回复不在历史接口里,补不到。
 Slack 下发 `disconnect` 或正常关闭时马上重连(配对等待也一样);token 被拒(`invalid_auth`、`token_revoked` 等)同 Discord 处理;Socket Mode 被关显示为连接失败并提示去打开,打开后退避重试自己连上。
 REST 和长连接都经 `NetProxy`。
+
+**群聊 @**(`ChannelGroupPolicy.kt`,Telegram、Discord、Slack 共用;微信只收私聊):三个开关默认全关——允许服务器与群聊 @ 回复(`allowGroupMentions`,只认主人)、允许群里任何人 @ 使用(`allowAnyone`)、允许他人控制手机执行任务(`allowNonOwnerPhoneTasks`),上层关掉时下层跟着关。`ChannelGroups` 把开关按渠道落盘(`TelegramStore`、`DiscordStore`、`SlackStore` 各一份),判群里的这一方是不是主人、现在还收不收;`ChannelLinkRuntime.setGroupPolicy` 改开关,收不收群消息变了时重连一次(Discord 的网关意图、Slack 的 @ 事件是连上时定的)。`ChannelGroupMentions` 认出群里 @ Mika 的消息并去掉标记:Telegram 认用户名 @ 或者回复机器人的消息,Discord、Slack 认对机器人的 @ 标记;只 @ 一下、什么也没带的直接忽略。群里每个人各有一条对话(对话按「群 + 发言人」分开,见 ChannelPeer 的 group),别人 @ 时能不能用主人的手机和资料由 `allowsPhoneTasks` 决定,不能时那一轮只聊天。
 
 **渠道共用层**(`app/channel/`):微信、Telegram、Discord、Slack 各自只写协议部分(怎么收、怎么发、怎么配对),下面这些写一份共用:`ChannelKeepAliveService` 是保活前台服务的基类(完全退出期间不响应通知上的「关闭」、不留前台、返回 `START_NOT_STICKY`,统一通知小图标和通知频道),子类只给渠道 id、通知编号、关闭动作和通知文字;`channelTaskGateway` 是进任务系统的统一路由(新任务、回答提问、停止、暂停回复);`ChannelInbox` 是收件规则(任务在等回答时新消息带上提问编号、没引用回复的「停止」不带编号、收图期间提问换了只确认不当回答、图片收不下来只回一条 `Notice` 再确认而不起任务),待处理记录统一用 `PendingChannelMessage`;`ChannelLinkRuntime` 是四个渠道运行时的基类:接收开关、保活服务拉起与停止、监听循环、断线退避(`ChannelBackoff`,1 秒起翻倍,封顶 30 秒,连上即复位)、凭证被拒时关接收并改回「需要重新绑定」、`ChannelNetworkWatch` 在默认网络切换时重连,子类只写一次会话怎么连(`runSession`)和怎么判断凭证被拒;`ChannelImagePolicy`(`ChannelImages.kt`)是入站图片的统一规则:每条最多 10 张,每张不超过「附件大小上限」与协议上限中较小的一个,任何一张下不来或超限整条消息不收(回一条说明),消息本身没图而引用的消息有图时用引用里的图(微信、Telegram、Discord;Slack 的私信线程回复事件不带原消息的文件,做不到)。出站文字统一走 `core/run/ChannelText.kt`:`ChannelText.format` 按 `ChannelMarkup` 转格式(Discord 原样、Slack 转 mrkdwn、微信与 Telegram 转纯文本,代码块内容不动),`ChannelText.split` 按单条上限切分(依次找空行、换行、句末标点、空格,硬切不拆代理对;纯文本渠道在换行处切开时下一条保留行首缩进);四个渠道的发文字接口(`DiscordApi.sendMessage`、`SlackApi.postMessage`、`TelegramApi.sendMessage`、`WechatApi.sendText`)都调 `ChannelText.prepare`,微信分条时首条沿用投递编号、后续加序号。
 共用层不含网络客户端:各渠道的协议客户端(`core/cap/<渠道>/`)各自直接用 OkHttp,只经 `NetProxy` 共用用户的代理设置。

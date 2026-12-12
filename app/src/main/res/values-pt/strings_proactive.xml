@@ -50,11 +50,9 @@
     <string name="proactive_status_working">Em funcionamento · %1$d notificações recebidas hoje</string>
     <string name="proactive_apps_unreadable">Não foi possível carregar a lista de apps lidos, então agora nenhum é lido. Escolha os apps de novo; o que já foi reunido não é afetado.</string>
     <string name="proactive_apps_unsaved">Não foi possível salvar essa alteração (o armazenamento pode estar cheio). Escolha de novo. Se você escolheu «Não ler», o app já deixou de ser lido.</string>
-    <string name="proactive_apps_more">Escolher mais apps</string>
     <string name="proactive_known_sub">%1$d temas · %2$d pessoas e grupos</string>
     <string name="proactive_diag">Diagnóstico</string>
     <string name="proactive_consent_body">O texto das notificações dos apps que você escolheu (título, texto e mensagens recentes) será enviado a %1$s, modelo %2$s, para decidir quais merecem um aviso e para reunir temas curtos e os nomes e a relação presumida das pessoas e grupos com quem você conversa. O que for reunido fica guardado neste telefone, criptografado.\n\nDesativar a chave principal interrompe o envio.</string>
-    <string name="proactive_apps_read">Ler estes apps</string>
     <string name="proactive_apps_auto_note">Ao ativar, os apps que costumam receber mensagens já foram escolhidos. Você pode mudar.</string>
     <string name="proactive_usage">Uso</string>
     <string name="proactive_ask_notices">As tarefas podem perguntar sobre notificações</string>
@@ -64,4 +62,22 @@
     <string name="proactive_footer">O texto das notificações é enviado ao modelo que você confirmou; o texto original fica guardado criptografado no telefone por até 2 dias.</string>
     <string name="proactive_details">Mais detalhes</string>
     <string name="proactive_details_body">O que vai para o modelo: o título, o texto e as mensagens recentes das notificações dos apps que você escolheu, um app por vez, para o modelo que você confirmou; além do nome do pacote do app, se é conversa em grupo ou privada, se você abriu ou dispensou cada notificação e os nomes de até 30 temas já existentes. Os resumos diários, semanais e mensais são feitos só com frases já escritas, não com o texto das notificações. O diário recebe também os nomes das conversas.\n\nO que fica guardado neste telefone, criptografado: temas curtos, e os nomes e a relação presumida das pessoas e grupos com quem você conversa. Os resultados da classificação ficam só na memória. Quando você abre um lembrete, essas notificações são escritas em uma conversa e guardadas como as outras; se você continuar ali, esse texto vai para o modelo que faz o trabalho. Desativar a chave, ou apagar ou limpar o que está em “O que o Mika reuniu”, não apaga essa conversa. Com “As tarefas podem perguntar sobre notificações” ativado, também ficam guardados: o texto das notificações (até 2 dias), as notas feitas a partir dele (8 dias), o resumo de cada dia (35 dias), os resumos semanais (26 semanas) e os mensais (2 anos).\n\nCom “Adicionar as mensagens de hoje às tarefas automaticamente” ativado, cada tarefa que você inicia neste telefone recebe o resumo de hoje e de ontem e o que o Mika percebeu sobre você, marcados como vindos de notificações e não de você. Isso é enviado ao modelo que executa a tarefa, que pode não ser o que você confirmou aqui.\n\nAo desativar a chave, nada mais é lido nem enviado, e as notificações não processadas e o texto guardado são apagados. Temas, contatos e resumos já reunidos ficam; apague-os em “O que o Mika reuniu”. O acesso às notificações continua concedido até você revogá-lo nas configurações do sistema.</string>
+    <string name="proactive_apps_title">Quais apps ler</string>
+    <string name="proactive_apps_search">Buscar apps</string>
+    <string name="proactive_apps_reading">Lendo · %1$d</string>
+    <string name="proactive_apps_others">Outros apps · %1$d</string>
+    <string name="proactive_apps_all">Selecionar tudo</string>
+    <string name="proactive_apps_none">Desmarcar tudo</string>
+    <string name="proactive_apps_none_body">Os assuntos e contatos aprendidos com as notificações deles também serão excluídos.</string>
+    <string name="proactive_apps_names_more">%1$s e mais</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">Parar de ler %1$d app?</item>
+        <item quantity="many">Parar de ler estes %1$d apps?</item>
+        <item quantity="other">Parar de ler estes %1$d apps?</item>
+    </plurals>
 </resources>

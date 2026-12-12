@@ -75,7 +75,7 @@ internal object SettingsSearchIndex {
         pageItem(SettingsPage.PhoneOps, SettingsFocusKey.RECENTS_EXCLUSION, R.string.rec_exclude_recents, listOf(CAPABILITIES, R.string.settings_phone_ops, R.string.phone_ops_group_online), SettingsRequirement.Recovery),
         SettingsSearchEntry("app_access", Page(SettingsPage.AppAccess), R.string.appaccess_title, listOf(CAPABILITIES)),
         SettingsSearchEntry("proactive", Page(SettingsPage.Proactive), R.string.proactive_title, listOf(CAPABILITIES)),
-        SettingsSearchEntry("proactive_apps", Page(SettingsPage.Proactive), R.string.proactive_apps_read, listOf(CAPABILITIES, R.string.proactive_title)),
+        SettingsSearchEntry("proactive_apps", Page(SettingsPage.Proactive), R.string.proactive_apps_title, listOf(CAPABILITIES, R.string.proactive_title)),
         SettingsSearchEntry("proactive_ask_notices", Page(SettingsPage.Proactive), R.string.proactive_ask_notices, listOf(CAPABILITIES, R.string.proactive_title)),
         SettingsSearchEntry("proactive_carry", Page(SettingsPage.Proactive), R.string.proactive_carry, listOf(CAPABILITIES, R.string.proactive_title)),
         SettingsSearchEntry("messaging_channels", Page(SettingsPage.MessagingChannels), R.string.messaging_channels_title, listOf(REMOTE)),

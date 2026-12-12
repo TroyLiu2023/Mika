@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
+import com.wangzan101.mika.proactive.ui.ProactiveAppsScreen
 import com.wangzan101.mika.cap.phone.PhoneServices
 import com.wangzan101.mika.cap.phone.a11y.launchableApps
 import com.wangzan101.mika.core.proactive.GrantResult
@@ -69,7 +73,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * 设置 › 主动能力。只放要用户做决定的:
- * 状态卡(总开关、一句现在的状态、要处理时给一个按钮)→ 读取这些 App(每个 App 一个勾:读或不读;「选择更多」展开全部 App)
+ * 状态卡(总开关、一句现在的状态、要处理时给一个按钮)→ 读哪些 App(一行:几个、前两个名字;点进去在 [ProactiveAppsScreen] 里选)
  * → 用法(任务里可以问通知、自动把今天的消息带进任务)→ 更多(Mika 知道了什么、敏感类推断、每日上限、诊断)
  * → 页尾一句(发给谁、存多久)和「详细说明」。归纳出的内容和它们的删除在下一页([ProactiveLearnScreen])。
  * 通知内容和模型写的判定理由都来自别处,一律当普通文字显示:不识别链接,不渲染格式。
@@ -111,16 +115,12 @@ fun ProactiveScreen(onBack: () -> Unit) {
     var editingBudget by remember { mutableStateOf(false) }
     var customBudget by remember { mutableStateOf("") }
     var authorized by remember { mutableStateOf(runtime.authorized()) }
-    var apps by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
-    var search by remember { mutableStateOf("") }
-    var addingApps by rememberSaveable { mutableStateOf(false) }
-    // 这次在本页上点过的 App:取消勾选后还留在列表里(不打勾),点错了能马上勾回来
-    var touched by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    // 可选的 App(包名 → 名字);读出来之前是 null
+    var apps by remember { mutableStateOf<List<Pair<String, String>>?>(null) }
     // 改「读不读」没存下来(存储满了之类):提示再选一次。只要名单还有没写成的「不读」就一直提示
     // (上次运行留下的也算),不只看最近那一次——中间改别的 App 是成的,不能把提示带走
     var unsaved by remember { mutableStateOf(runtime.allowed.dirty) }
     val setReading: (String, Boolean) -> Unit = { pkg, read ->
-        if (pkg !in touched) touched = touched + pkg
         unsaved = !runtime.setAppReading(pkg, read) || runtime.allowed.dirty
     }
     var confirmDigestOn by remember { mutableStateOf(false) }
@@ -153,7 +153,7 @@ fun ProactiveScreen(onBack: () -> Unit) {
                 .filterNot { NoticeFilter.isSelf(it.first) }
         }
     }
-    val labels = apps.toMap()
+    val labels = apps.orEmpty().toMap()
     fun label(pkg: String) = labels[pkg] ?: pkg
     // 模型配置和用量账本只在主动能力开着时才碰
     var usageTick by remember { mutableStateOf(0) }
@@ -168,6 +168,12 @@ fun ProactiveScreen(onBack: () -> Unit) {
     // 「Mika 知道了什么」是本页下面的一页;放在所有 remember 之后,回来时本页的状态还在
     var knownOpen by rememberSaveable { mutableStateOf(false) }
     if (knownOpen) return ProactiveLearnScreen(onBack = { knownOpen = false })
+    // 「读哪些 App」也是下面一页
+    var appsOpen by rememberSaveable { mutableStateOf(false) }
+    if (appsOpen) return ProactiveAppsScreen(
+        apps, allowed, auto = appsAuto, unreadable = !runtime.allowed.readable, unsaved = unsaved,
+        onReading = setReading, onBack = { appsOpen = false },
+    )
     val gate = TriageGate.of(true, consent, target)
 
     PageScaffold(stringResource(R.string.proactive_title), onBack) {
@@ -215,28 +221,25 @@ fun ProactiveScreen(onBack: () -> Unit) {
         // 值得提醒的入口(胶囊显示不了时从这里进)和两个反馈数
         if (enabled) NoticeHintEntry(runtime.hints.collectAsState().value)
 
-        // ---- 读取这些 App:选了的打勾,点一下读或不读;「选择更多」展开全部 App ----
-        GroupLabel(stringResource(R.string.proactive_apps_read))
-        // 名单读不出来时按空的读:说清楚,免得用户以为自己一个都没选过
-        if (!runtime.allowed.readable) FooterNote(stringResource(R.string.proactive_apps_unreadable))
-        if (unsaved) FooterNote(stringResource(R.string.proactive_apps_unsaved))
-        val rows = (allowed + touched).filterNot(NoticeFilter::isSelf).sortedBy { label(it).lowercase() }
-        GroupCard(note = if (appsAuto && allowed.isNotEmpty()) stringResource(R.string.proactive_apps_auto_note) else null) {
-            rows.forEachIndexed { i, pkg ->
-                val on = pkg in allowed
-                ListRow(null, label(pkg), first = i == 0, onClick = { setReading(pkg, !on) }, modifier = Modifier.testTag("proactive-app-$pkg")) {
-                    if (on) Icon(MikaIcons.Check, null, tint = MikaTheme.colors.accent)
-                }
-            }
-            ListRow(null, stringResource(R.string.proactive_apps_more), first = rows.isEmpty(), onClick = { addingApps = !addingApps }) { RowChevron() }
-        }
-        if (addingApps) {
-            SearchField(search, { search = it }, stringResource(R.string.appaccess_search), Modifier.testTag("proactive-search"))
-            GroupCard(Modifier.padding(top = 8.dp)) {
-                apps.filter { (pkg, name) -> pkg !in rows && (pkg.contains(search, true) || name.contains(search, true)) }
-                    .forEachIndexed { i, (pkg, name) -> ListRow(null, name, pkg, first = i == 0, onClick = { setReading(pkg, true) }) }
+        // ---- 读哪些 App:一行,写读几个、前几个名字;点进去选 ----
+        val reading = allowed.filterNot(NoticeFilter::isSelf)
+        val names = apps?.let { reading.map(::label).sortedBy { it.lowercase() } }
+        Spacer(Modifier.height(12.dp))
+        GroupCard {
+            ListRow(
+                null, stringResource(R.string.proactive_apps_title),
+                names?.takeIf { it.isNotEmpty() }?.let { n ->
+                    // 两个名字一行放得下;多了写「等」
+                    val head = n.take(2).joinToString(stringResource(R.string.list_sep))
+                    if (n.size > 2) stringResource(R.string.proactive_apps_names_more, head) else head
+                },
+                first = true, onClick = { appsOpen = true }, modifier = Modifier.testTag("proactive-apps"),
+            ) {
+                RowValue(pluralStringResource(R.plurals.proactive_apps_count, reading.size, reading.size))
+                RowChevron()
             }
         }
+        if (!runtime.allowed.readable || unsaved) FooterNote(stringResource(if (unsaved) R.string.proactive_apps_unsaved else R.string.proactive_apps_unreadable))
 
         // ---- 用法 ----
         GroupLabel(stringResource(R.string.proactive_usage))

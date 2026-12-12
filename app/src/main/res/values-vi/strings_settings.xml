@@ -12,7 +12,6 @@
     <string name="settings_not_set">Chưa đặt</string>
     <string name="settings_phone_ops">Điều khiển điện thoại</string>
     <string name="settings_during_work">Tác vụ đang chạy</string>
-    <string name="settings_memory_data">Bộ nhớ &amp; dữ liệu</string>
     <string name="settings_saved_data">Dữ liệu đã lưu</string>
     <string name="settings_web_logins">Thông tin đăng nhập trang web</string>
     <plurals name="settings_count_sites">
@@ -304,4 +303,13 @@
     <string name="settings_splash_skip_sub">Khi bạn tự mở ứng dụng, Mika bấm «Bỏ qua»</string>
     <string name="settings_pip_operate_sub">Chạm và vuốt trên cửa sổ nhỏ trong trò chuyện</string>
     <string name="settings_work_group_pocket">Trong túi</string>
+    <plurals name="settings_memory_count">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="other">%1$d kỹ năng</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="other">%1$d chờ xác nhận</item>
+    </plurals>
 </resources>

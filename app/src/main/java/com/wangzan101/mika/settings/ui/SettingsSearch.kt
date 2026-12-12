@@ -16,6 +16,7 @@ internal sealed interface SettingsDestination {
     data object MiniApps : SettingsDestination
     data object Personas : SettingsDestination
     data object Memory : SettingsDestination
+    data object Skills : SettingsDestination
     data object AutoArchive : SettingsDestination
     data object Proxy : SettingsDestination
     data object Quit : SettingsDestination
@@ -36,6 +37,7 @@ internal enum class SettingsRequirement {
     Developer,
     /** 「个人助手设为首屏」打开着。 */
     Personas,
+    /** 记忆页、技能页接进来了。 */
     Memory,
     /** 接入了模型下的子页路由。 */
     ModelSubPages,

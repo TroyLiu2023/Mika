@@ -12,7 +12,6 @@
     <string name="settings_not_set">未设置</string>
     <string name="settings_phone_ops">手机操作</string>
     <string name="settings_during_work">任务运行</string>
-    <string name="settings_memory_data">记忆与数据</string>
     <string name="settings_saved_data">保存的数据</string>
     <string name="settings_web_logins">网站登录</string>
     <plurals name="settings_count_sites">
@@ -305,4 +304,13 @@
     <string name="settings_splash_skip_sub">你自己打开 App 时替你点「跳过」</string>
     <string name="settings_pip_operate_sub">在对话里的小窗上点、滑</string>
     <string name="settings_work_group_pocket">放在口袋里</string>
+    <plurals name="settings_memory_count">
+        <item quantity="other">%1$d 条</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="other">%1$d 个</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="other">%1$d 条待确认</item>
+    </plurals>
 </resources>

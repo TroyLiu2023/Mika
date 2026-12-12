@@ -70,6 +70,8 @@ class SettingsScreenTest {
                 onOpenLanguage = { opened += "language" }, onOpenAppAccess = { opened += "access" },
                 computerAccess = false, onOpenComputerAccess = { opened += "computer" },
                 mcpServersCount = 0, onOpenMcpServers = { opened += "mcp" },
+                memorySummary = com.wangzan101.mika.memory.ui.MemorySummary(memories = 12, skills = 3, pending = 2),
+                onOpenMemory = { opened += "memory" }, onOpenSkills = { opened += "skills" },
                 onOpenAdvanced = { opened += "advanced" },
                 versionName = "0.1.0", onOpenAbout = { opened += "about" },
             )
@@ -140,12 +142,15 @@ class SettingsScreenTest {
     fun homeRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
         home(opened = opened)
-        // 首页只放配置:能力、远程、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
-        // MCP 服务器在「能力」末尾,连接电脑在「远程」里接在消息渠道后面
-        for (t in listOf("模型", "手机操作", "应用访问", "读取通知", "MCP 服务器", "消息渠道", "连接电脑", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
+        // 首页:能力、远程、偏好、数据与隐私、系统;定时任务、文件这些打开来做事的在侧栏
+        // 技能在「能力」末尾(MCP 服务器后面),记忆是「数据与隐私」第一行;连接电脑在「远程」里接在消息渠道后面
+        for (t in listOf("模型", "手机操作", "应用访问", "读取通知", "MCP 服务器", "技能", "消息渠道", "连接电脑", "任务运行", "悬浮胶囊", "语言与外观", "通知", "记忆", "高级", "关于 Mika")) {
             homeRow(t).performClick()
         }
-        assertEquals(listOf("models", "phone", "access", "proactive", "mcp", "messaging", "computer", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
+        assertEquals(listOf("models", "phone", "access", "proactive", "mcp", "skills", "messaging", "computer", "work", "capsule", "language", "notifications", "memory", "advanced", "about"), opened)
+        // 有等你确认的技能时行尾写条数,记忆写有几条
+        compose.onNodeWithText("2 条待确认").assertExists()
+        compose.onNodeWithText("12 条").assertExists()
         for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
     }
 

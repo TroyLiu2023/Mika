@@ -107,6 +107,9 @@ import com.wangzan101.mika.task.ui.RecommendedTasksScreen
 import com.wangzan101.mika.task.ui.RunStatsScreen
 import com.wangzan101.mika.task.ui.SavedChecklistsScreen
 import com.wangzan101.mika.ui.openInBrowser
+import com.wangzan101.mika.memory.MemoryRuntime
+import com.wangzan101.mika.memory.ui.MemorySummary
+import com.wangzan101.mika.memory.ui.rememberMemorySummary
 import com.wangzan101.mika.wechat.ui.WechatEntryStatus
 import com.wangzan101.mika.wechat.ui.WechatSettingsScreen
 import com.wangzan101.mika.workflow.ui.WorkflowsScreen
@@ -115,7 +118,7 @@ private const val SHIZUKU_SETUP_GUIDE_URL = "https://shizuku.rikka.app/guide/set
 
 /**
  * 设置页:总状态卡 + 常用 / 我的数据 / 其他。高级与其他只增加一层,各子页返回来时的页面。
- * 模型页由 [onOpenModels]、记忆与数据由 [onOpenMemory]、关于页由 [onOpenAbout] 交给 Activity。
+ * 模型页由 [onOpenModels]、记忆页由 [onOpenMemory]、技能页由 [onOpenSkills]、关于页由 [onOpenAbout] 交给 Activity。
  * 修复动作由 [onFix] 交给 Activity 去做(请求权限、跳转系统设置)。
  */
 @Composable
@@ -127,6 +130,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
     onOpenMemory: (() -> Unit)? = null,
+    onOpenSkills: (() -> Unit)? = null,
     onOpenFiles: () -> Unit = {},
     onOpenPlans: () -> Unit = {},
     /** 小应用列表页(设置「能力」里「小应用」一行)。 */
@@ -316,6 +320,7 @@ fun SettingsScreen(
             SettingsDestination.MiniApps -> onOpenMiniApps()
             SettingsDestination.Personas -> onOpenPersonas?.invoke()
             SettingsDestination.Memory -> onOpenMemory?.invoke()
+            SettingsDestination.Skills -> onOpenSkills?.invoke()
             SettingsDestination.AutoArchive -> editingAutoArchive = true
             SettingsDestination.Proxy -> editingProxy = true
             SettingsDestination.Quit -> confirmingQuit = true
@@ -348,6 +353,8 @@ fun SettingsScreen(
             onOpenAppAccess = { page = SettingsPage.AppAccess },
             computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
             mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
+            memorySummary = rememberMemorySummary(remember { MemoryRuntime.of(context) }).value,
+            onOpenMemory = onOpenMemory, onOpenSkills = onOpenSkills,
             onOpenDuringWork = { page = SettingsPage.DuringWork },
             capsuleMode = capsuleMode, onOpenCapsule = { page = SettingsPage.Capsule },
             onOpenNotifications = { page = SettingsPage.Notifications },
@@ -626,6 +633,11 @@ internal fun SettingsContent(
     /** 加了几个 MCP 服务器;为空时不显示这一行。在「能力」里。 */
     mcpServersCount: Int? = null,
     onOpenMcpServers: () -> Unit = {},
+    /** 记忆和技能各几条、几条技能等你确认;为空(还没读出来)时行尾先不写。 */
+    memorySummary: MemorySummary? = null,
+    /** 记忆页(「数据与隐私」第一行)、技能页(「能力」最后一行)的入口;为空时不显示那一行。 */
+    onOpenMemory: (() -> Unit)? = null,
+    onOpenSkills: (() -> Unit)? = null,
     onOpenDuringWork: () -> Unit = {},
     /** 悬浮胶囊此刻的选择,写在「悬浮胶囊」一行的右边。 */
     capsuleMode: CapsuleMode = CapsuleMode.DEFAULT,
@@ -684,8 +696,8 @@ internal fun SettingsContent(
             }
         }
 
-        // 设置只放改一次就不管的配置;用户自己的东西(定时任务、小应用、文件、常用任务、记忆……)在侧栏的功能列表里,见 docs/dev/ui.md「东西放哪」
-        // 能力:Mika 能做什么——操作手机、能碰哪些 App、能读通知、能用 MCP 服务器的工具
+        // 侧栏放你打开来做事的入口(定时任务、小应用、文件……);Mika 在背后用、你偶尔来看和纠正的(记忆、技能、人格)在设置,见 docs/dev/ui.md「东西放哪」
+        // 能力:Mika 能做什么——操作手机、能碰哪些 App、能读通知、能用 MCP 服务器的工具、学会的技能
         GroupLabel(stringResource(R.string.settings_capabilities))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
@@ -699,6 +711,16 @@ internal fun SettingsContent(
             mcpServersCount?.let { count ->
                 ListRow(MikaIcons.Link, stringResource(R.string.mcp_servers_title), onClick = onOpenMcpServers) {
                     RowValue(stringResource(R.string.mcp_servers_count, count)); RowChevron()
+                }
+            }
+            // 技能是 Mika 会做的事:有等你确认的写条数带红点,没有写有几个
+            onOpenSkills?.let { open ->
+                ListRow(MikaIcons.Wrench, stringResource(R.string.memory_skills), onClick = open, modifier = Modifier.testTag("settings-skills")) {
+                    memorySummary?.let { s ->
+                        if (s.pending > 0) TrailingValue(AboutCopy.CheckValue(pluralStringResource(R.plurals.settings_skills_pending, s.pending, s.pending), dot = true))
+                        else RowValue(pluralStringResource(R.plurals.settings_skills_count, s.skills, s.skills))
+                    }
+                    RowChevron()
                 }
             }
         }
@@ -745,13 +767,20 @@ internal fun SettingsContent(
 
         GroupLabel(stringResource(R.string.settings_data_privacy))
         GroupCard {
+            // 记忆是 Mika 存下的关于你的东西:和备份、截图一样是你的数据
+            onOpenMemory?.let { open ->
+                ListRow(MikaIcons.Book, stringResource(R.string.memory_memory), first = true, onClick = open, modifier = Modifier.testTag("settings-memory")) {
+                    memorySummary?.let { RowValue(pluralStringResource(R.plurals.settings_memory_count, it.memories, it.memories)) }
+                    RowChevron()
+                }
+            }
             onOpenBackup?.let {
-                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = true, onClick = it) { RowChevron() }
+                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
             }
             ListRow(
                 MikaIcons.Archive,
                 stringResource(R.string.settings_auto_archive),
-                first = onOpenBackup == null,
+                first = onOpenBackup == null && onOpenMemory == null,
                 onClick = onOpenAutoArchive,
             ) {
                 RowValue(

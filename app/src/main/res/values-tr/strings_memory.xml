@@ -11,14 +11,11 @@
     <string name="memory_fact">Olgular</string>
     <string name="search">Ara</string>
     <string name="memory_unreadable">Önceki bellek okunamadı; bir kenara ayrıldı ve Mika baştan başlıyor.</string>
-    <string name="memory_pending_n">İncelenecek %1$d</string>
-    <string name="memory_pending">İncelenecek</string>
     <string name="memory_memory">Bellek</string>
     <string name="memory_skills">Beceriler</string>
     <string name="memory_empty">Henüz hatırlanan bir şey yok</string>
     <string name="not_found">Bir şey bulunamadı</string>
     <string name="memory_add">Kendiniz bir tane yazın</string>
-    <string name="memory_nothing_pending">İncelenecek bir şey yok</string>
     <string name="memory_pending_title">Onayınızı bekleyen bellek</string>
     <string name="memory_switches">Anahtarlar</string>
     <string name="memory_use">Belleği kullan</string>
@@ -35,9 +32,9 @@
     <string name="edit_it">Düzenle</string>
     <string name="unpin">Sabitlemeyi kaldır</string>
     <string name="pin">Sabitle</string>
-    <string name="memory_clear_q">Her şey temizlensin mi?</string>
+    <string name="memory_clear_q">Bellek temizlensin mi?</string>
     <string name="memory_clear_sure">Gerçekten temizlensin mi?</string>
-    <string name="memory_clear_body">Tüm bellek, “Hakkınızda” bölümündeki bilgiler, geçmiş görevler, öğrenilen beceriler, uygulama bilgisi ve taslaklar silinecek.</string>
+    <string name="memory_clear_body">“Hakkınızda” ve “Tercihler” içindekiler, yöntemler ve geçmiş görevler silinir. Beceriler kalır.</string>
     <string name="memory_clear_final">Bu geri alınamaz.</string>
     <string name="memory_pinned_prefix">"Sabitlenmiş · "</string>
     <string name="memory_was">Öncekiydi: %1$s</string>
@@ -95,4 +92,9 @@
     <string name="skill_draft_pending">Bu ada sahip bir taslak zaten incelemeyi bekliyor. Önce onu ele alın.</string>
     <string name="market_title">Beceri pazarı</string>
     <string name="market_source">Beceri kaynağı</string>
+    <string name="memory_from_notices">Bildirimlerden öğrenilenler</string>
+    <string name="memory_from_notices_row">Konular ve kişiler</string>
+    <string name="memory_your_accounts">Hesaplarınız</string>
+    <string name="skills_routes_group">Yol bilgisi</string>
+    <string name="memory_clear">Belleği temizle</string>
 </resources>

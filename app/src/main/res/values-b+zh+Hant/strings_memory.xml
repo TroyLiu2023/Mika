@@ -11,14 +11,11 @@
     <string name="memory_fact">事實</string>
     <string name="search">搜尋</string>
     <string name="memory_unreadable">之前的記憶讀不出來,已另存,現在從空開始。</string>
-    <string name="memory_pending_n">待確認 %1$d</string>
-    <string name="memory_pending">待確認</string>
     <string name="memory_memory">記憶</string>
     <string name="memory_skills">技能</string>
     <string name="memory_empty">還沒有記住的事</string>
     <string name="not_found">沒有找到</string>
     <string name="memory_add">手寫一條</string>
-    <string name="memory_nothing_pending">沒有等你確認的東西</string>
     <string name="memory_pending_title">等你批准的記憶</string>
     <string name="memory_switches">開關</string>
     <string name="memory_use">使用記憶</string>
@@ -35,9 +32,9 @@
     <string name="edit_it">改一改</string>
     <string name="unpin">取消置頂</string>
     <string name="pin">置頂</string>
-    <string name="memory_clear_q">全部清除?</string>
+    <string name="memory_clear_q">清除記憶?</string>
     <string name="memory_clear_sure">真的要清除嗎?</string>
-    <string name="memory_clear_body">所有記憶、「關於你」裡的內容、辦過的任務、學到的技能、App 知識和草稿都會刪掉。</string>
+    <string name="memory_clear_body">「關於你」「偏好」裡的內容、做法和辦過的任務都會刪掉，技能不動。</string>
     <string name="memory_clear_final">清除後不能恢復。</string>
     <string name="memory_pinned_prefix">"已置頂 · "</string>
     <string name="memory_was">原來:%1$s</string>
@@ -95,4 +92,9 @@
     <string name="skill_draft_pending">已經有一份同名草稿在等你確認，先處理那份。</string>
     <string name="market_title">技能市場</string>
     <string name="market_source">技能來源</string>
+    <string name="memory_from_notices">從通知裡認識的</string>
+    <string name="memory_from_notices_row">話題和聯絡人</string>
+    <string name="memory_your_accounts">你的帳號</string>
+    <string name="skills_routes_group">認路</string>
+    <string name="memory_clear">清除記憶</string>
 </resources>

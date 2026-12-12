@@ -82,7 +82,6 @@
     <string name="drawer_phone_not_ready">휴대전화 제어가 준비되지 않았어요</string>
     <string name="all_ready">모두 준비됨</string>
     <string name="drawer_plans">예약 작업</string>
-    <string name="memory_and_skills">메모리 및 스킬</string>
     <string name="drawer_browser">브라우저</string>
     <string name="drawer_all_features">전체 기능</string>
     <string name="drawer_nav_pinned_hint">사이드바에 표시</string>

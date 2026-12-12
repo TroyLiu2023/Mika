@@ -12,7 +12,6 @@
     <string name="settings_not_set">未設定</string>
     <string name="settings_phone_ops">スマホの操作</string>
     <string name="settings_during_work">タスクの実行</string>
-    <string name="settings_memory_data">メモリとデータ</string>
     <string name="settings_saved_data">保存したデータ</string>
     <string name="settings_web_logins">ウェブサイトのログイン</string>
     <plurals name="settings_count_sites">
@@ -305,4 +304,13 @@
     <string name="settings_splash_skip_sub">自分でアプリを開いたとき「スキップ」を押します</string>
     <string name="settings_pip_operate_sub">チャットの小さな画面でタップ・スワイプ</string>
     <string name="settings_work_group_pocket">ポケットの中</string>
+    <plurals name="settings_memory_count">
+        <item quantity="other">%1$d 件</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="other">確認待ち %1$d 件</item>
+    </plurals>
 </resources>

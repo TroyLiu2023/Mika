@@ -289,7 +289,7 @@ class AndroidSelfPort(
     private fun screenLabel(screen: SelfScreen): String = when (screen) {
         SelfScreen.Chat -> app.getString(R.string.app_name)
         SelfScreen.Settings -> app.getString(R.string.settings_title)
-        SelfScreen.Memory -> app.getString(R.string.settings_memory_data)
+        SelfScreen.Memory -> app.getString(R.string.memory_memory)
         SelfScreen.Plans -> app.getString(R.string.drawer_plans)
         SelfScreen.Browser -> app.getString(R.string.drawer_browser)
         SelfScreen.Models -> app.getString(R.string.settings_model)

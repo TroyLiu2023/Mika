@@ -83,7 +83,6 @@
     <string name="drawer_phone_not_ready">Telefon kontrolü hazır değil</string>
     <string name="all_ready">Her şey hazır</string>
     <string name="drawer_plans">Zamanlanmış görevler</string>
-    <string name="memory_and_skills">Bellek ve beceriler</string>
     <string name="drawer_browser">Tarayıcı</string>
     <string name="drawer_all_features">Tüm özellikler</string>
     <string name="drawer_nav_pinned_hint">Kenar çubuğunda göster</string>

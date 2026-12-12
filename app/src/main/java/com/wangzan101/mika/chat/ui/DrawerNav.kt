@@ -68,7 +68,7 @@ internal data class DrawerEntry(val key: String, val icon: ImageVector, val labe
 internal const val NAV_DIVIDER = "|"
 
 /** 第一次打开时:常用任务、定时任务、文件显示在侧栏,其余收在「全部功能」里。 */
-internal val DefaultNavOrder = listOf("saved", "plans", "files", NAV_DIVIDER, "browser", "mini", "calls", "memory", "teach")
+internal val DefaultNavOrder = listOf("saved", "plans", "files", NAV_DIVIDER, "browser", "mini", "calls", "teach")
 
 /** 存下的顺序和此刻有的功能对齐:不认识的丢掉;新加的功能接在最后,也就是收在「全部功能」里。 */
 internal fun normalizeNavOrder(saved: List<String>?, keys: List<String>): List<String> {

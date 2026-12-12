@@ -86,7 +86,6 @@ fun ChatDrawer(
     onMiniApps: () -> Unit = {},
     onFiles: () -> Unit = {},
     onSavedTasks: () -> Unit = {},
-    onMemory: () -> Unit = {},
     onBrowser: () -> Unit = {},
     onTeach: () -> Unit = {},
     onCalls: () -> Unit = {},
@@ -94,7 +93,7 @@ fun ChatDrawer(
     onSettings: () -> Unit,
     onOpen: (DrawerConversation) -> Unit,
     onAbout: () -> Unit = {},
-    /** 有新版本:设置带小红点(设置首页里有更新入口)。 */
+    /** 有新版本、或有等你确认的技能:设置带小红点(设置首页里对应那一行也带)。 */
     aboutDot: Boolean = false,
     /** 长按一条存过的对话:在它原地弹出操作菜单(置顶、改名、删除);带上那一行在窗口里的位置和大小。 */
     onActions: (DrawerConversation, Rect) -> Unit = { _, _ -> },
@@ -173,7 +172,6 @@ fun ChatDrawer(
             DrawerEntry("browser", MikaIcons.Globe, stringResource(R.string.drawer_browser), "drawer-browser", onBrowser),
             DrawerEntry("mini", MikaIcons.Cube, stringResource(R.string.miniapp_flag_title), "drawer-miniapps", onMiniApps),
             DrawerEntry("calls", MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
-            DrawerEntry("memory", MikaIcons.Book, stringResource(R.string.memory_and_skills), "drawer-memory", onMemory),
             DrawerEntry("teach", MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
         )
         // 搜索时搜索框下面按归档状态筛;归档视图里没有搜索,自然也没有这一行

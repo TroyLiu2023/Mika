@@ -129,7 +129,7 @@ import com.wangzan101.mika.chat.ui.shareCanRead
 import com.wangzan101.mika.files.ui.FileLibraryScreen
 import com.wangzan101.mika.memory.ui.MemoryDataScreen
 import com.wangzan101.mika.memory.ui.rememberMemoryViewModel
-import com.wangzan101.mika.memory.ui.Segment
+import com.wangzan101.mika.memory.ui.MemoryPart
 import com.wangzan101.mika.settings.ui.Fix
 import com.wangzan101.mika.settings.ui.LanguagePromptDialog
 import com.wangzan101.mika.settings.ui.PersonaScreen
@@ -714,11 +714,11 @@ private fun MikaRoot(
         app.selfUi.consumed(r.id)
     }
     val release = remember { Build.VERSION.RELEASE }
-    // 结果卡片上点了「看看」:打开技能分段
+    // 结果卡片上点了「看看」、或系统分享来技能文件:打开技能页
     val memoryRuntime = remember { MemoryRuntime.of(context) }
     val phoneSetup = remember { PhoneServices.of(context).setupPrompt }
     val openMemory by memoryRuntime.openRequest.collectAsState()
-    LaunchedEffect(openMemory) { if (openMemory != null) nav.push(Route.Memory) }
+    LaunchedEffect(openMemory) { if (openMemory != null) nav.push(Route.Skills) }
     LaunchedEffect(openTeach) {
         if (openTeach) {
             nav.push(Route.Teach)
@@ -755,7 +755,7 @@ private fun MikaRoot(
     // 各页离开组合树时保留列表位置和输入内容:还在返回栈里的页按返回原样恢复,出栈的页丢掉、下次进来从头开始;
     // 对话页是根页面,一直留着
     val screenStates = rememberPageStates(keep = { it == Route.Chat.name })
-    val sidebarPage = nav.current in setOf(Route.Chat, Route.Plans, Route.Memory, Route.Browser)
+    val sidebarPage = nav.current in setOf(Route.Chat, Route.Plans, Route.Browser)
     // 通话页不在最上面时,顶上一条「通话中 · 回到通话」;下面的页面从它下面开始
     val liveCall = voiceCall.liveCall()
     val callBar = liveCall != null && nav.current != Route.VoiceCall
@@ -868,7 +868,7 @@ private fun MikaRoot(
         Route.Settings -> {
             val autonomous by app.approvals.autonomous.collectAsState()
             // 设置用简约列表:浅灰页面、纯白分组、图标不垫底块
-            SettingsScreen(store, status, release, onFix, onBack = back, onOpenMemory = { nav.push(Route.Memory) },
+            SettingsScreen(store, status, release, onFix, onBack = back, onOpenMemory = { nav.push(Route.Memory) }, onOpenSkills = { nav.push(Route.Skills) },
                 onOpenRun = { runId = it; nav.push(Route.Run) },
                 onOpenModels = { nav.push(Route.Models) },
                 onOpenFiles = { filesFromDrawer = false; filesConversation = app.chat.ui.value.conversationId; nav.push(Route.Files) },
@@ -956,7 +956,8 @@ private fun MikaRoot(
             if (opened) nav.reset()
             opened
         })
-        Route.Memory -> {
+        Route.Memory, Route.Skills -> {
+            val part = if (nav.current == Route.Skills) MemoryPart.Skills else MemoryPart.Memory
             val registry = remember { WebSites.registry(context) }
             val sites by registry.entries.collectAsState()
             val webSites = WebSitesState(
@@ -973,13 +974,8 @@ private fun MikaRoot(
             val vm by rememberMemoryViewModel(memoryRuntime)
             val closeMemory: () -> Unit = { memoryRuntime.requestOpen(null); nav.back() }
             vm?.let { m ->
-                // 从结果卡片的「看看」进来:直接看技能分段
-                LaunchedEffect(m) {
-                    val open = memoryRuntime.openRequest.value
-                    if (open != null) m.select(if (open.draftId != null) Segment.Pending else Segment.Skills)
-                }
                 MemoryDataScreen(
-                    m, webSites, routeList,
+                    m, webSites, routeList, part = part,
                     onClearRoutes = {
                         vmScope.launch { routeList = withContext(Dispatchers.IO) { routeStore.clear(); routeStore.all() } }
                     },
@@ -1003,12 +999,16 @@ private fun MikaRoot(
                         }
                     },
                     onBack = closeMemory,
-                    importRequest = openMemory?.import,
+                    importRequest = openMemory?.import.takeIf { part == MemoryPart.Skills },
                 )
             } ?: run {
                 // 数据还没读完时也先画页面骨架,让它跟着换页动效滑入。
                 BackHandler(onBack = closeMemory)
-                val title = if (openMemory?.import == null) R.string.settings_memory_data else R.string.skills_import
+                val title = when {
+                    part == MemoryPart.Memory -> R.string.memory_memory
+                    openMemory?.import == null -> R.string.memory_skills
+                    else -> R.string.skills_import
+                }
                 SubPage(stringResource(title), closeMemory) {}
             }
        }
@@ -1081,7 +1081,6 @@ private fun MikaRoot(
                 onMiniApps = { openFromSidebar(Route.MiniApps) },
                 onFiles = { filesFromDrawer = true; filesConversation = app.chat.ui.value.conversationId; openFromSidebar(Route.Files) },
                 onSavedTasks = { settingsOpen = SettingsPage.Recommendations; openFromSidebar(Route.Settings) },
-                onMemory = { openFromSidebar(Route.Memory) },
                 onBrowser = { openFromSidebar(Route.Browser) },
                 onTeach = { app.teach.prefill(""); openFromSidebar(Route.Teach) },
                 onCalls = { openFromSidebar(Route.Calls) },

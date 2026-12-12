@@ -11,14 +11,11 @@
     <string name="memory_fact">事实</string>
     <string name="search">搜索</string>
     <string name="memory_unreadable">之前的记忆读不出来,已另存,现在从空开始。</string>
-    <string name="memory_pending_n">待确认 %1$d</string>
-    <string name="memory_pending">待确认</string>
     <string name="memory_memory">记忆</string>
     <string name="memory_skills">技能</string>
     <string name="memory_empty">还没有记住的事</string>
     <string name="not_found">没有找到</string>
     <string name="memory_add">手写一条</string>
-    <string name="memory_nothing_pending">没有等你确认的东西</string>
     <string name="memory_pending_title">等你批准的记忆</string>
     <string name="memory_switches">开关</string>
     <string name="memory_use">使用记忆</string>
@@ -35,9 +32,9 @@
     <string name="edit_it">改一改</string>
     <string name="unpin">取消置顶</string>
     <string name="pin">置顶</string>
-    <string name="memory_clear_q">全部清除?</string>
+    <string name="memory_clear_q">清除记忆?</string>
     <string name="memory_clear_sure">真的要清除吗?</string>
-    <string name="memory_clear_body">所有记忆、「关于你」里的内容、办过的任务、学到的技能、App 知识和草稿都会删掉。</string>
+    <string name="memory_clear_body">「关于你」「偏好」里的内容、做法和办过的任务都会删掉，技能不动。</string>
     <string name="memory_clear_final">清除后不能恢复。</string>
     <string name="memory_pinned_prefix">"已置顶 · "</string>
     <string name="memory_was">原来:%1$s</string>
@@ -95,4 +92,9 @@
     <string name="skill_draft_pending">已经有一份同名草稿在等你确认，先处理那份。</string>
     <string name="market_title">技能市场</string>
     <string name="market_source">技能来源</string>
+    <string name="memory_from_notices">从通知里认识的</string>
+    <string name="memory_from_notices_row">话题和联系人</string>
+    <string name="memory_your_accounts">你的账号</string>
+    <string name="skills_routes_group">认路</string>
+    <string name="memory_clear">清除记忆</string>
 </resources>

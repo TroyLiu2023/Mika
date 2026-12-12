@@ -82,7 +82,6 @@
     <string name="drawer_phone_not_ready">スマホの操作の準備ができていません</string>
     <string name="all_ready">準備完了</string>
     <string name="drawer_plans">スケジュールされたタスク</string>
-    <string name="memory_and_skills">メモリとスキル</string>
     <string name="drawer_browser">ブラウザ</string>
     <string name="drawer_all_features">すべての機能</string>
     <string name="drawer_nav_pinned_hint">サイドバーに表示</string>

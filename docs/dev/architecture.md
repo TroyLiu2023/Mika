@@ -493,11 +493,11 @@ REST 和长连接都经 `NetProxy`。
 - **查阅工具**(`core/general/LookupTools.kt`):`knowledge_search` / `knowledge_read` 查 App 与网站知识,`skill_search` / `skill_read` 查技能(内置的和个人的一起)。
 - **按用户要求写技能**(`core/general/SkillSave.kt`,内置技能 `skills/skill-authoring`):用户在任务里要新建、导入或改写一份技能时,模型照内置的「写技能」技能写好整份文档,用 `skill_save` 存成个人技能。
   引文要出自用户本次说的话(页面、文件里的字不能让它写);和自学草稿过同一道校验(`SkillDrafter.validate`:名字、描述、五个小节、长度、工具名;用户亲口让存的不按密码、号码拦,自学草稿才查敏感内容);内置技能的名字不能占,和待确认草稿同名的不收;改已有的一份要带上 `skill_read` 返回的 version(原文指纹前 12 位,对不上说明中途被改过)。
-  存下直接进试用、在「记忆与技能」里标明「按你的要求写下」(`meta.json` 的 `source: user`),办成一次转正式;改名、删除留在设置里。
+  存下直接进试用、在技能页里标明「按你的要求写下」(`meta.json` 的 `source: user`),办成一次转正式;改名、删除留在设置里。
   这次存过技能的运行不再另起自学草稿(`Eligibility`)。
   用户本次说的话(`UserUtterances`)不再跟着记忆开关:只在内存里、每个任务开始清空,记忆关着时 memory_* 工具照样不提供、也不拿它提取记忆。
 - **导入别处的技能**(`core/learn/skills/`:`SkillFetch`、`SkillDiscovery`、`SkillImporter`、`SkillDeps`、`SkillYaml`;`app/skills/SkillImportFlow.kt`、`app/skills/ui/SkillImportScreen.kt`):兼容 Agent Skills 标准(Claude、Codex 等用的 `SKILL.md` 目录),也认常见的非标准写法。
-  - 来源:「记忆与技能 › 导入技能」里粘 GitHub 仓库(`owner/repo[@tag]`、仓库 / 目录 / 文件链接、raw 链接)、任意 https 链接(zip、tar.gz、`.skill`、单个 md)或全文,也能选文件、选文件夹;系统分享来的 SKILL.md、`.skill`、带 SKILL.md 的 zip 直接打开这一页;对话里用户给链接时模型用 `skill_import`。网络走 Mika 的代理设置(`SkillSources`)。GitHub 先问一次 API 拿 commit,再从 codeload 下整个仓库的 zip。
+  - 来源:「技能 › 导入技能」里粘 GitHub 仓库(`owner/repo[@tag]`、仓库 / 目录 / 文件链接、raw 链接)、任意 https 链接(zip、tar.gz、`.skill`、单个 md)或全文,也能选文件、选文件夹;系统分享来的 SKILL.md、`.skill`、带 SKILL.md 的 zip 直接打开这一页;对话里用户给链接时模型用 `skill_import`。网络走 Mika 的代理设置(`SkillSources`)。GitHub 先问一次 API 拿 commit,再从 codeload 下整个仓库的 zip。
   - 找技能:目录里有 `SKILL.md` 的就是一份(`.claude-plugin/marketplace.json`、`plugin.json` 列的目录优先);没有 SKILL.md 的单个 md(Cursor 的 `.mdc`、`AGENTS.md`、`CLAUDE.md` 等)当成一份技能;头部 YAML 用 snakeyaml-engine 读,读不懂的按宽松规则修(`fixes` 记下修了什么,预览里能看到)。名字按标准规范化,和内置、已有的重名时改名;同一来源同一路径再导入算更新。
   - 存法:原样保存——SKILL.md 一字不改,附件(脚本、参考文件)全带上,`meta.json` 的 `origin` 记来源(种类、链接、ref、commit、路径、许可证、指纹、导入时的修正与提醒、本机改过没有)。这类技能也是个人技能,只是不过 `SkillDrafter.validate` 的五小节校验,也不起自学更新草稿。原文正好是 Mika 格式的照 Mika 技能对待。命中 `SensitiveFilter` 的只在预览里提醒,不拒收。
   - 加入:导入页点「加入试用」直接进试用;`skill_import` 进「待确认」(链接必须出自用户本次的话)。「让 Mika 改写」把原文交给对话,按「写技能」改成一份新的 Mika 技能。
@@ -505,9 +505,9 @@ REST 和长连接都经 `NetProxy`。
   - 查更新、分享:从链接导入的能「查更新」(跟默认分支或导入时的标签,不钉 commit),列出改了的行和文件,点「更新」整份换掉,旧版归档,本机改过的先提醒会被覆盖。
     「分享为 zip」导出标准目录(`<名字>/SKILL.md` 加附件),Mika 自己的技能把 Mika 才有的头部字段挪进 `metadata`(`SkillImport.standardMarkdown`)。
     Mika 格式的技能另可「分享技能」发全文(`SkillImport.shareable` 去掉 `source`、`learned_from`、`updates`);个人代理页里的「导入技能」仍是粘全文进「待确认」的老入口(`SkillImport.prepare`)。
-  - 技能市场(设置 → 记忆与数据 → 技能 → 获取技能)只是一个记住的来源,打开即按上面同一条流程读取、挑选、预览、加入。
+  - 技能市场(设置 → 能力 → 技能 → 获取技能)只是一个记住的来源,打开即按上面同一条流程读取、挑选、预览、加入。
 - **直接改已收下的技能**(`MemoryViewModel.editSkill`):点一份个人技能可以「编辑全文」,编辑框预填当前 SKILL.md,保存前过 `SkillDrafter.validate`,不过把原因留在框里;头部名字对齐目录名,来源、结果、状态都不动,旧版由 `PersonalSkills.update` 先归档,「恢复上一版」照常可用;恢复之后再点一次,回到恢复前的那份(`PersonalSkillFiles.revisions` 只列归档目录还在的版本)。
-- **个人技能自学**(`core/learn/skills/`、`app/task/RunLearning.kt`):任务办成后(`LearnGate`,不要求跑过最终核查),按条件起草一份个人技能(动作够多、没有跳过的接管、用户没自己办完、没有不同意的确认、不是回放出来的,见 `Eligibility`);起草时把已有的个人技能(连同待确认的草稿)逐行列给模型,这次的事是其中哪一份的同一类事由模型在头部写 `updates: <名字>`,代码只核对确有这份:指向已收下的就作为它的更新起草(收下时覆盖它,带着原文指纹核对),指向待确认的草稿就换掉那份草稿,名字对不上的当作新的一份(新的一份不能占已有的名字);草稿要用户在「记忆与技能」里收下才试用,试用时办成转为正式,失败就停用;正式技能近 3 次里有 2 次不好也停用(`SkillOutcomes`,结局没判成的不算)。
+- **个人技能自学**(`core/learn/skills/`、`app/task/RunLearning.kt`):任务办成后(`LearnGate`,不要求跑过最终核查),按条件起草一份个人技能(动作够多、没有跳过的接管、用户没自己办完、没有不同意的确认、不是回放出来的,见 `Eligibility`);起草时把已有的个人技能(连同待确认的草稿)逐行列给模型,这次的事是其中哪一份的同一类事由模型在头部写 `updates: <名字>`,代码只核对确有这份:指向已收下的就作为它的更新起草(收下时覆盖它,带着原文指纹核对),指向待确认的草稿就换掉那份草稿,名字对不上的当作新的一份(新的一份不能占已有的名字);草稿要用户在技能页里收下才试用,试用时办成转为正式,失败就停用;正式技能近 3 次里有 2 次不好也停用(`SkillOutcomes`,结局没判成的不算)。
   开关「从办成的任务里学技能」默认开(旧设置在 `MemorySettings` 读时升级一次,之后用户关掉就保持关闭)。
 - **教 Mika**(`core/learn/teach/`、`app/teach/`、[`teach-mika.md`](teach-mika.md)):对话「＋」和空闲胶囊都能进入。
   确认一句目标并点「开始示范」后,才从无障碍事件记下点击、长按、输入、滚动和窗口切换;连续的滚动和输入会合并。

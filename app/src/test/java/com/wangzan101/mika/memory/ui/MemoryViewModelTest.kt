@@ -69,7 +69,7 @@ class MemoryViewModelTest {
 
     @Test fun pendingCollectsProceduresAndCounts() = runTest {
         val vm = vm()
-        vm.select(Segment.Pending); runCurrent()
+        runCurrent()
         assertEquals(listOf("点外卖先比价"), vm.ui.value.pending.map { it.content })
         assertEquals(1, vm.ui.value.pendingCount)
         assertEquals(3, vm.ui.value.rows.size)
@@ -187,7 +187,7 @@ class MemoryViewModelTest {
 
     private fun TestScope.skillsVm(skills: com.wangzan101.mika.task.MapSkills, builtin: Set<String> = emptySet()): MemoryViewModel =
         MemoryViewModel(store, MemorySettings(File(tmp.newFolder(), "s.json")), skills, backgroundScope, builtinSkillNames = builtin)
-            .also { it.select(Segment.Skills); runCurrent() }
+            .also { runCurrent() }
 
     @Test fun approveWithEdit() = runTest {
         val skills = com.wangzan101.mika.task.MapSkills()
@@ -255,7 +255,6 @@ class MemoryViewModelTest {
         val skills = com.wangzan101.mika.task.MapSkills()
         val vm = skillsVm(skills)
         assertEquals(null, vm.importSkill(fullMd("meeting-notes", "1. 用 `phone_tap` 点搜索框"))); runCurrent()
-        assertEquals(Segment.Pending, vm.ui.value.segment)
         assertEquals("已导入，到「待确认」里看看再收下。", vm.ui.value.message)
         val draft = vm.ui.value.skills.drafts.single()
         assertTrue(draft.imported)

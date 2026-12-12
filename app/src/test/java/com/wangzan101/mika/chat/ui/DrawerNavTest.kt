@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DrawerNavTest {
-    private val keys = listOf("saved", "plans", "files", "browser", "mini", "calls", "memory", "teach")
+    private val keys = listOf("saved", "plans", "files", "browser", "mini", "calls", "teach")
 
     @Test
     fun firstOpenUsesDefaultOrder() {
@@ -16,7 +16,7 @@ class DrawerNavTest {
     fun savedOrderDropsUnknownAndAppendsNew() {
         val saved = listOf("calls", "gone", NAV_DIVIDER, "saved")
         assertEquals(
-            listOf("calls", NAV_DIVIDER, "saved", "plans", "files", "browser", "mini", "memory", "teach"),
+            listOf("calls", NAV_DIVIDER, "saved", "plans", "files", "browser", "mini", "teach"),
             normalizeNavOrder(saved, keys),
         )
     }
@@ -26,15 +26,15 @@ class DrawerNavTest {
     fun movingAcrossDividerPinsAndUnpins() {
         val order = DefaultNavOrder
         val pinned = moveNav(order, "calls", 1)
-        assertEquals(listOf("saved", "calls", "plans", "files", NAV_DIVIDER, "browser", "mini", "memory", "teach"), pinned)
+        assertEquals(listOf("saved", "calls", "plans", "files", NAV_DIVIDER, "browser", "mini", "teach"), pinned)
         val unpinned = moveNav(order, "saved", order.size - 1)
-        assertEquals(listOf("plans", "files", NAV_DIVIDER, "browser", "mini", "calls", "memory", "teach", "saved"), unpinned)
+        assertEquals(listOf("plans", "files", NAV_DIVIDER, "browser", "mini", "calls", "teach", "saved"), unpinned)
     }
 
     /** 无障碍:放到侧栏是侧栏里最后一个,移走是全部功能里第一个。 */
     @Test
     fun pinAndUnpinLandNextToDivider() {
-        assertEquals(listOf("saved", "plans", "files", "teach", NAV_DIVIDER, "browser", "mini", "calls", "memory"), pinNav(DefaultNavOrder, "teach"))
-        assertEquals(listOf("plans", "files", NAV_DIVIDER, "saved", "browser", "mini", "calls", "memory", "teach"), unpinNav(DefaultNavOrder, "saved"))
+        assertEquals(listOf("saved", "plans", "files", "teach", NAV_DIVIDER, "browser", "mini", "calls"), pinNav(DefaultNavOrder, "teach"))
+        assertEquals(listOf("plans", "files", NAV_DIVIDER, "saved", "browser", "mini", "calls", "teach"), unpinNav(DefaultNavOrder, "saved"))
     }
 }

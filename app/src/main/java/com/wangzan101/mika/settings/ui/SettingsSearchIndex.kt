@@ -144,6 +144,8 @@ internal object SettingsSearchIndex {
         pageItem(SettingsPage.ComputerAccess, SettingsFocusKey.MCP_HISTORY, R.string.mcp_history_title, listOf(REMOTE, R.string.mcp_title)),
         pageItem(SettingsPage.ComputerAccess, SettingsFocusKey.REMOTE_DEVICE_ACCESS, R.string.device_access_title, listOf(REMOTE, R.string.mcp_title)),
         SettingsSearchEntry("mcp_servers", Page(SettingsPage.McpServers), R.string.mcp_servers_title, listOf(CAPABILITIES), SettingsRequirement.McpServers),
+        SettingsSearchEntry("skills", SettingsDestination.Skills, R.string.memory_skills, listOf(CAPABILITIES), SettingsRequirement.Memory),
+        SettingsSearchEntry("memory", SettingsDestination.Memory, R.string.memory_memory, listOf(DATA), SettingsRequirement.Memory),
         SettingsSearchEntry("plugins", Page(SettingsPage.Plugins), R.string.plugins_title, listOf(ADVANCED, R.string.settings_extensions)),
         SettingsSearchEntry("root", Page(SettingsPage.Root), R.string.phone_root_group, listOf(ADVANCED, R.string.settings_extensions), SettingsRequirement.Root),
         SettingsSearchEntry("env_vars", Page(SettingsPage.EnvVars), R.string.env_vars_title, listOf(ADVANCED, R.string.settings_extensions, R.string.plugins_title)),
@@ -165,7 +167,6 @@ internal object SettingsSearchIndex {
         SettingsSearchEntry("recommendations", Page(SettingsPage.Recommendations), R.string.recommendations_title, listOf(SIDEBAR)),
         SettingsSearchEntry("checklists", Page(SettingsPage.Checklists), R.string.checklists_title, listOf(SIDEBAR, R.string.recommendations_title)),
         SettingsSearchEntry("workflows", Page(SettingsPage.Workflows), R.string.workflows_title, listOf(SIDEBAR, R.string.recommendations_title)),
-        SettingsSearchEntry("memory", SettingsDestination.Memory, R.string.memory_and_skills, listOf(SIDEBAR), SettingsRequirement.Memory),
     )
 
     /** 设置里有、但不进搜索的子页,和不登记的原因。 */

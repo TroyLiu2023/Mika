@@ -12,7 +12,6 @@
     <string name="settings_not_set">Belum diatur</string>
     <string name="settings_phone_ops">Kontrol ponsel</string>
     <string name="settings_during_work">Menjalankan tugas</string>
-    <string name="settings_memory_data">Memori &amp; data</string>
     <string name="settings_saved_data">Data tersimpan</string>
     <string name="settings_web_logins">Akun masuk situs web</string>
     <plurals name="settings_count_sites">
@@ -305,4 +304,13 @@
     <string name="settings_splash_skip_sub">Saat Anda membuka aplikasi, Mika mengetuk «Lewati»</string>
     <string name="settings_pip_operate_sub">Ketuk dan geser di jendela kecil dalam chat</string>
     <string name="settings_work_group_pocket">Di saku</string>
+    <plurals name="settings_memory_count">
+        <item quantity="other">%1$d item</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="other">%1$d keterampilan</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="other">%1$d perlu ditinjau</item>
+    </plurals>
 </resources>

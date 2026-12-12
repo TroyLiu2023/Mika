@@ -12,7 +12,6 @@
     <string name="settings_not_set">설정 안 됨</string>
     <string name="settings_phone_ops">휴대전화 제어</string>
     <string name="settings_during_work">작업 실행</string>
-    <string name="settings_memory_data">메모리 및 데이터</string>
     <string name="settings_saved_data">저장된 데이터</string>
     <string name="settings_web_logins">웹사이트 로그인</string>
     <plurals name="settings_count_sites">
@@ -305,4 +304,13 @@
     <string name="settings_splash_skip_sub">직접 앱을 열 때 「건너뛰기」를 눌러 줍니다</string>
     <string name="settings_pip_operate_sub">대화 속 작은 창에서 탭·스와이프</string>
     <string name="settings_work_group_pocket">주머니 속</string>
+    <plurals name="settings_memory_count">
+        <item quantity="other">%1$d개</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="other">%1$d개</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="other">확인 대기 %1$d개</item>
+    </plurals>
 </resources>

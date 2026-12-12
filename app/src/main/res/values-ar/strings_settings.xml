@@ -12,7 +12,6 @@
     <string name="settings_not_set">غير مُعدّ</string>
     <string name="settings_phone_ops">التحكم بالهاتف</string>
     <string name="settings_during_work">تشغيل المهام</string>
-    <string name="settings_memory_data">الذاكرة والبيانات</string>
     <string name="settings_saved_data">البيانات المحفوظة</string>
     <string name="settings_web_logins">تسجيلات الدخول إلى المواقع</string>
     <plurals name="settings_count_sites">
@@ -350,4 +349,28 @@
     <string name="settings_splash_skip_sub">عندما تفتح تطبيقًا بنفسك، يضغط Mika «تخطٍّ»</string>
     <string name="settings_pip_operate_sub">المس واسحب في النافذة الصغيرة داخل المحادثة</string>
     <string name="settings_work_group_pocket">في الجيب</string>
+    <plurals name="settings_memory_count">
+        <item quantity="zero">لا عناصر (%1$d)</item>
+        <item quantity="one">عنصر واحد (%1$d)</item>
+        <item quantity="two">عنصران (%1$d)</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="zero">لا مهارات (%1$d)</item>
+        <item quantity="one">مهارة واحدة (%1$d)</item>
+        <item quantity="two">مهارتان (%1$d)</item>
+        <item quantity="few">%1$d مهارات</item>
+        <item quantity="many">%1$d مهارة</item>
+        <item quantity="other">%1$d مهارة</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="zero">لا شيء للمراجعة (%1$d)</item>
+        <item quantity="one">عنصر واحد للمراجعة (%1$d)</item>
+        <item quantity="two">عنصران للمراجعة (%1$d)</item>
+        <item quantity="few">%1$d للمراجعة</item>
+        <item quantity="many">%1$d للمراجعة</item>
+        <item quantity="other">%1$d للمراجعة</item>
+    </plurals>
 </resources>

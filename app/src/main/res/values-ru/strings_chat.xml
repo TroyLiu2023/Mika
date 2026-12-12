@@ -85,7 +85,6 @@
     <string name="drawer_phone_not_ready">Управление телефоном не готово</string>
     <string name="all_ready">Всё готово</string>
     <string name="drawer_plans">Задачи по расписанию</string>
-    <string name="memory_and_skills">Память и навыки</string>
     <string name="drawer_browser">Браузер</string>
     <string name="drawer_all_features">Все функции</string>
     <string name="drawer_nav_pinned_hint">Показывать в боковой панели</string>

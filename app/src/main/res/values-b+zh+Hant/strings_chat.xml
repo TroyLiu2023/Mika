@@ -82,7 +82,6 @@
     <string name="drawer_phone_not_ready">手機操作還沒準備好</string>
     <string name="all_ready">一切就緒</string>
     <string name="drawer_plans">定時任務</string>
-    <string name="memory_and_skills">記憶與技能</string>
     <string name="drawer_browser">瀏覽器</string>
     <string name="drawer_all_features">全部功能</string>
     <string name="drawer_nav_pinned_hint">在側邊欄顯示</string>

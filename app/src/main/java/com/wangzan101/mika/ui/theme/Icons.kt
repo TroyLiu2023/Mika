@@ -54,6 +54,8 @@ object MikaIcons {
     val Trash = stroke("trash", "M4 7 h16 M9 7 V4.5 h6 V7", "M6.5 7 l1 13 h9 l1 -13")
     /** 语音转文字:一支话筒。 */
     val Mic = stroke("mic", "M9 6 a3 3 0 0 1 6 0 v5 a3 3 0 0 1 -6 0 z", "M5 11 a7 7 0 0 0 14 0", "M12 18 v3")
+    /** 声波:和 Mika 语音聊天(听筒留给 AI 电话)。 */
+    val Wave = stroke("wave", "M4 10 v4 M8 7 v10 M12 4 v16 M16 7 v10 M20 10 v4")
     /** 麦克风关了:话筒加一道斜线(通话静音)。 */
     val MicOff = stroke("mic-off", "M9 6 a3 3 0 0 1 6 0 v5 a3 3 0 0 1 -6 0 z", "M5 11 a7 7 0 0 0 14 0", "M12 18 v3", "M4 4 l16 16")
     /** 挂断:横放的听筒。 */

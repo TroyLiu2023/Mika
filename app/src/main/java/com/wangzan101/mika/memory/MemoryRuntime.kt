@@ -128,6 +128,15 @@ class MemoryRuntime(context: Context) {
             .onFailure { Log.w(TAG, "skill sync after clearing everything failed", it) }
     }
 
+    /** 记忆页的「清除记忆」:关于你、偏好、做法、办过的任务;技能、App 知识不动。 */
+    @Synchronized fun wipeMemory() {
+        store().clearAll()
+        file().wipe()
+        taskMemory().clearAll()
+        taskMemoryFile().wipe()
+        stripMemory(null)
+    }
+
     @Synchronized private fun wipeFiles() {
         store().clearAll()
         file().wipe()

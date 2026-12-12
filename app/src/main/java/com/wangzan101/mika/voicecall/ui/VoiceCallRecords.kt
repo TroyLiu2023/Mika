@@ -53,7 +53,7 @@ internal fun CallRecordsSheet(calls: List<ConversationCall>, current: String, on
                         else -> call.durationMs?.let(ChatCopy::clock)
                     }
                     ListRow(
-                        MikaIcons.Handset, callTime(context, call.startMs), subtitle = detail, first = i == 0,
+                        MikaIcons.Wave, callTime(context, call.startMs), subtitle = detail, first = i == 0,
                         onClick = { onPick(call.id) },
                         modifier = Modifier.testTag("voicecall-record"),
                     )

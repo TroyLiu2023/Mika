@@ -52,7 +52,7 @@ class SettingsSearchIndexTest {
         for (id in listOf(
             "developer", "run_stats", "root", "sandbox", "sandbox_network", "sandbox_usage", "sandbox_reset",
             "recents_exclusion", "recovery_a11y", "recovery_battery", "recovery_boot", "recovery_auto_wireless",
-            "self_check", "mcp_servers", "personas", "memory",
+            "self_check", "mcp_servers", "personas", "memory", "skills",
             "usage", "voice_stt", "voice_tts", "call_mode", "voice_services", "image_model", "video_model",
             "live_task_updates", "shizuku", "shell_transport", "helper",
         )) {
@@ -124,7 +124,7 @@ class SettingsSearchIndexTest {
     /** 侧栏格子里的功能不在设置里;搜索照样找得到,位置写「侧栏」,不写一个设置里找不到的分组。 */
     @Test
     fun sidebarFeaturesAreFoundUnderTheSidebar() {
-        val sidebar = listOf("plans", "miniapps", "files", "recommendations", "checklists", "workflows", "memory")
+        val sidebar = listOf("plans", "miniapps", "files", "recommendations", "checklists", "workflows")
         for (id in sidebar) {
             val e = entries.single { it.id == id }
             assertEquals(id, com.wangzan101.mika.R.string.settings_path_sidebar, e.path.first())

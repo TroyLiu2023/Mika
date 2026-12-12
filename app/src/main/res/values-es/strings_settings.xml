@@ -12,7 +12,6 @@
     <string name="settings_not_set">Sin configurar</string>
     <string name="settings_phone_ops">Control del teléfono</string>
     <string name="settings_during_work">Ejecución de tareas</string>
-    <string name="settings_memory_data">Memoria y datos</string>
     <string name="settings_saved_data">Datos guardados</string>
     <string name="settings_web_logins">Inicios de sesión en sitios web</string>
     <plurals name="settings_count_sites">
@@ -323,4 +322,19 @@
     <string name="settings_splash_skip_sub">Al abrir tú una app, Mika pulsa «Omitir»</string>
     <string name="settings_pip_operate_sub">Toca y desliza en la ventana pequeña del chat</string>
     <string name="settings_work_group_pocket">En el bolsillo</string>
+    <plurals name="settings_memory_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="many">%1$d elementos</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="one">%1$d habilidad</item>
+        <item quantity="many">%1$d habilidades</item>
+        <item quantity="other">%1$d habilidades</item>
+    </plurals>
+    <plurals name="settings_skills_pending">
+        <item quantity="one">%1$d por revisar</item>
+        <item quantity="many">%1$d por revisar</item>
+        <item quantity="other">%1$d por revisar</item>
+    </plurals>
 </resources>

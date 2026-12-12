@@ -292,8 +292,7 @@
     <string name="settings_data_privacy">Datos y privacidad</string>
     <string name="settings_system">Sistema</string>
     <string name="settings_path_sidebar">Barra lateral</string>
-    <string name="settings_keep_run_screens">Guardar capturas de las ejecuciones</string>
-    <string name="settings_keep_run_screens_sub">Los registros de ejecución guardan las pantallas que leyó Mika para que puedas revisar la tarea después. Desactívalo para dejar de guardarlas y borrar las ya guardadas.</string>
+    <string name="settings_keep_run_screens">Guardar capturas de los pasos</string>
     <string name="settings_extensions">Extensiones</string>
     <string name="settings_network">Red</string>
     <string name="settings_runtime">Entorno de ejecución</string>

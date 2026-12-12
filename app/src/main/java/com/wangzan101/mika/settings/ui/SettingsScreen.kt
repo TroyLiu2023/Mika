@@ -748,7 +748,7 @@ internal fun SettingsContent(
                 if (!on) Thread { RunStore(runContext).clearScreens() }.start()
             }
             ListRow(
-                MikaIcons.EyeOff, stringResource(R.string.settings_keep_run_screens), note = stringResource(R.string.settings_keep_run_screens_sub),
+                MikaIcons.PhotoCamera, stringResource(R.string.settings_keep_run_screens),
                 onClick = { setKeepScreens(!keepScreens) },
             ) { MikaSwitch(keepScreens, setKeepScreens, Modifier.testTag("keep-run-screens")) }
         }

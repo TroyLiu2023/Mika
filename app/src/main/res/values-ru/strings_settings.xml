@@ -297,8 +297,7 @@
     <string name="settings_data_privacy">Данные и конфиденциальность</string>
     <string name="settings_system">Система</string>
     <string name="settings_path_sidebar">Боковая панель</string>
-    <string name="settings_keep_run_screens">Сохранять снимки экрана при выполнении</string>
-    <string name="settings_keep_run_screens_sub">В записях выполнения сохраняются экраны, которые читал Mika, чтобы задачу можно было просмотреть позже. Выключите, чтобы не сохранять их и удалить уже сохранённые.</string>
+    <string name="settings_keep_run_screens">Сохранять снимки шагов</string>
     <string name="settings_extensions">Расширения</string>
     <string name="settings_network">Сеть</string>
     <string name="settings_runtime">Среда выполнения</string>

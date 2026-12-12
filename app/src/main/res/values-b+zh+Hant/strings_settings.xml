@@ -282,8 +282,7 @@
     <string name="settings_data_privacy">資料與隱私</string>
     <string name="settings_system">系統</string>
     <string name="settings_path_sidebar">側欄</string>
-    <string name="settings_keep_run_screens">保留執行截圖</string>
-    <string name="settings_keep_run_screens_sub">執行記錄會留下 Mika 讀到的螢幕畫面，方便事後查看。關閉後不再儲存，已存的也會刪除。</string>
+    <string name="settings_keep_run_screens">儲存操作截圖</string>
     <string name="settings_extensions">擴充</string>
     <string name="settings_network">網路</string>
     <string name="settings_runtime">執行環境</string>

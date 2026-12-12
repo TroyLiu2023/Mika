@@ -282,8 +282,7 @@
     <string name="settings_data_privacy">데이터 및 개인정보</string>
     <string name="settings_system">시스템</string>
     <string name="settings_path_sidebar">사이드바</string>
-    <string name="settings_keep_run_screens">실행 스크린샷 보관</string>
-    <string name="settings_keep_run_screens_sub">실행 기록에는 Mika가 읽은 화면이 남아 나중에 확인할 수 있어요. 끄면 더 이상 저장하지 않고 이미 저장된 것도 삭제해요.</string>
+    <string name="settings_keep_run_screens">작업 스크린샷 저장</string>
     <string name="settings_extensions">확장</string>
     <string name="settings_network">네트워크</string>
     <string name="settings_runtime">런타임</string>

@@ -282,8 +282,7 @@
     <string name="settings_data_privacy">Dữ liệu và quyền riêng tư</string>
     <string name="settings_system">Hệ thống</string>
     <string name="settings_path_sidebar">Thanh bên</string>
-    <string name="settings_keep_run_screens">Giữ ảnh chụp màn hình khi chạy</string>
-    <string name="settings_keep_run_screens_sub">Bản ghi lượt chạy giữ lại các màn hình Mika đã đọc để bạn xem lại sau. Tắt để ngừng lưu và xóa những ảnh đã lưu.</string>
+    <string name="settings_keep_run_screens">Lưu ảnh chụp các bước</string>
     <string name="settings_extensions">Tiện ích mở rộng</string>
     <string name="settings_network">Mạng</string>
     <string name="settings_runtime">Môi trường chạy</string>

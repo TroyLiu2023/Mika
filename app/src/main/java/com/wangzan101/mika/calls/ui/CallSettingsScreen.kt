@@ -251,9 +251,8 @@ private fun CallSettingsWorkspace(
     if (audioOpen) {
         BackHandler { audioOpen = false }
         CallAudioScreen(
-            config, state.audioDetail?.display(), canConfigure, canVerify = canConfigure && (ready || config.audioVerified),
+            config, state.audioDetail?.display(), canConfigure,
             onMode = { mode -> scope.launch { save { it.copy(audioMode = mode) } } },
-            onVerify = { verified -> perform { runtime.setAudioVerified(verified) } },
             onBack = { audioOpen = false },
         )
         return
@@ -263,7 +262,7 @@ private fun CallSettingsWorkspace(
         CallChecklistPage(
             missing, config, state, device, voiceSummary, canConfigure, canStartStandby,
             onBack = { checklistOpen = false }, onVoice = onVoiceProfiles, onPrepare = prepare,
-            onHelper = onHelperSetup, onAudio = { audioOpen = true }, onStartStandby = startStandby,
+            onHelper = onHelperSetup, onStartStandby = startStandby,
         )
         return
     }
@@ -660,10 +659,11 @@ internal fun CallReceivePage(
         }
     }
     val autoLabel = stringResource(R.string.calls_auto_answer)
-    val canTurnOn = ready && config.audioVerified && state.phase == CallPhase.IDLE &&
-        config.hasIncomingSelection
+    val canTurnOn = ready && state.phase == CallPhase.IDLE && config.hasIncomingSelection
     val paused = state.autoAnswerStage == CallAutoAnswerStage.PAUSED
-    GroupCard {
+    // 默认接陌生号码要读通讯录:打开开关时顺手要权限,不用先进「接哪些来电」
+    val contacts = if (config.incomingScope == IncomingScope.STRANGERS) rememberCallContacts(loadRows = false) else null
+    GroupCard(Modifier.testTag("call-incoming-rules"), note = stringResource(R.string.calls_audio_check_note)) {
         ListRow(
             MikaIcons.Bell, autoLabel, autoAnswerSummary(config, state), first = true,
             tone = when (state.autoAnswerStage) {
@@ -673,7 +673,10 @@ internal fun CallReceivePage(
             },
         ) {
             MikaSwitch(
-                config.autoAnswer, onToggle,
+                config.autoAnswer, { checked ->
+                    if (checked) contacts?.takeIf { it.actionLabel != null }?.action?.invoke()
+                    onToggle(checked)
+                },
                 modifier = Modifier.testTag("call-auto-answer").semantics { contentDescription = autoLabel },
                 enabled = controlsEnabled && (config.autoAnswer || canTurnOn),
             )
@@ -685,11 +688,7 @@ internal fun CallReceivePage(
         if (config.autoAnswer && standbyStopped && (canStartStandby || standbyNeedsSetup)) {
             CallBackgroundStandbyRow(config, state, canStartStandby, onStartStandby, onSetup.takeIf { standbyNeedsSetup })
         }
-    }
-
-    GroupLabel(stringResource(R.string.calls_rules))
-    GroupCard(Modifier.testTag("call-incoming-rules")) {
-        ListRow(MikaIcons.Person, stringResource(R.string.calls_rule_scope), first = true, onClick = onRules,
+        ListRow(MikaIcons.Person, stringResource(R.string.calls_rule_scope), onClick = onRules,
             modifier = Modifier.testTag("call-rules-scope")) { RowValue(rulesSummary(config)); RowChevron() }
         ListRow(MikaIcons.Clock, stringResource(R.string.calls_rule_delay), onClick = onRules,
             modifier = Modifier.testTag("call-rules-delay")) {
@@ -750,8 +749,7 @@ private fun CallPreferencesPage(
         }
         ListRow(MikaIcons.Sound, stringResource(R.string.calls_audio_title),
             onClick = onAudio, modifier = Modifier.testTag("call-settings-audio")) {
-            if (config.audioVerified) RowValue(callAudioSummary(config).substringBefore(" · "))
-            else RowValue(stringResource(R.string.calls_not_confirmed), ValueTone.Warn)
+            RowValue(callAudioSummary(config))
             RowChevron()
         }
         val preferred = config.defaultOutgoingSimId

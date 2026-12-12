@@ -19,7 +19,7 @@
     <string name="device_access_pin_hint">Dùng PIN hiện tại gồm 4–16 chữ số. Lưu lại cho phép thử thêm một lần sau khi thất bại.</string>
     <string name="device_access_password_hint">Dùng mật khẩu hiện tại gồm 4–64 ký tự: chữ cái tiếng Anh, số, dấu cách và ký hiệu ASCII thông dụng. Các ký tự khác và khóa hình vẽ không được hỗ trợ.</string>
     <string name="device_access_save_failed">Không thể lưu. Kiểm tra bộ nhớ điện thoại và thử lại.</string>
-    <string name="device_local_group">Tác vụ cục bộ</string>
+    <string name="device_local_group">Khi đang khóa</string>
     <string name="device_local_title">Chạy tác vụ khi đang khóa</string>
     <string name="device_local_sub">Tác vụ bắt đầu trên điện thoại này có thể đánh thức và mở khóa màn hình để làm việc không cần giám sát.</string>
     <string name="device_local_foot">Tắt theo mặc định. Hoạt động độc lập: nó không thay đổi “Cho phép đánh thức và mở khóa từ xa” trong mục Kết nối máy tính, và công tắc đó cũng không thay đổi công tắc này. Dùng cùng thông tin khóa màn hình đã mã hóa bên dưới; một lần thử sai sẽ tạm dừng các lần thử tiếp theo.</string>

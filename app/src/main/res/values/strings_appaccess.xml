@@ -3,7 +3,7 @@
     <string name="appaccess_title">App access</string>
     <string name="appaccess_intro">Choose which apps Mika may read and operate with standard phone tools. Shell commands, the sandbox and computer access (MCP) are not restricted by this setting.</string>
     <string name="appaccess_privacy">Categorizing sends app names and package names to the AI model; “Refresh app list” asks you first.</string>
-    <string name="appaccess_unavailable">App access settings can’t be read, so standard phone access is paused. Resetting clears the saved permissions and categories.</string>
+    <string name="appaccess_unavailable">App access settings can’t be read, so every app is allowed for now. Reset to set them up again.</string>
     <string name="appaccess_reset">Reset app access</string>
     <string name="appaccess_search">Search name or package</string>
     <string name="appaccess_refreshing">Categorizing…</string>

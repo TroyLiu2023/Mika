@@ -667,19 +667,35 @@ class SettingsScreenTest {
         assertEquals(1, opened)
     }
 
-    /** 任务运行:直白开关与费用说明的副标题删掉;4 个上限值仍显示(移到行尾)。 */
+    /** 用量和上限:直白开关与费用说明的副标题删掉;4 个上限值仍显示(在行尾)。 */
     @Test
-    fun duringWorkOmitsRedundantSubtitles() {
+    fun usageLimitsOmitsRedundantSubtitles() {
         compose.setContent {
-            DuringWorkScreen(true, {}, true, {}, parallel = seats, onParallelMax = {}, onBack = {},
-                stepLimit = null, triggerRunMinutes = null, sandboxBudgetMinutes = 30, tokenBudget = null)
+            UsageLimitsScreen(onBack = {}, stepLimit = null, triggerRunMinutes = null, sandboxBudgetMinutes = 30, tokenBudget = null)
         }
-        for (t in listOf("屏幕不熄灭", "不出声", "按人民币估算", "在小窗里点")) {
-            compose.onAllNodesWithText(t, substring = true).assertCountEquals(0)
-        }
+        compose.onAllNodesWithText("按人民币估算", substring = true).assertCountEquals(0)
         // 4 个上限值仍显示:步数/定时/Token 是「不限制」,沙箱是「30 分钟」
         compose.onAllNodesWithText("不限制").assertCountEquals(3)
         compose.onNodeWithText("30 分钟").performScrollTo().assertIsDisplayed()
+    }
+
+    /** 任务运行:上限都收进「更多 › 用量和上限」,点那一行进子页;「操作自己的界面 / 改自己的设置」两个开关没有了。 */
+    @Test
+    fun duringWorkMovesLimitsToASubPageAndDropsSelfSwitches() {
+        var opened = 0
+        compose.setContent {
+            DuringWorkScreen(true, {}, true, {}, parallel = seats, onParallelMax = {}, onBack = {}, onOpenUsageLimits = { opened++ })
+        }
+        for (t in listOf("屏幕不熄灭", "不出声", "在小窗里点")) {
+            compose.onAllNodesWithText(t, substring = true).assertCountEquals(0)
+        }
+        compose.onAllNodesWithText("允许 Mika 操作自己的界面").assertCountEquals(0)
+        compose.onAllNodesWithText("允许 Mika 改自己的设置").assertCountEquals(0)
+        compose.onAllNodesWithText("每个任务的步数上限").assertCountEquals(0)
+        compose.onNodeWithTag("work-pip-operate").performScrollTo().assertIsOn()
+        compose.onNodeWithText("步数、时长、Token、文件大小").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("work-usage-limits").performClick()
+        assertEquals(1, opened)
     }
 
     /** 通知:总开关与免打扰的复述说明删掉,频道触发时机保留。 */

@@ -41,7 +41,6 @@
     <string name="task_error">任務出錯:%1$s</string>
     <string name="task_app_blocked">「%1$s」已被設為禁用，Mika 不能自動讀取或操作它。到 設定 › 應用程式存取 裡允許後再試。</string>
     <string name="task_app_this_app">該應用</string>
-    <string name="task_app_access_unavailable">應用訪問設定無法讀取。請到 設定 › 應用程式存取 裡重置後再試。</string>
     <string name="task_app_protected">這個介面需要你親自操作，Mika 不能自動處理。</string>
     <string name="task_app_unverified">沒能確認目前是哪個應用，這次沒有繼續操作。請重試，或先開啟目標應用。</string>
     <string name="task_condition_interrupted">條件檢查中斷</string>

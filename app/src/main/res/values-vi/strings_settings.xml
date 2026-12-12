@@ -158,8 +158,10 @@
     <string name="skin_blur_strong">Mạnh</string>
     <string name="skin_accent_follow">Màu nhấn từ hình ảnh</string>
     <string name="skin_accent_follow_sub">Dùng màu chính trong hình ảnh thay cho màu nhấn ở trên, khi hình ảnh có màu đó</string>
-    <string name="settings_self_config">Cho phép Mika thay đổi cài đặt của chính nó</string>
-    <string name="settings_self_config_sub">Chỉ có thể thay đổi các tùy chọn đã liệt kê; không bao giờ thay đổi mô hình, khóa, quyền truy cập mạng hoặc xóa dữ liệu.</string>
+    <string name="settings_work_group_operating">Khi thao tác</string>
+    <string name="settings_work_group_more">Thêm</string>
+    <string name="settings_usage_limits">Mức dùng và giới hạn</string>
+    <string name="settings_usage_limits_sub">Số bước, thời gian, token, kích thước tệp</string>
     <string name="settings_step_limit">Giới hạn bước mỗi tác vụ</string>
     <string name="settings_step_limit_sub">Tắt nghĩa là không giới hạn. Khi đạt giới hạn, tác vụ dừng và cho biết nó đã dừng ở đâu.</string>
     <string name="settings_step_limit_off">Không giới hạn</string>

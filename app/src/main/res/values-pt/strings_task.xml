@@ -45,7 +45,6 @@
     <string name="task_error">Erro na tarefa: %1$s</string>
     <string name="task_app_blocked">“%1$s” está desativado, então o Mika não pode lê-lo nem operá-lo. Permita-o em Configurações › Acesso a apps e tente de novo.</string>
     <string name="task_app_this_app">Este app</string>
-    <string name="task_app_access_unavailable">Não foi possível ler as configurações de acesso a apps. Redefina-as em Configurações › Acesso a apps e tente de novo.</string>
     <string name="task_app_protected">Esta tela precisa que você mesmo cuide dela; o Mika não pode automatizá-la.</string>
     <string name="task_app_unverified">Não foi possível confirmar qual app está na frente, então nada mais foi feito. Tente de novo ou abra primeiro o app desejado.</string>
     <string name="task_condition_interrupted">Verificação da condição interrompida</string>

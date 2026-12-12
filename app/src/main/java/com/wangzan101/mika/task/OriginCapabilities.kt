@@ -23,7 +23,6 @@ data class OriginCapabilities(
     val selfPort: Boolean = false,
     /** 从设备文件、授权文件夹导入工作区(相册导入不看来源)。 */
     val deviceImports: Boolean = false,
-    /** 读验证码短信完成登录。 */
     /** 建定时计划;渠道来源记下渠道,到点结果发回。 */
     val schedule: Boolean = false,
     /** 列出、暂停、删除定时计划。 */

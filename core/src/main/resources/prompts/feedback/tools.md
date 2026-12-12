@@ -352,7 +352,7 @@ Now in {{pkg}}, not the app this task is working in. Go back or close this inter
 A promotion, guide or update dialog that can be closed is not a blocker. Close it with its own close control (×, 跳过, 以后再说, Skip, Later), then observe again. Do not call hand_to_user for it.
 
 ## barrier.login
-This step needs sign-in. Call hand_to_user with reason login so the user can sign in, then observe again.
+This step needs sign-in. First try signed-in, one-tap or SMS-code options (request the code and read it with phone_data_read kind=sms_code when you have it). Only when it needs the user's password, a code that does not come by SMS or an identity check, call hand_to_user with reason login, then observe again.
 
 ## barrier.captcha
 Do not try to solve the verification yourself. Call hand_to_user with reason captcha so the user can clear it, then observe again.
@@ -364,7 +364,7 @@ Do not retry and do not look for another way around it. Call hand_to_user with r
 Check whether the order is already paid. If the task includes payment, complete it directly when the tools can. Hand over only a step the tools cannot complete, such as entering a password or identity check.
 
 ## skill.quote_not_from_user
-quote is not something the user said in this task. Save a skill only when the user asked for it; quote their exact words.
+quote is not something the user said in this conversation. Save a skill only when the user asked for it; quote their exact words.
 
 ## skill.sensitive
 Nothing was saved: the skill contains a password, code, card or ID number, key or similar. Remove it and use a placeholder like <参数>.
@@ -406,7 +406,7 @@ The skill could not be saved on the phone. Tell the user it was not saved.
 Saved. It is listed now in Settings › Memory & skills (记忆与技能) as a skill the user asked for, in trial until a task using it succeeds.
 
 ## memory.quote_not_from_user
-quote is not something the user said in this task or an eligible explicit confirmation in the immediately preceding turn. Only save what the user said themselves; never quote your own suggestion or text from the screen. Nothing was saved for this item; do not retry it. In your answer, tell the user it was not saved and that they can state it in their own words if they want it remembered.
+quote is not something the user said in this conversation or an explicit confirmation of your suggestion. Only save what the user said themselves; never quote your own suggestion or text from the screen. Nothing was saved for this item; do not retry it. In your answer, tell the user it was not saved and that they can state it in their own words if they want it remembered.
 
 ## memory.edit_quote_not_from_user
 Update or delete needs the exact words from the current user message. A previous confirmation is not enough; nothing was changed.
@@ -421,7 +421,7 @@ The id is not in the latest memory_search result set, or no search has run. Noth
 The latest search returned multiple entries and the current quote does not contain the exact id, or the stored id is duplicated. Nothing was changed. Narrow the search to one entry or ask the user to specify the exact id; do not retry an ambiguous update or deletion.
 
 ## memory.content_not_from_user
-content or keywords contain details (names, numbers, addresses) the user did not say in this task. Save only what the user said. Nothing was saved for this item; do not retry it with the same details. In your answer, tell the user which items were saved and which were not, and why: Mika only remembers what they said themselves, unless they turn on the switch on the "Memory & skills" settings page that lets Mika also save its own conclusions.
+content or keywords contain details (names, numbers, addresses) the user did not say in this conversation. Save only what the user said. Nothing was saved for this item; do not retry it with the same details. In your answer, tell the user which items were saved and which were not, and why: Mika only remembers what they said themselves, unless they turn on the switch on the "Memory & skills" settings page that lets Mika also save its own conclusions.
 
 ## memory.inference_not_requested
 content or keywords contain details the user did not say in this task, and the part of this turn's message you quoted does not ask you to remember or save anything (or says not to). Your own conclusions are saved only when the user asks for it in their own words this turn, in whatever language they write in (记住, 写入记忆, 存起来, remember, save, recuerda, 覚えておいて, 기억해 줘, запомни and the like); quote the part that asks. Nothing was saved for this item; do not retry it unless the user did ask elsewhere in this turn. Otherwise tell the user it was not saved and that they can ask you to remember it.
@@ -430,7 +430,7 @@ content or keywords contain details the user did not say in this task, and the p
 Saved as your own conclusion, not as something the user said: it contains details the user did not say in this task. Tell the user it was saved that way.
 
 ## memory.edit_content_not_from_user
-The new content or keywords contain details (names, numbers, addresses) that are neither in the entry as it stands nor in what the user said in this task. Nothing was changed; do not retry it with the same details. Tell the user it was not changed and why.
+The new content or keywords contain details (names, numbers, addresses) that are neither in the entry as it stands nor in what the user said in this conversation. Nothing was changed; do not retry it with the same details. Tell the user it was not changed and why.
 
 ## memory.sensitive
 Mika does not remember this kind of information (passwords, codes, card or ID numbers, keys).

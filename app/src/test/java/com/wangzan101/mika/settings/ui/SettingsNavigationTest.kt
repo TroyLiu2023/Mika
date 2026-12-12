@@ -44,6 +44,7 @@ class SettingsNavigationTest {
         )) assertEquals("$page 应返回消息渠道", SettingsPage.MessagingChannels, page.parent())
 
         assertEquals(SettingsPage.DuringWork, SettingsPage.AppPace.parent())
+        assertEquals(SettingsPage.DuringWork, SettingsPage.UsageLimits.parent())
         assertEquals(SettingsPage.Capsule, SettingsPage.CapsuleEntries.parent())
         assertEquals(SettingsPage.Recommendations, SettingsPage.Checklists.parent())
         assertEquals(SettingsPage.Recommendations, SettingsPage.Workflows.parent())
@@ -54,7 +55,7 @@ class SettingsNavigationTest {
         )) assertEquals("$page 应返回高级与其他", SettingsPage.Advanced, page.parent())
 
         assertEquals(SettingsPage.Recovery, SettingsPage.SelfCheck.parent())
-        assertEquals(SettingsPage.Developer, SettingsPage.DeviceDirectories.parent())
+        assertEquals(SettingsPage.Advanced, SettingsPage.DeviceDirectories.parent())
         assertEquals(SettingsPage.Developer, SettingsPage.RunStats.parent())
     }
 

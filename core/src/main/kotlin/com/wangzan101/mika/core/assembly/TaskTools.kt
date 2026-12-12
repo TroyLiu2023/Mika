@@ -175,7 +175,7 @@ fun toolDispatcher(
     webFetch: com.wangzan101.mika.core.search.WebFetch? = null,
     /** 读 Mika 自己的状态;只对手机上、有用户的 UI 主任务给。 */
     self: com.wangzan101.mika.core.self.SelfPort? = null,
-    /** 操作 Mika 自己的界面/文件/通知/剪贴板;用户打开「允许 Mika 操作自己的界面」时才给。 */
+    /** 操作 Mika 自己的界面/文件/通知/剪贴板;和 [self] 一样只对手机上、有用户的 UI 主任务给。 */
     selfOperate: com.wangzan101.mika.core.self.SelfPort? = null,
     phoneCalls: com.wangzan101.mika.core.calls.PhoneCallPort? = null,
     /** 直接读写手机数据(短信、通话记录、联系人、日历、健康、设置……);为空时不登记。 */

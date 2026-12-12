@@ -127,6 +127,12 @@ internal suspend fun TaskRun.assembleAgent(a: RunAssembly, m: RunModels, ph: Run
         autonomous = runApproval.startedAutonomous,
         observed = observed,
         deskNote = brief,
+        deskWords = withContext(Dispatchers.IO) {
+            val store = com.wangzan101.mika.chat.ConversationStore.shared(service)
+            store.deskParent(conversationId)?.let { parent ->
+                store.turns(parent).filterNot(com.wangzan101.mika.core.agent.NoticeTurn::isNotice).map { it.userText }
+            }.orEmpty()
+        },
         miniapps = miniAppIndex,
         confirmTimeoutMs = TaskService.CONFIRM_TIMEOUT_MS,
         selfPackage = service.packageName,

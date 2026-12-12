@@ -14,6 +14,8 @@ object SettingsFocusKey {
     const val POCKET_COMPLETION_LOCK = "pocket_completion_lock"
     const val MUTE_TARGET = "mute_target"
     const val ANIMATIONS_OFF = "animations_off"
+
+    // 任务运行 › 用量和上限
     const val STEP_LIMIT = "step_limit"
     const val TRIGGER_RUN_LIMIT = "trigger_run_limit"
     const val SANDBOX_BUDGET = "sandbox_budget"
@@ -21,11 +23,11 @@ object SettingsFocusKey {
     const val WORKSPACE_LIMIT = "workspace_limit"
     const val TOKEN_BUDGET = "token_budget"
     const val SHOW_TASK_COST = "show_task_cost"
+
+    // 任务运行
     const val PARALLEL_TASKS = "parallel_tasks"
     const val LOCK_SCREEN_TASKS = "lock_screen_tasks"
     const val LOCK_SCREEN_CREDENTIAL = "lock_screen_credential"
-    const val SELF_CONFIG = "self_config"
-    const val SELF_OPERATE = "self_operate"
     const val PIP_OPERATE = "pip_operate"
     const val EXTERNAL_SCHEDULE = "external_schedule"
     const val OPERATING_PACE = "operating_pace"
@@ -89,8 +91,6 @@ object SettingsFocusKey {
         PARALLEL_TASKS,
         LOCK_SCREEN_TASKS,
         LOCK_SCREEN_CREDENTIAL,
-        SELF_CONFIG,
-        SELF_OPERATE,
         PIP_OPERATE,
         EXTERNAL_SCHEDULE,
         OPERATING_PACE,

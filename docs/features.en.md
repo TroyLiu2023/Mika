@@ -68,7 +68,7 @@ Without opening an app, Mika reads and writes SMS (verification codes included),
 
 ## Mika's own pages
 
-- With Settings › Preferences › Task running › "Let Mika operate its own screens" turned on (off by default), Mika can open its Settings, Browser, Memory, Scheduled tasks and other pages for you. It can also open a report, image or PDF from the workspace in Mika's built-in viewer, post a notification, or put a piece of text on the clipboard.
+- Mika can open its Settings, Browser, Memory, Scheduled tasks and other pages for you. It can also open a report, image or PDF from the workspace in Mika's built-in viewer, post a notification, or put a piece of text on the clipboard.
 - After you approve it, it can also put a link or search results in your visible browser; for a site that needs a sign-in, it can open the "sign in for Mika" page so you can sign in yourself and then carry on.
 - Mika never taps its own UI and cannot change its permissions, model or budget; it only opens the page, and you still do the operating.
 
@@ -97,7 +97,8 @@ Without opening an app, Mika reads and writes SMS (verification codes included),
   - **Realtime (advanced)**: one realtime voice model listens and speaks. Faster and can be interrupted any time; only a few services have one. For example, once an OpenAI API key with Realtime access is added under Models, you can pick `gpt-realtime-2.1` directly as the "Realtime model"; the default voice is `marin`. Call audio goes to the service and may incur API usage charges.
 - Under "When it answers" on the "Answer" tab there is "Call persona": turn on "Speak with a persona" and Mika speaks as the persona card in use; "What to call you" and "Your details" stay encrypted on this phone, only the details you switch on are given to the model, and only on calls you place yourself. Chinese-language calls only. With a persona on, two more switches: "Prepare lines ahead" (needs the decision service set up) makes a standard outgoing call with a task write the purpose and likely replies while dialing, so the decision service can pick a line to play as soon as the other side finishes; "Stay on topic" makes a standard call respond only to what is clearly said to Mika about this call. Asked seriously whether it is a robot, Mika says truthfully that it is an AI.
 - For calls you make often, "Call templates" each save what the call is for, with an optional kind of call (restaurant, hair salon, hotel, …) and a saved number; they stay encrypted on this phone and there are no built-in templates. The "Template" row under the goal on the "Dial" tab creates, picks and manages them: pick one and its task fills in the goal, then adjust it for this call; you can also just ask Mika to call with a template. "Choose from contacts" next to the number opens the system contact picker and needs no contacts permission.
-- Before turning on auto-answer, answer or place a test call by hand and confirm under "Phone call audio" that both sides can hear each other.
+- Once "Answer incoming calls automatically" is on, Mika answers unknown numbers by default (numbers not saved in contacts; Mika needs permission to read contacts). Under "Who AI answers" you can switch to listed numbers only, all calls, or certain kinds of calls.
+- No test call is needed first: after the first AI call ends, Mika asks once in a notification whether both sides could hear each other. Answer "No" and auto-answer turns off; try another route under "Phone call audio" and turn it back on.
 
 ## Follow up after an AI call
 
@@ -166,9 +167,9 @@ Open the call record to review, edit, save and copy the draft. It stays encrypte
 ## Proactive: flag the notifications worth a look
 
 - Turn it on under Settings › Capabilities › Proactive. Mika reads notifications from the apps you pick, sends them to the model you confirmed (the light model if you have one), and shows the few worth a look on the floating capsule. Tap them and they become one message from Mika in a conversation; just reply with the one you want handled. Off by default; it needs notification access (Mika's phone helper can grant it for you).
-- Each app can be not read, Low (sorted and flagged only), Medium (also gathered from), or High (what is gathered may go into tasks). "How far Mika goes" has three levels, Cautious, Balanced and Bold, which set how many days before a topic counts, how many chats a day can be flagged, and which digests go into tasks you start later. The default is the most cautious.
-- With "Daily digest" on, Mika keeps the day's notifications to build daily, weekly and monthly digests. Sensitive inferences (health, finances, religion, politics, sexuality, whether a contact is your partner) are not kept by default. Review and delete topics, contacts and digests under "What Mika has gathered".
-- There is a daily token limit. At no level does Mika speak up unasked or reply for you. Turning it off stops reading and sending and deletes unhandled notifications and stored notification text; notification access itself stays until you revoke it in system settings.
+- Each app has one check: read or not. Checked apps are read and gathered from. The first time you turn it on, your default SMS app is picked for you, and apps that then post message notifications (recognised by Android's notification category and messaging style) are checked too, until you change the list yourself.
+- "Tasks can ask about notifications" is on by default: Mika keeps the notification text from the chosen apps encrypted on the phone for up to 2 days and builds daily, weekly and monthly digests, so a task can ask "who messaged me today?". "Add today's messages to tasks automatically" is off by default; when on, each task you start gets today's and yesterday's digest and what Mika has noticed about you. Sensitive inferences (health, finances, religion, politics, sexuality, whether a contact is your partner) are not kept by default. Review and delete topics, contacts and digests under "What Mika has gathered".
+- There is a daily token limit. Mika never speaks up unasked or replies for you. Turning it off stops reading and sending and deletes unhandled notifications and stored notification text; notification access itself stays until you revoke it in system settings.
 
 ## Model groups
 

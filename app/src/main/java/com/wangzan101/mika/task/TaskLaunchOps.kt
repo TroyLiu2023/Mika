@@ -280,7 +280,6 @@ internal fun TaskService.launch(run: TaskRun, store: ConversationStore) {
         } catch (e: com.wangzan101.mika.core.device.access.AppAccessDenied) {
             val reason = when (e.code) {
                 "app_blocked" -> tr(R.string.task_app_blocked, e.packageName ?: tr(R.string.task_app_this_app))
-                "app_access_unavailable" -> tr(R.string.task_app_access_unavailable)
                 "app_access_protected" -> tr(R.string.task_app_protected)
                 else -> tr(R.string.task_app_unverified)
             }

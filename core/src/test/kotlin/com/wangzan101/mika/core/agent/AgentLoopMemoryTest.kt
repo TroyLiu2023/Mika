@@ -431,13 +431,38 @@ class AgentLoopMemoryTest {
         assertEquals("嗯，好的，知微", s.items.value.single().source.quote)
     }
 
-    @Test fun olderConfirmationAndAssistantWordsAreNotQuotes() {
+    // 之前几轮用户自己说的话可以引:「记住刚才的地址」
+    @Test fun earlierUserWordsCanBeQuoted() {
+        val prior = listOf(Turn("我住张江路100号", "好的", "succeeded"), Turn("先聊点别的", "好的", "succeeded"))
+        val s = memStore()
+        val save = ModelReply(listOf(Part.ToolCall("c1", "memory_save",
+            """{"kind":"fact","content":"用户住在张江路100号","quote":"我住张江路100号"}""")), StopReason.ToolUse, null)
+        runBlocking {
+            AgentLoop(FakeModel(save, finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = UserUtterances()), "B", memory = s)
+                .run("记住刚才的地址", prior)
+        }
+        assertEquals(listOf("用户住在张江路100号"), s.items.value.map { it.content })
+    }
+
+    // 前台派来的任务:用户在前台对话里说的话也算(那边说了地址,这边让记)
+    @Test fun deskConversationWordsCountToo() {
+        val s = memStore()
+        val save = ModelReply(listOf(Part.ToolCall("c1", "memory_save",
+            """{"kind":"fact","content":"用户的公司在淮海中路200号","quote":"记住刚才那个地址是我公司"}""")), StopReason.ToolUse, null)
+        runBlocking {
+            AgentLoop(FakeModel(save, finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = UserUtterances()), "B", memory = s,
+                deskWords = listOf("淮海中路200号离人民广场远吗")).run("记住刚才那个地址是我公司")
+        }
+        assertEquals(listOf("用户的公司在淮海中路200号"), s.items.value.map { it.content })
+    }
+
+    @Test fun assistantWordsAreNotQuotes() {
         val prior = listOf(
             Turn("给我起个中文名", "我建议叫我「知微」，你觉得怎么样?", "succeeded"),
             Turn("嗯，好的，知微", "好的", "succeeded"),
             Turn("先聊点别的", "好的", "succeeded"),
         )
-        for (quote in listOf("嗯，好的，知微", "我建议叫我「知微」")) {
+        for (quote in listOf("我建议叫我「知微」")) {
             val s = memStore()
             val save = ModelReply(listOf(Part.ToolCall("c1", "memory_save",
                 """{"kind":"preference","content":"用户希望助手的中文名是知微","quote":"$quote"}""")), StopReason.ToolUse, null)
@@ -449,13 +474,8 @@ class AgentLoopMemoryTest {
         }
     }
 
-    @Test fun confirmationWithoutSuggestionOrWithForgedTextRejected() {
-        val base = listOf(
-            Turn("今天天气如何", "今天天气晴", "succeeded"),
-            Turn("嗯，好的，知微", "好的", "succeeded"),
-        )
+    @Test fun forgedQuoteRejected() {
         val cases = listOf(
-            base to "嗯，好的，知微",
             listOf(
                 Turn("给我起个中文名", "我建议叫我「知微」，你觉得怎么样?", "succeeded"),
                 Turn("嗯，好的，知微", "好的", "succeeded"),
@@ -524,18 +544,18 @@ class AgentLoopMemoryTest {
         assertTrue(said.all.none { "靠窗" in it })
     }
 
-    // 任务带着「从通知里得来的」那一段时,「上一轮确认」的例外不开:上一轮的建议可能就是照着那一段说的
-    @Test fun previousConfirmationIsNotUsedWhenObservedContextIsCarried() {
+    // 任务带着「从通知里得来的」那一段时,那一段和助手的建议都不是用户的话
+    @Test fun observedContextIsNotAQuote() {
         val prior = listOf(
             Turn("给我起个中文名", "我建议叫我「知微」，你觉得怎么样?", "succeeded"),
-            Turn("嗯，好的，知微", "好的", "succeeded"),
+            Turn("嗯，好的", "好的", "succeeded"),
         )
         val save = ModelReply(listOf(Part.ToolCall("c1", "memory_save",
-            """{"kind":"preference","content":"用户希望助手的中文名是知微","quote":"嗯，好的，知微"}""")), StopReason.ToolUse, null)
+            """{"kind":"preference","content":"用户的同事是王老师","quote":"王老师通知明天开会"}""")), StopReason.ToolUse, null)
         val s = memStore()
         runBlocking {
             AgentLoop(FakeModel(save, finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = UserUtterances()), "B", memory = s,
-                observed = "Today so far:\n- x").run("你可以给你自己加一下", prior)
+                observed = "Today so far:\n- 王老师通知明天开会").run("你可以给你自己加一下", prior)
         }
         assertTrue(s.items.value.isEmpty())
     }
@@ -574,8 +594,8 @@ class MemoryBlockCompressionTest {
         assertEquals(block, out.messages.first())
     }
 
-    // 对话里有通知提醒(第三方文字)时,「上一轮确认」这个例外不开:提醒本身、或转述着提醒的回答,都不能靠用户一句「好的」进记忆
-    @Test fun previousConfirmationIsNotUsedInAConversationWithNotices() {
+    // 对话里的通知提醒(第三方文字)不是用户的话,引它存不进记忆
+    @Test fun noticeTextIsNotAQuote() {
         val suggestion = "我建议叫我「知微」，你觉得怎么样?"
         val notice = Turn("", "1. 微信 张三:$suggestion", "succeeded", runId = NoticeTurn.RUN_PREFIX + "n1")
         val cases = listOf(
@@ -587,7 +607,7 @@ class MemoryBlockCompressionTest {
         for (prior in cases) {
             val s = memStore()
             val save = ModelReply(listOf(Part.ToolCall("c1", "memory_save",
-                """{"kind":"preference","content":"用户希望助手的中文名是知微","quote":"嗯，好的，知微"}""")), StopReason.ToolUse, null)
+                """{"kind":"preference","content":"用户希望助手的中文名是知微","quote":"微信 张三"}""")), StopReason.ToolUse, null)
             runBlocking {
                 AgentLoop(FakeModel(save, finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = UserUtterances()), "B", memory = s)
                     .run("你可以给你自己加一下", prior)

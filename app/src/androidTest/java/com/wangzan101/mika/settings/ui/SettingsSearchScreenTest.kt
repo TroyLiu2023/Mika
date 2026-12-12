@@ -123,7 +123,7 @@ class SettingsSearchScreenTest {
         assertEquals(
             listOf(
                 SettingsDestination.Proxy,
-                SettingsDestination.Page(SettingsPage.DuringWork, SettingsFocusKey.STEP_LIMIT),
+                SettingsDestination.Page(SettingsPage.UsageLimits, SettingsFocusKey.STEP_LIMIT),
             ),
             opened,
         )
@@ -135,7 +135,7 @@ class SettingsSearchScreenTest {
         assertEquals(
             listOf(
                 SettingsDestination.Proxy,
-                SettingsDestination.Page(SettingsPage.DuringWork, SettingsFocusKey.STEP_LIMIT),
+                SettingsDestination.Page(SettingsPage.UsageLimits, SettingsFocusKey.STEP_LIMIT),
                 SettingsDestination.Page(SettingsPage.Language, SettingsFocusKey.APPEARANCE),
             ),
             opened,

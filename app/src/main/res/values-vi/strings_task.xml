@@ -41,7 +41,6 @@
     <string name="task_error">Lỗi tác vụ: %1$s</string>
     <string name="task_app_blocked">“%1$s” đang bị tắt, nên Mika không thể đọc hoặc thao tác nó. Cho phép nó trong Cài đặt › Quyền truy cập ứng dụng và thử lại.</string>
     <string name="task_app_this_app">Ứng dụng này</string>
-    <string name="task_app_access_unavailable">Không đọc được cài đặt quyền truy cập ứng dụng. Đặt lại chúng trong Cài đặt › Quyền truy cập ứng dụng và thử lại.</string>
     <string name="task_app_protected">Màn hình này cần bạn tự xử lý; Mika không thể tự động hóa nó.</string>
     <string name="task_app_unverified">Không xác nhận được ứng dụng nào ở phía trước, nên không làm gì thêm. Thử lại, hoặc mở ứng dụng đích trước.</string>
     <string name="task_condition_interrupted">Kiểm tra điều kiện đã bị gián đoạn</string>

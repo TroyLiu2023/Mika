@@ -47,7 +47,6 @@ import com.wangzan101.mika.core.proactive.DayDigest
 import com.wangzan101.mika.core.proactive.DigestLine
 import com.wangzan101.mika.core.proactive.DigestNote
 import com.wangzan101.mika.core.proactive.DigestPool
-import com.wangzan101.mika.core.proactive.LearnLevel
 import com.wangzan101.mika.core.proactive.NoticeJournal
 import com.wangzan101.mika.core.proactive.ObservedContact
 import com.wangzan101.mika.core.proactive.ObservedTopic
@@ -188,7 +187,6 @@ fun ProactiveLearnScreen(onBack: () -> Unit) {
     val removedSpans by runtime.learnDigestRemoved.collectAsState()
     val removedDays by runtime.learnDigestRemovedDays.collectAsState()
     val consent by runtime.consent.collectAsState()
-    val level by runtime.learnLevel.collectAsState()
     val limit by runtime.triageLimit.collectAsState()
     val digestOn by runtime.learnDigest.collectAsState()
     val notes by runtime.learnDigestNotes.collectAsState()
@@ -274,7 +272,7 @@ fun ProactiveLearnScreen(onBack: () -> Unit) {
         is KnowPage.DayLine -> DayLinePage(ui, page)
         is KnowPage.SpanLine -> SpanLinePage(ui, page)
         is KnowPage.Note -> NotePage(ui, page)
-        KnowPage.Topics -> TopicsPage(ui, topics, level, state.status == LearnStatus.StoreUnavailable) { merging = it }
+        KnowPage.Topics -> TopicsPage(ui, topics, state.status == LearnStatus.StoreUnavailable) { merging = it }
         KnowPage.Contacts -> ContactsPage(ui, contacts, topics) { editRelation = it }
         KnowPage.Clear -> ClearPage(
             ui, remember(topics, contacts, notes, days, weeks, months, state.journalApps, labels) {
@@ -756,13 +754,13 @@ private fun NotePage(ui: KnowUi, page: KnowPage.Note) {
 // ---- 话题、联系人、清除 ----
 
 @Composable
-private fun TopicsPage(ui: KnowUi, topics: List<ObservedTopic>, level: LearnLevel, storeUnavailable: Boolean, onMerge: (ObservedTopic) -> Unit) {
+private fun TopicsPage(ui: KnowUi, topics: List<ObservedTopic>, storeUnavailable: Boolean, onMerge: (ObservedTopic) -> Unit) {
     // 只有一个话题时没有可并的对象,不给「并入」
     val merge: ((ObservedTopic) -> Unit)? = if (topics.size > 1) onMerge else null
-    // 几天算已确立跟着激进程度走。只在话题变了的时候重排,不是每次重组都排一遍
-    val (sure, unsure) = remember(topics, level) {
+    // 只在话题变了的时候重排,不是每次重组都排一遍
+    val (sure, unsure) = remember(topics) {
         val now = System.currentTimeMillis()
-        topics.sortedByDescending { it.score(now) }.partition { level.established(it) }
+        topics.sortedByDescending { it.score(now) }.partition { it.established }
     }
     LazyPage(stringResource(R.string.proactive_know_topics), ui.up, ui.listState(KnowPage.Topics)) {
         card("sure") {
@@ -961,11 +959,10 @@ internal fun spanNote(digest: SpanDigest?, removed: Boolean, kind: SpanKind, can
 
 /**
  * 手动「归纳到现在」这会儿为什么做不了(要显示的那句话);做得了为 null。
- * 预算用完了——按账本算出来的([budgetOut]),或者请求时被拒、执行器记着今天不再发([LearnStatus.BudgetUsedUp]);
- * 「应用访问」设置读不出来、整个停着。这些时候点了按钮也不会发请求,页面要说出来而不是没有反应。
+ * 预算用完了——按账本算出来的([budgetOut]),或者请求时被拒、执行器记着今天不再发([LearnStatus.BudgetUsedUp])。
+ * 这时点了按钮也不会发请求,页面要说出来而不是没有反应。
  */
 internal fun makeBlocked(budgetOut: Boolean, status: LearnStatus): Int? = when {
-    status == LearnStatus.Suspended -> R.string.proactive_status_access
     budgetOut || status == LearnStatus.BudgetUsedUp -> R.string.proactive_learn_state_budget
     else -> null
 }

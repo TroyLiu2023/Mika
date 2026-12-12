@@ -19,7 +19,6 @@ import com.wangzan101.mika.core.agent.TaskState
 import com.wangzan101.mika.core.run.RunOrigin
 import com.wangzan101.mika.core.run.Attendance
 import com.wangzan101.mika.core.cap.sandbox.FolderFileImporter
-import com.wangzan101.mika.core.cap.channel.explicitOwnerChannelRequest
 import com.wangzan101.mika.channel.AndroidChannelOwnerPort
 import com.wangzan101.mika.core.run.ChildAgentRunner
 import com.wangzan101.mika.core.screen.vision.VisionService
@@ -164,10 +163,8 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         phoneCalls = (service.application as MikaApp).callPort.takeIf {
             !conditionCheck && (service.application as MikaApp).calls.settings.state.value.enabled
         },
-        // 设置里允许 Mika 改自己时,才把 settings_list、settings_set 发给模型
-        selfConfig = if (FeatureFlags.get(service).selfConfig()) {
-            com.wangzan101.mika.settings.SelfConfigImpl(FeatureFlags.get(service))
-        } else null,
+        // settings_list、settings_set 一直给;能改的只有 SelfConfigImpl 列出的几项可逆偏好
+        selfConfig = com.wangzan101.mika.settings.SelfConfigImpl(FeatureFlags.get(service)),
         stableRefs = speed.inlineScreen, inlineScreen = speed.inlineScreen,
         adaptiveVision = speed.adaptiveVision,
         deepLinks = speed.deepLinks, memory = memory, profile = if (memory != null) memoryRuntime.profile() else null,
@@ -190,7 +187,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         sandbox = sandbox, workspace = { workspaceKey.wire },
         sandboxBudgetMs = sandboxBudgetMs,
         deviceFiles = if (deviceImports != null && FeatureFlags.get(service).deviceFiles()) {
-            AndroidDeviceFiles(phoneServices.hub, com.wangzan101.mika.settings.DeviceDirectoryStore.get(service), deviceImports)
+            AndroidDeviceFiles(phoneServices.hub, com.wangzan101.mika.settings.DeviceDirectoryStore.get(service), deviceImports, folders)
         } else null,
         folderFileImporter = if (deviceImports != null && folders != null) {
             FolderFileImporter { path, workspace -> deviceImports.fromFolder(path, workspace, folders::openForImport) }
@@ -234,9 +231,9 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         notices = if (allowed.notices && !conditionCheck && FeatureFlags.get(service).proactive()) {
             (service.application as MikaApp).proactive.noticeSource()
         } else null,
-        // 机主结果推送:只给用户明说「发我微信 / Telegram / Discord / Slack」的手机 UI 主任务;绑定快照、复查与同文幂等都在发送器一侧
-        channelOwner = if (allowed.channelOwner && !conditionCheck && explicitOwnerChannelRequest(goal)) {
-            AndroidChannelOwnerPort(service.application as MikaApp, key)
+        // 机主结果推送:机主绑了渠道就给手机 UI 主任务,发不发由模型按用户的话定;绑定快照、复查与同文幂等都在发送器一侧
+        channelOwner = if (allowed.channelOwner && !conditionCheck) {
+            AndroidChannelOwnerPort(service.application as MikaApp, key).takeIf { it.channels().isNotEmpty() }
         } else null,
         mcpServers = mcpEndpoints(),
         // 仅用户明确配置并启用时提供通用搜索;否则继续用浏览器搜索。
@@ -246,9 +243,9 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         // 已 root 的手机上用户打开了「允许 Mika 执行 root 命令」才登记 root 工具(子任务、条件检查不给)
         root = phoneServices.shellManager.root.takeIf { !conditionCheck && it.commandsAllowed() }
             ?.let { r -> RootCommands(RootShell::su, r::commandsAllowed) { a -> if (a == null) r.suGone() else r.commandsDenied(a) } },
-        // 看/操作 Mika 自己;开关关着时只给只读状态
+        // 看/操作 Mika 自己:有自身端口(手机 UI 主任务)就都给
         self = selfPort,
-        selfOperate = selfPort?.takeIf { FeatureFlags.get(service).selfOperate() },
+        selfOperate = selfPort,
         pluginTools = pluginTools, pluginScriptRunner = pluginRunner,
         pluginArgsDir = java.io.File(service.cacheDir, "plugin-args"),
         miniapps = miniApps)

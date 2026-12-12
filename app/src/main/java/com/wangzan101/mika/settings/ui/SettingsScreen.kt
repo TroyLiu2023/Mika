@@ -224,8 +224,6 @@ fun SettingsScreen(
     var attachmentMaxMb by remember { mutableStateOf(flags.attachmentMaxMb()) }
     var workspaceMaxGb by remember { mutableStateOf(flags.workspaceMaxGb()) }
     var tokenBudget by remember { mutableStateOf(flags.taskTokenBudget()) }
-    var selfConfig by remember { mutableStateOf(flags.selfConfig()) }
-    var selfOperate by remember { mutableStateOf(flags.selfOperate()) }
     var deviceFiles by remember { mutableStateOf(flags.deviceFiles()) }
     var pipOperate by remember { mutableStateOf(flags.pipOperate()) }
     var externalSchedule by remember { mutableStateOf(flags.externalSchedule()) }
@@ -365,6 +363,7 @@ fun SettingsScreen(
             proxy = proxy, proxyNote = proxy?.let { NetProxyCopy.subtitle(it, browserProxy) }, onOpenProxy = { editingProxy = true },
             webSearch = webSearch, onOpenWebSearch = { editingSearch = true },
             sandbox = sandboxStatus, onOpenSandbox = { page = SettingsPage.Sandbox },
+            onOpenDeviceDirectories = { page = SettingsPage.DeviceDirectories },
             pluginsCount = pluginRecords.size, onOpenPlugins = { page = SettingsPage.Plugins },
             onOpenEnvVars = { page = SettingsPage.EnvVars },
             showRecovery = status.sdkInt >= Prerequisites.MIN_SDK, onOpenRecovery = { page = SettingsPage.Recovery },
@@ -437,6 +436,18 @@ fun SettingsScreen(
             autonomous = autonomous, onAutonomous = onAutonomous,
             animationsOff = animationsOff, onAnimationsOff = { flags.setAnimationsOffInTasks(it); animationsOff = it },
             operatingPace = operatingPace, onOperatingPace = { flags.setOperatingPace(it); operatingPace = it },
+            pocketGuard = pocketGuard, onPocketGuard = { pocketPrefs.edit().putBoolean(com.wangzan101.mika.pocket.PocketGuardManager.ENABLED, it).apply(); pocketGuard = it },
+            pocketCompletionLock = pocketCompletionLock, onPocketCompletionLock = { pocketPrefs.edit().putBoolean(com.wangzan101.mika.pocket.PocketGuardManager.LOCK_ON_COMPLETION, it).apply(); pocketCompletionLock = it },
+            pipOperate = pipOperate, onPipOperate = { flags.setPipOperate(it); pipOperate = it },
+            externalSchedule = externalSchedule, onExternalSchedule = { flags.setExternalSchedule(it); externalSchedule = it },
+            onOpenAppPace = { page = SettingsPage.AppPace },
+            onOpenUsageLimits = { page = SettingsPage.UsageLimits },
+            deviceAccess = (context.applicationContext as com.wangzan101.mika.MikaApp).deviceAccess.settings,
+            scrollState = pageScrolls.of(SettingsPage.DuringWork),
+        )
+        SettingsPage.AppPace -> AppPaceScreen(operatingPace, flags, onBack = back)
+        SettingsPage.UsageLimits -> UsageLimitsScreen(
+            onBack = back,
             stepLimit = stepLimit, onStepLimit = { flags.setTaskStepLimit(it); stepLimit = it },
             triggerRunMinutes = triggerRunMinutes, onTriggerRunMinutes = { flags.setTriggerRunMinutes(it); triggerRunMinutes = it },
             sandboxBudgetMinutes = sandboxBudgetMinutes, onSandboxBudgetMinutes = { flags.setSandboxBudgetMinutes(it); sandboxBudgetMinutes = it },
@@ -444,17 +455,7 @@ fun SettingsScreen(
             workspaceMaxGb = workspaceMaxGb, onWorkspaceMaxGb = { flags.setWorkspaceMaxGb(it); workspaceMaxGb = it },
             tokenBudget = tokenBudget, onTokenBudget = { flags.setTaskTokenBudget(it); tokenBudget = it },
             showTaskCost = showTaskCost, onShowTaskCost = { flags.setShowTaskCost(it); showTaskCost = it },
-            pocketGuard = pocketGuard, onPocketGuard = { pocketPrefs.edit().putBoolean(com.wangzan101.mika.pocket.PocketGuardManager.ENABLED, it).apply(); pocketGuard = it },
-            pocketCompletionLock = pocketCompletionLock, onPocketCompletionLock = { pocketPrefs.edit().putBoolean(com.wangzan101.mika.pocket.PocketGuardManager.LOCK_ON_COMPLETION, it).apply(); pocketCompletionLock = it },
-            selfConfig = selfConfig, onSelfConfig = { flags.setSelfConfig(it); selfConfig = it },
-            selfOperate = selfOperate, onSelfOperate = { flags.setSelfOperate(it); selfOperate = it },
-            pipOperate = pipOperate, onPipOperate = { flags.setPipOperate(it); pipOperate = it },
-            externalSchedule = externalSchedule, onExternalSchedule = { flags.setExternalSchedule(it); externalSchedule = it },
-            onOpenAppPace = { page = SettingsPage.AppPace },
-            deviceAccess = (context.applicationContext as com.wangzan101.mika.MikaApp).deviceAccess.settings,
-            scrollState = pageScrolls.of(SettingsPage.DuringWork),
         )
-        SettingsPage.AppPace -> AppPaceScreen(operatingPace, flags, onBack = back)
         SettingsPage.Language -> LanguageScreen(language, onLanguage = { AppLanguage.set(context, it) }, onBack = back)
         SettingsPage.Recommendations -> RecommendedTasksScreen(recommendedTasks, onBack = back,
             onOpenChecklists = { page = SettingsPage.Checklists },
@@ -489,7 +490,6 @@ fun SettingsScreen(
             grounding = visionConfig?.let { GroundingSetting(it.model, it.capabilities.groundingVerified) },
             onGrounding = { verified -> scope.launch { withContext(Dispatchers.IO) { store.setVisionGroundingVerified(verified) } } },
             onOpenRunStats = { page = SettingsPage.RunStats },
-            onDeviceDirectories = { page = SettingsPage.DeviceDirectories },
             onMiniAppSelfTest = {
                 val miniApps = com.wangzan101.mika.miniapp.MiniApps.get(context)
                 val fails = withContext(Dispatchers.IO) { miniApps.selfTest() } + miniApps.probeSelfTest()
@@ -772,6 +772,7 @@ fun AdvancedSettingsContent(
     onOpenWebSearch: () -> Unit = {},
     sandbox: SandboxStatus? = null,
     onOpenSandbox: () -> Unit = {},
+    onOpenDeviceDirectories: () -> Unit = {},
     pluginsCount: Int? = null,
     onOpenPlugins: () -> Unit = {},
     onOpenEnvVars: () -> Unit = {},
@@ -839,12 +840,15 @@ fun AdvancedSettingsContent(
                 }
             }
         }
-        if (sandboxRow != null) {
-            GroupLabel(stringResource(R.string.settings_runtime))
-            GroupCard {
+        GroupLabel(stringResource(R.string.settings_runtime))
+        GroupCard {
+            if (sandboxRow != null) {
                 ListRow(MikaIcons.Terminal, stringResource(R.string.settings_sandbox), first = true, onClick = onOpenSandbox) {
                     RowValue(sandboxValue(sandboxRow)); RowChevron()
                 }
+            }
+            ListRow(MikaIcons.Folder, stringResource(R.string.device_dirs_entry), first = sandboxRow == null, onClick = onOpenDeviceDirectories) {
+                RowChevron()
             }
         }
         if (showRecovery) {

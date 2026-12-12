@@ -58,13 +58,11 @@ internal fun CallVoiceProfilesScreen(runtime: CallRuntime, onBack: () -> Unit) {
         feedback?.let { CallFeedback(it) }
         profiles.forEach { profile ->
             val selected = profile.id == config.activeVoiceProfileId
-            val audioVerified = runtime.voiceProfiles.isAudioVerified(profile.id, config.audioMode)
             MikaCard(Modifier.fillMaxWidth().testTag("call-voice-profile-${profile.id}")) {
                 ListRow(
                     MikaIcons.Mic,
                     profile.name,
-                    stringResource(R.string.calls_voice_profile_subtitle, profile.model,
-                        if (audioVerified) stringResource(R.string.calls_voice_audio_verified) else stringResource(R.string.calls_voice_audio_unverified)),
+                    profile.model,
                     first = true,
                     onClick = { editing = profile },
                 ) {
@@ -98,7 +96,6 @@ internal fun CallVoiceProfilesScreen(runtime: CallRuntime, onBack: () -> Unit) {
             }
         }
         CallPrimaryButton(stringResource(R.string.calls_voice_add), !busy, { adding = true }, Modifier.testTag("call-voice-add"))
-        FooterNote(stringResource(R.string.calls_voice_test_note))
     }
 
     if (adding) CallVoiceProfileDialog(null, busy, { adding = false }) { profile, credentials ->

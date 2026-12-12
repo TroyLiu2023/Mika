@@ -170,8 +170,10 @@
     <string name="skin_blur_strong">Сильное</string>
     <string name="skin_accent_follow">Цвет акцента из изображения</string>
     <string name="skin_accent_follow_sub">Берёт основной цвет изображения вместо цвета акцента выше, если он есть</string>
-    <string name="settings_self_config">Разрешить Mika менять свои настройки</string>
-    <string name="settings_self_config_sub">Меняет только перечисленные настройки; никогда не трогает модели, ключи, сеть и удаление данных.</string>
+    <string name="settings_work_group_operating">Во время работы</string>
+    <string name="settings_work_group_more">Ещё</string>
+    <string name="settings_usage_limits">Расход и лимиты</string>
+    <string name="settings_usage_limits_sub">Шаги, время, токены, размер файлов</string>
     <string name="settings_step_limit">Лимит шагов на задачу</string>
     <string name="settings_step_limit_sub">Выключено — без ограничения. При достижении лимита задача остановится и укажет, где остановилась.</string>
     <string name="settings_step_limit_off">Без ограничения</string>

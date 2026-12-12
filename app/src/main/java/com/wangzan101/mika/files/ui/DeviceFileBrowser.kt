@@ -135,6 +135,7 @@ internal fun DeviceFileBrowser(vm: ChatViewModel, conversationId: String, onClos
             directories,
             importStore,
             resolveWorkspace = WorkspaceResolver.resolver(context), limits = { FeatureFlags.get(context).attachmentLimits() },
+            folders = com.wangzan101.mika.cap.sandbox.GrantedFolderFiles(context),
         )
     }
     val records by remember(importStore) {

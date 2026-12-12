@@ -3,7 +3,7 @@
     <string name="appaccess_title">应用访问</string>
     <string name="appaccess_intro">选择允许 Mika 通过标准手机工具读取和操作的应用。Shell 命令、沙箱和电脑接入（MCP）不受此设置限制。</string>
     <string name="appaccess_privacy">分类会把应用名称和包名发送给 AI 模型；点「刷新应用列表」时会先征求你的同意。</string>
-    <string name="appaccess_unavailable">应用访问设置无法读取，标准手机访问已暂停。重置会清掉已保存的权限和分类。</string>
+    <string name="appaccess_unavailable">应用访问设置无法读取，目前先全部允许。重置后可以重新设置。</string>
     <string name="appaccess_reset">重置应用访问</string>
     <string name="appaccess_search">搜索名称或包名</string>
     <string name="appaccess_refreshing">正在分类…</string>

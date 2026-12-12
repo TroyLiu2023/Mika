@@ -79,7 +79,6 @@ fun DeveloperOptionsScreen(
     onOpenRunStats: (() -> Unit)? = null,
     deviceFiles: Boolean = false,
     onDeviceFiles: (Boolean) -> Unit = {},
-    onDeviceDirectories: (() -> Unit)? = null,
     /** 「小应用库自检」：返回失败项，空即全过；为 null 时不显示这一行。 */
     onMiniAppSelfTest: (suspend () -> List<String>)? = null,
     /** 「装入样板小应用」：装好后由它打开账本；抛错时这一行显示原因。为 null 时不显示。 */
@@ -96,9 +95,6 @@ fun DeveloperOptionsScreen(
         SwitchGroup(DeveloperSwitches.experimental(speed), onSpeed) {
             ListRow(null, tr(R.string.dev_device_files), note = tr(R.string.dev_device_files_sub), onClick = { onDeviceFiles(!deviceFiles) }) {
                 MikaSwitch(deviceFiles, onDeviceFiles, Modifier.testTag("dev-device-files"))
-            }
-            if (onDeviceDirectories != null) {
-                ListRow(null, tr(R.string.device_dirs_entry), onClick = onDeviceDirectories) { RowChevron() }
             }
             if (onMiniAppSelfTest != null) {
                 val running = tr(R.string.dev_miniapp_selftest_running)

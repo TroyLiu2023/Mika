@@ -158,8 +158,10 @@
     <string name="skin_blur_strong">Kuat</string>
     <string name="skin_accent_follow">Warna aksen dari gambar</string>
     <string name="skin_accent_follow_sub">Memakai warna utama gambar sebagai ganti warna aksen di atas, jika ada</string>
-    <string name="settings_self_config">Biarkan Mika mengubah pengaturannya sendiri</string>
-    <string name="settings_self_config_sub">Hanya mengubah preferensi yang tercantum; tidak pernah menyentuh model, kunci, jaringan, atau menghapus data.</string>
+    <string name="settings_work_group_operating">Saat bekerja</string>
+    <string name="settings_work_group_more">Lainnya</string>
+    <string name="settings_usage_limits">Penggunaan dan batas</string>
+    <string name="settings_usage_limits_sub">Langkah, waktu, token, ukuran file</string>
     <string name="settings_step_limit">Batas langkah per tugas</string>
     <string name="settings_step_limit_sub">Mati berarti tanpa batas. Saat batas tercapai, tugas berhenti dan menyebutkan di mana berhentinya.</string>
     <string name="settings_step_limit_off">Tanpa batas</string>

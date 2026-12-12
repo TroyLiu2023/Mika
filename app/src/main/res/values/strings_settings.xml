@@ -175,8 +175,10 @@
     <string name="skin_blur_strong">Strong</string>
     <string name="skin_accent_follow">Accent color from the image</string>
     <string name="skin_accent_follow_sub">Uses the main color in the image instead of the accent color above, when it has one</string>
-    <string name="settings_self_config">Let Mika change its own settings</string>
-    <string name="settings_self_config_sub">Can only change the listed preferences; never models, keys, network access or deleting data.</string>
+    <string name="settings_work_group_operating">While working</string>
+    <string name="settings_work_group_more">More</string>
+    <string name="settings_usage_limits">Usage and limits</string>
+    <string name="settings_usage_limits_sub">Steps, time, tokens, file size</string>
     <string name="settings_step_limit">Step limit per task</string>
     <string name="settings_step_limit_sub">Off means no limit. When the limit is reached, the task stops and says where it stopped.</string>
     <string name="settings_step_limit_off">No limit</string>

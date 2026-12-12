@@ -387,17 +387,28 @@ class DeskToolExecutorTest {
         assertEquals(listOf("t1" to sentence), port.answered)
     }
 
-    // 一句话办两件事:两件都带整句,不因为原话相同被当成重复;同一件再派一次才算重复
+    // 一句话里有几件事只派一件:后台拿到的是整句,会把每件都办了;前台再拿同一句的另一段、换个标题和备注派,
+    // 回已在办的那一件,不另派一件把整句重做一遍
     @Test
-    fun oneSentenceCanStartTwoTasks() {
-        val sentence = "帮我订日料,再查汇率"
-        said = { f -> sentence.takeIf { f in it } }
-        val first = run(DeskTools.DISPATCH, "words" to "帮我订日料", "title" to "订日料")
-        val second = run(DeskTools.DISPATCH, "words" to "再查汇率", "title" to "查汇率")
-        assertEquals(listOf("started", "started"), listOf(first.str("status"), second.str("status")))
-        assertEquals(listOf(sentence, sentence), port.dispatched.map { it.words })
-        val again = run(DeskTools.DISPATCH, "words" to "再查汇率", "title" to "查汇率")
-        assertEquals(buildJsonObject { put("status", "already_dispatched"); put("task_id", "t2") }, again)
+    fun oneSentenceStartsOneTask() {
+        val sentence = "记住我的车牌号是沪A12345，然后把媒体音量调大两格"
+        said = { f -> sentence.takeIf { DeskWords.matches(it, f) } }
+        val first = run(DeskTools.DISPATCH, "words" to "记住我的车牌号是沪A12345", "title" to "记住车牌号", "note" to "存进记忆")
+        val second = run(DeskTools.DISPATCH, "words" to "把媒体音量调大两格", "title" to "调高媒体音量", "note" to "加两格")
+        assertEquals("started", first.str("status"))
+        assertEquals(buildJsonObject { put("status", "already_dispatched"); put("task_id", "t1") }, second)
+        assertEquals(listOf(sentence), port.dispatched.map { it.words })
+        assertEquals(1, ledger.all().size)
+    }
+
+    // 不同的话照样各派一件;同一句的那件办完了,再说一遍是新的一件
+    @Test
+    fun differentSentencesStartTheirOwnTasks() {
+        assertEquals("t1", run(DeskTools.DISPATCH, "words" to "帮我订日料", "title" to "订日料").str("task_id"))
+        assertEquals("t2", run(DeskTools.DISPATCH, "words" to "查一下汇率", "title" to "查汇率").str("task_id"))
+        port.states.getValue("t1").value = TaskState.Succeeded("订好了")
+        assertEquals("t3", run(DeskTools.DISPATCH, "words" to "帮我订日料", "title" to "再订一次").str("task_id"))
+        assertEquals(listOf("帮我订日料", "查一下汇率", "帮我订日料"), port.dispatched.map { it.words })
     }
 
     // 取消也要用户这一轮的原话:没带、或只是之前说过的,都不停

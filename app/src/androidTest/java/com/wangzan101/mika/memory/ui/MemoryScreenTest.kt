@@ -110,8 +110,8 @@ class MemoryScreenTest {
         assertEquals(listOf("家"), store.items.value.single().keywords)
     }
 
-    /** 空白和敏感内容同样不丢字;改一条时存不进去原内容也不动。 */
-    @Test fun blankAndSensitiveSavesKeepDialogOpen() {
+    /** 空白存不进去:框还开着、字不丢、原内容不动;用户自己手写的照存,不按敏感词拦。 */
+    @Test fun blankSaveKeepsDialogOpenAndOwnTextSavesAsWritten() {
         store.add(MemoryKind.fact, "用户住在张江", emptyList(), MemorySource("manual", atMs = 1)).getOrThrow()
         show()
         compose.onNodeWithText("用户住在张江").performClick()
@@ -122,20 +122,14 @@ class MemoryScreenTest {
         compose.waitForIdle()
         compose.onNodeWithTag("memory-problem").assertTextContains("一条记忆要写 1 到 200 个字")
         compose.onNodeWithTag("memory-content").assertTextContains("   ")
+        assertEquals("用户住在张江", store.items.value.single().content)
+        // 用户自己写的就是他要记的:带密码字样也照存,框关掉
         compose.onNodeWithTag("memory-content").performTextClearance()
         compose.onNodeWithTag("memory-content").performTextInput("我的支付密码是123456")
         compose.onNodeWithTag("memory-save").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("memory-problem").assertTextContains("这类信息我不会记")
-        compose.onNodeWithTag("memory-content").assertTextContains("我的支付密码是123456")
-        assertEquals("用户住在张江", store.items.value.single().content)
-        // 改对了才存进去并关掉
-        compose.onNodeWithTag("memory-content").performTextClearance()
-        compose.onNodeWithTag("memory-content").performTextInput("用户住在张江高科")
-        compose.onNodeWithTag("memory-save").performClick()
-        compose.waitForIdle()
         compose.onNodeWithTag("memory-content").assertDoesNotExist()
-        assertEquals("用户住在张江高科", store.items.value.single().content)
+        assertEquals("我的支付密码是123456", store.items.value.single().content)
     }
 
     /** 待批准的做法在技能页最上面;收下后进技能页的「做法」,不出现在记忆页。 */

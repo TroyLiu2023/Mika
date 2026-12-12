@@ -20,7 +20,9 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
@@ -138,7 +140,8 @@ class ChatDrawerScrollTest {
         compose.onNode(hasTestTag("conversation-row") and hasText("历史对话 22")).assertIsDisplayed()
         compose.onNode(hasTestTag("conversation-row") and hasText("历史对话 01")).assertDoesNotExist()
 
-        compose.onNode(hasTestTag("conversation-row") and hasText("历史对话 22")).performClick()
+        // 滚到的那一行可能正好在底部浮着的搜索框下面,手指点到的是搜索框;这里测的是滚动位置,直接触发这一行的点击
+        compose.onNode(hasTestTag("conversation-row") and hasText("历史对话 22")).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(5_000) { vm.ui.value.conversationId == "c-22" }
         compose.onNodeWithTag("drawer").assertIsNotDisplayed()
 

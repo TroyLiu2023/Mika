@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">Data ponsel</string>
-    <string name="phone_data_grant">Beri semua sekaligus</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">Semua diberikan</string>
-    <string name="phone_data_grant_missing">Belum diberi: %1$s</string>
-    <string name="phone_data_footer">Setelah diizinkan, Mika membaca dan mengubah data ini langsung; tanpa izin, Mika tetap bekerja lewat layar aplikasi.</string>
     <string name="phone_data_access_sms">SMS</string>
     <string name="phone_data_access_calllog">Log panggilan</string>
     <string name="phone_data_access_contacts">Kontak</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">Setelan sistem</string>
     <string name="phone_data_access_health">Kesehatan</string>
     <string name="phone_data_list_separator">", "</string>
+    <string name="phone_ops_group_how">Cara Mika mengoperasikan ponsel</string>
+    <string name="phone_data_summary">%1$s dan lainnya · %2$d jenis</string>
+    <string name="phone_data_ready">Bisa dibaca langsung</string>
+    <string name="phone_data_needs_helper">Hubungkan dulu asisten bawaan untuk membaca langsung</string>
 </resources>

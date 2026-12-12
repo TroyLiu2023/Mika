@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">スマホのデータ</string>
-    <string name="phone_data_grant">まとめて許可</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">すべて許可済み</string>
-    <string name="phone_data_grant_missing">未許可：%1$s</string>
-    <string name="phone_data_footer">許可すると Mika はこれらのデータを直接読み書きします。許可しなくても各アプリの画面を通して作業します。</string>
     <string name="phone_data_access_sms">SMS</string>
     <string name="phone_data_access_calllog">通話履歴</string>
     <string name="phone_data_access_contacts">連絡先</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">システム設定</string>
     <string name="phone_data_access_health">ヘルスケア</string>
     <string name="phone_data_list_separator">"、"</string>
+    <string name="phone_ops_group_how">Mika がスマホを操作する方法</string>
+    <string name="phone_data_summary">%1$sなど %2$d 種類</string>
+    <string name="phone_data_ready">直接読めます</string>
+    <string name="phone_data_needs_helper">直接読むには先に内蔵ヘルパーを接続</string>
 </resources>

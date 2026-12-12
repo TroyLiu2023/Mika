@@ -87,6 +87,10 @@ object MikaIcons {
     val Doc = stroke(
         "doc", "M14 3 H7 a2 2 0 0 0 -2 2 v14 a2 2 0 0 0 2 2 h10 a2 2 0 0 0 2 -2 V8 z", "M14 3 v5 h5 M9 13 h6 M9 17 h4",
     )
+    /** 数据:叠起的圆柱(手机数据)。 */
+    val Data = stroke(
+        "data", "M5 6 a7 2.8 0 1 0 14 0 a7 2.8 0 1 0 -14 0", "M5 6 v12 a7 2.8 0 0 0 14 0 v-12", "M5 12 a7 2.8 0 0 0 14 0",
+    )
     /** 文件夹:设备目录。 */
     val Folder = stroke(
         "folder",

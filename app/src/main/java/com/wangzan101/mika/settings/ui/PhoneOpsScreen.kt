@@ -66,7 +66,8 @@ fun PhoneOpsScreen(
     // 从上往下:能不能用(状态)→ 能多做什么(手机数据)→ 做事时怎么做(操作时);怎么连上的在内置助手页
     PageScaffold(stringResource(R.string.settings_phone_ops), onBack) {
         val modern = status.sdkInt >= Prerequisites.MIN_SDK
-        GroupLabel(stringResource(R.string.settings_status))
+        // 一组说清 Mika 经什么操作这台手机:无障碍(界面)、内置助手(shell)、手机数据(直接读写)
+        GroupLabel(stringResource(R.string.phone_ops_group_how))
         GroupCard {
             val (a11yText, a11yTone) = StatusCopy.accessibilityValue(status.accessibility)
             ListRow(
@@ -92,6 +93,7 @@ fun PhoneOpsScreen(
                     RowValue(hText, hTone)
                     RowChevron()
                 }
+                PhoneDataRow(helperReady = helper == BuiltinShellStatus.Running, onOpenHelper = onOpenHelper)
             }
             // 系统版本只在有话要说时出现:太旧用不了,或切 App 时可能抢焦点
             val tooOld = !modern
@@ -108,8 +110,6 @@ fun PhoneOpsScreen(
             }
         }
         if (modern) {
-            PhoneDataSection()
-
             onSplashSkip?.let { change ->
                 GroupLabel(stringResource(R.string.phone_ops_group_during))
                 GroupCard {

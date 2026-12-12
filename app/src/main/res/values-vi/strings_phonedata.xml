@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">Dữ liệu điện thoại</string>
-    <string name="phone_data_grant">Cấp tất cả một lần</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">Đã cấp tất cả</string>
-    <string name="phone_data_grant_missing">Chưa cấp: %1$s</string>
-    <string name="phone_data_footer">Khi được cấp quyền, Mika đọc và sửa dữ liệu này trực tiếp; nếu không, Mika vẫn làm qua giao diện của từng ứng dụng.</string>
     <string name="phone_data_access_sms">Tin nhắn</string>
     <string name="phone_data_access_calllog">Nhật ký cuộc gọi</string>
     <string name="phone_data_access_contacts">Danh bạ</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">Cài đặt hệ thống</string>
     <string name="phone_data_access_health">Sức khỏe</string>
     <string name="phone_data_list_separator">", "</string>
+    <string name="phone_ops_group_how">Mika thao tác điện thoại thế nào</string>
+    <string name="phone_data_summary">%1$s và hơn nữa · %2$d loại</string>
+    <string name="phone_data_ready">Đọc trực tiếp được</string>
+    <string name="phone_data_needs_helper">Kết nối trợ lý tích hợp trước để đọc trực tiếp</string>
 </resources>

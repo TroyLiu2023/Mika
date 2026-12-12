@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">手机数据</string>
-    <string name="phone_data_grant">一键全部授权</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">已全部授权</string>
-    <string name="phone_data_grant_missing">没授权：%1$s</string>
-    <string name="phone_data_footer">授权后 Mika 直接读写这些数据；不授权时照样经各 App 的界面去做。</string>
     <string name="phone_data_access_sms">短信</string>
     <string name="phone_data_access_calllog">通话记录</string>
     <string name="phone_data_access_contacts">联系人</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">系统设置</string>
     <string name="phone_data_access_health">健康</string>
     <string name="phone_data_list_separator">"、"</string>
+    <string name="phone_ops_group_how">Mika 怎么操作手机</string>
+    <string name="phone_data_summary">%1$s等 %2$d 项</string>
+    <string name="phone_data_ready">可以直接读</string>
+    <string name="phone_data_needs_helper">先连上内置助手，才能直接读</string>
 </resources>

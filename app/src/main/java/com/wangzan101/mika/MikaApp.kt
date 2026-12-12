@@ -838,6 +838,13 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         t.step("shell manager") { phone.shellManager.start() }
         // 连接一可用就补上默认打开的几项能力
         t.step("phone recovery") { phone.recovery.start() }
+        // 内置助手每次连上,就把手机数据的权限一次补齐;暂停或完全退出时不动
+        scope.launch(Dispatchers.IO) {
+            com.wangzan101.mika.cap.phonedata.PhoneDataAutoGrant.watch(
+                phone.shellControl.status,
+                active = { !flags.quitRequested() && !com.wangzan101.mika.settings.MikaPause.get(this@MikaApp).paused() },
+            ) { phoneData.grantAll() }
+        }
         // 告诉内置助手:Mika 被杀后要不要把它拉起来(胶囊一直显示或有任务在跑时才要;退出期间都不要)
         t.step("restore wish") {
             com.wangzan101.mika.cap.phone.setup.RestoreWishSync(

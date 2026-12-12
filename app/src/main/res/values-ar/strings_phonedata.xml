@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">بيانات الهاتف</string>
-    <string name="phone_data_grant">منح الكل مرة واحدة</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">تم منح الكل</string>
-    <string name="phone_data_grant_missing">لم يُمنح: %1$s</string>
-    <string name="phone_data_footer">بعد المنح يقرأ Mika هذه البيانات ويغيّرها مباشرة؛ ومن دونها يواصل العمل عبر واجهات التطبيقات.</string>
     <string name="phone_data_access_sms">الرسائل القصيرة</string>
     <string name="phone_data_access_calllog">سجل المكالمات</string>
     <string name="phone_data_access_contacts">جهات الاتصال</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">إعدادات النظام</string>
     <string name="phone_data_access_health">الصحة</string>
     <string name="phone_data_list_separator">"، "</string>
+    <string name="phone_ops_group_how">كيف يشغّل Mika هاتفك</string>
+    <string name="phone_data_summary">%1$s وغيرها · %2$d أنواع</string>
+    <string name="phone_data_ready">قراءة مباشرة</string>
+    <string name="phone_data_needs_helper">صِل المساعد المدمج أولًا للقراءة مباشرة</string>
 </resources>

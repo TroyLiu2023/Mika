@@ -110,7 +110,7 @@ class AndroidPhoneData(
         device.mediaSource(id) ?: throw IllegalArgumentException("No media item $id; use an id from phone_data_read kind=media.")
     }
 
-    /** 设置页「一键全部授权」:返回没授上的权限。 */
+    /** 内置助手连上时一次补齐([PhoneDataAutoGrant]):返回没授上的权限。 */
     suspend fun grantAll(): List<String> = withContext(Dispatchers.IO) { shell.ensureAll() }
 
     /** 设置页显示:每组是否已有全部权限。 */

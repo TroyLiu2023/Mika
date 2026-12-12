@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="phone_data_group">Dados do telefone</string>
-    <string name="phone_data_grant">Conceder tudo de uma vez</string>
-    <string name="phone_data_grant_sub">%1$d/%2$d</string>
-    <string name="phone_data_grant_done">Tudo concedido</string>
-    <string name="phone_data_grant_missing">Não concedido: %1$s</string>
-    <string name="phone_data_footer">Com a permissão, o Mika lê e altera esses dados diretamente; sem ela, continua trabalhando pelas telas dos apps.</string>
     <string name="phone_data_access_sms">SMS</string>
     <string name="phone_data_access_calllog">Registro de chamadas</string>
     <string name="phone_data_access_contacts">Contatos</string>
@@ -18,4 +13,8 @@
     <string name="phone_data_access_settings">Configurações do sistema</string>
     <string name="phone_data_access_health">Saúde</string>
     <string name="phone_data_list_separator">", "</string>
+    <string name="phone_ops_group_how">Como o Mika opera seu telefone</string>
+    <string name="phone_data_summary">%1$s e mais · %2$d tipos</string>
+    <string name="phone_data_ready">Leitura direta</string>
+    <string name="phone_data_needs_helper">Conecte antes o assistente integrado para ler direto</string>
 </resources>

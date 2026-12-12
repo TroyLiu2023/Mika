@@ -2,15 +2,15 @@
 <resources>
     <string name="mcp_title">连接电脑</string>
     <string name="mcp_starting">正在开启…</string>
-    <string name="mcp_failed">没能开启:%1$s</string>
+    <string name="mcp_failed">没能开启：%1$s</string>
     <string name="mcp_address">连接地址</string>
     <string name="mcp_no_address">现在没连着 Wi-Fi 或私有网络</string>
     <string name="mcp_address_foot">选择电脑在同一 Wi-Fi 或私有 VPN 中能访问的地址。</string>
     <string name="mcp_token">访问令牌</string>
     <string name="mcp_copy">复制</string>
     <string name="mcp_regenerate">换一个</string>
-    <string name="mcp_regenerate_title">换一个访问令牌?</string>
-    <string name="mcp_regenerate_body">用旧令牌的电脑会连不上,换上新令牌才能接着用。</string>
+    <string name="mcp_regenerate_title">换一个访问令牌？</string>
+    <string name="mcp_regenerate_body">用旧令牌的电脑会连不上，换上新令牌才能接着用。</string>
     <string name="mcp_regenerate_confirm">换</string>
     <string name="mcp_copy_config">复制配置</string>
     <string name="mcp_copied">已复制</string>
@@ -19,8 +19,8 @@
     <string name="mcp_turn_off">关闭</string>
     <string name="mcp_usb_title">经 USB 连接</string>
     <string name="mcp_network_title">经 Wi-Fi 连接</string>
-    <string name="mcp_notif_body_usb">经 USB 连接,端口 %1$d(只在本机监听)</string>
-    <string name="mcp_notif_body_both">端口 %1$d:经 USB,也在 Wi-Fi 和私有网络上</string>
+    <string name="mcp_notif_body_usb">经 USB 连接，端口 %1$d（只在本机监听）</string>
+    <string name="mcp_notif_body_both">端口 %1$d：经 USB，也在 Wi-Fi 和私有网络上</string>
     <string name="mcp_access_off">电脑访问未开启</string>
     <string name="mcp_request_received">已收到电脑请求</string>
     <string name="mcp_waiting">等待电脑连接</string>

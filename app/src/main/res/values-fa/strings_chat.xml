@@ -263,7 +263,7 @@
     <string name="recommendations_save_failed">ذخیره ممکن نشد. دوباره تلاش کنید.</string>
     <string name="recommendations_title">کارهای ذخیره‌شده</string>
     <string name="recommendations_drag">برای تغییر ترتیب بکشید</string>
-    <string name="recommendations_drag_hint">دستگیره را بکشید تا ترتیب نمایش تغییر کند.</string>
+    <string name="recommendations_drag_hint">برای جابه‌جایی، دستگیرهٔ سمت راست را بکشید؛ برای حذف، روی منفیِ سمت چپ بزنید.</string>
     <string name="recommendations_move_up">انتقال به بالا</string>
     <string name="recommendations_move_down">انتقال به پایین</string>
     <string name="recommendations_title_label">عنوان</string>
@@ -348,4 +348,6 @@
     <string name="chat_edited_resend">ارسال دوباره</string>
     <string name="chat_resend_edited_title">ارسال دوباره پیام ویرایش‌شده</string>
     <string name="chat_hide_edits">پنهان کردن ویرایش‌ها</string>
+    <string name="recommendations_home_group">صفحهٔ آغاز گفتگوی تازه</string>
+    <string name="recommendations_edit_list">ویرایش</string>
 </resources>

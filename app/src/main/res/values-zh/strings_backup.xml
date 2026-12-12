@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">备份与数据</string>
-    <string name="backup_warning_title">此备份未加密</string>
+    <string name="backup_warning_title">导出的备份不加密</string>
     <string name="backup_warning_body">里面有你的 API 密钥和登录令牌。别分享，导入后删掉。</string>
     <string name="backup_included_label">包含哪些内容</string>
     <string name="backup_included_body">服务商与密钥、聊天、人格、技能、记忆、工作流、任务运行记录、小应用及其数据和设置。</string>

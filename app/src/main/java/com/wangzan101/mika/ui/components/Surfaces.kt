@@ -272,44 +272,21 @@ fun StateCard(
 }
 
 /**
- * 页面顶部说明横幅:替代浮在页面顶上的大段纯文字。
- * 用柔和的填充底、细描边和左侧主题色图标/竖条收住视觉重心,在深浅色下都干净耐看。
+ * 页面顶部的说明:一行灰字,和页脚说明同一个样子,不另画底色、图标、竖条。
+ * [icon] 留着兼容旧调用,不再画。
  */
 @Composable
 fun PageIntro(
     text: String,
     modifier: Modifier = Modifier,
-    icon: ImageVector? = MikaIcons.Info,
+    @Suppress("UNUSED_PARAMETER") icon: ImageVector? = MikaIcons.Info,
 ) {
-    val c = MikaTheme.colors
-    val shape = if (LocalPlainList.current) PlainCardShape else MikaShapes.Card
-    Row(
-        modifier
-            .fillMaxWidth()
-            .padding(bottom = 12.dp)
-            .clip(shape)
-            .background(c.fill, shape)
-            .border(0.5.dp, c.edge, shape)
-            .padding(horizontal = 14.dp, vertical = 12.dp)
-            .then(if (icon == null) Modifier.height(IntrinsicSize.Min) else Modifier),
-        verticalAlignment = if (icon != null) Alignment.CenterVertically else Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (icon != null) {
-            Box(
-                Modifier.size(26.dp).background(c.accentSoft, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, null, Modifier.size(14.dp), tint = c.accent)
-            }
-        } else {
-            Box(
-                Modifier.padding(vertical = 2.dp).width(3.dp).fillMaxHeight()
-                    .background(c.accent, RoundedCornerShape(50)),
-            )
-        }
-        Text(text, Modifier.weight(1f), style = MikaType.Hint, color = c.ink2)
-    }
+    Text(
+        text,
+        modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 12.dp),
+        style = MikaType.Caption,
+        color = MikaTheme.colors.ink3,
+    )
 }
 
 /**

@@ -296,7 +296,8 @@ private fun TaskMemoriesSection(vm: MemoryViewModel) {
     GroupCard {
         tasks.forEachIndexed { i, t ->
             val subtitle = listOfNotNull(
-                ClockFormat.dateTime(t.createdAt),
+                // 和上面「你在 12 月 12 日说」一样写月日,后面跟钟点
+                java.text.SimpleDateFormat(tr(R.string.date_pattern_md), com.wangzan101.mika.i18n.uiLocale()).format(java.util.Date(t.createdAt)) + " " + ClockFormat.clock(t.createdAt),
                 t.conclusion.takeIf { it.isNotBlank() },
             ).joinToString(" · ")
             ListRow(null, t.goal, subtitle, first = i == 0, onClick = { acting = t })
@@ -339,9 +340,9 @@ internal fun MemoryEntries(
     }
     beforeAdd()
     if (allowAdd) {
-        GroupLabel("")
-        GroupCard {
-            ListRow(MikaIcons.Plus, stringResource(R.string.memory_add), first = true, titleColor = MikaTheme.colors.accent, tone = TileTone.Accent, onClick = { adding = true })
+        // 空组名会留一大段空白,这里只隔一张卡片的距离
+        GroupCard(Modifier.padding(top = 8.dp)) {
+            ListRow(MikaIcons.Plus, stringResource(R.string.memory_add), first = true, titleColor = MikaTheme.colors.ink, tone = TileTone.Accent, onClick = { adding = true })
         }
     }
 
@@ -389,7 +390,7 @@ private fun MemoryRow(r: Row, first: Boolean, onClick: (() -> Unit)?) {
 
 @Composable
 internal fun Link(text: String, onClick: () -> Unit) {
-    Text(text, Modifier.clickable(onClick = onClick).padding(horizontal = 6.dp, vertical = 2.dp), style = MikaType.Hint, fontWeight = FontWeight.Medium, color = MikaTheme.colors.accent)
+    Text(text, Modifier.clickable(onClick = onClick).padding(horizontal = 6.dp, vertical = 2.dp), style = MikaType.Hint, fontWeight = FontWeight.Medium, color = MikaTheme.colors.ink)
 }
 
 /**

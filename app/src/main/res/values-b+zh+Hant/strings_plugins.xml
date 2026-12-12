@@ -25,7 +25,7 @@
         <item quantity="other">%1$d 個技能</item>
     </plurals>
     <plurals name="plugins_count">
-        <item quantity="other">%1$d 個外掛</item>
+        <item quantity="other">%1$d 個</item>
     </plurals>
     <string name="env_vars_title">環境變數</string>
     <string name="env_vars_sub">給外掛腳本用</string>

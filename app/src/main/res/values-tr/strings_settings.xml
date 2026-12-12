@@ -70,7 +70,6 @@
     </plurals>
     <string name="capsule_settings_title">Yüzen kapsül</string>
     <string name="capsule_settings_sub">Diğer uygulamaları kullanırken görev ilerlemesini ekranda görün</string>
-    <string name="capsule_settings_foot">Kapsül, Mika\'nın zaten açık olan erişilebilirlik hizmetiyle çizilir, bu yüzden ekstra izin gerekmez. Bu hizmet kapalıysa veya çizemiyorsa yine de bildirim alırsınız.</string>
     <string name="capsule_settings_background">Bazı telefonlar uygulamaları arka planda kapatır. Kapsül kaybolursa, telefonunuzun sistem ayarlarında Mika\'nın arka planda çalışmasına ve otomatik başlamasına izin verin.</string>
     <string name="capsule_mode_off">Kapalı</string>
     <string name="capsule_mode_tasks">Görevler sırasında</string>
@@ -175,8 +174,6 @@
     <string name="mcp_servers_save_test">Kaydet ve test et</string>
     <string name="mcp_servers_testing">Test ediliyor…</string>
     <string name="mcp_servers_count">%1$d sunucu</string>
-    <string name="mcp_servers_help">Hakkında</string>
-    <string name="mcp_servers_help_text">Varsayılan olarak yalnızca HTTPS; yerel ağ HTTP’si için kutuyu işaretleyin. Belirteçler yalnızca bu telefonda kalır.</string>
     <string name="mcp_servers_delete">Sil</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -325,4 +322,5 @@
         <item quantity="one">%1$d onay bekliyor</item>
         <item quantity="other">%1$d onay bekliyor</item>
     </plurals>
+    <string name="appearance_images_group">Görseller</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">下書きを置き換える</string>
     <string name="recommendations_title">保存したタスク</string>
     <string name="recommendations_drag">ドラッグして順序を変更</string>
-    <string name="recommendations_drag_hint">ハンドルをドラッグして表示順を変更できます。</string>
+    <string name="recommendations_drag_hint">右のハンドルをドラッグして並べ替え、左のマイナスで削除します。</string>
     <string name="recommendations_move_up">上に移動</string>
     <string name="recommendations_move_down">下に移動</string>
     <string name="recommendations_add">タスクを追加</string>
@@ -333,4 +333,6 @@
     <string name="chat_edited_resend">再送信</string>
     <string name="chat_resend_edited_title">編集したメッセージを再送信</string>
     <string name="chat_hide_edits">編集を非表示</string>
+    <string name="recommendations_home_group">新しいチャットのホーム</string>
+    <string name="recommendations_edit_list">編集</string>
 </resources>

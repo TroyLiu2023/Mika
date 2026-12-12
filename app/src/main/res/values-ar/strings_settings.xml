@@ -82,7 +82,6 @@
     </plurals>
     <string name="capsule_settings_title">الكبسولة العائمة</string>
     <string name="capsule_settings_sub">اعرض تقدم المهمة على الشاشة أثناء استخدام تطبيقات أخرى</string>
-    <string name="capsule_settings_foot">تُعرض الكبسولة باستخدام خدمة تسهيل الاستخدام المفعّلة في Mika، لذا لا تحتاج إلى إذن إضافي. ستظل تتلقى الإشعارات إذا كانت الخدمة متوقفة أو تعذّر عليها الرسم.</string>
     <string name="capsule_settings_background">تغلق بعض الهواتف التطبيقات في الخلفية. إذا اختفت الكبسولة، اسمح لـ Mika بالعمل في الخلفية والبدء تلقائيًا من إعدادات النظام في هاتفك.</string>
     <string name="capsule_mode_off">إيقاف</string>
     <string name="capsule_mode_tasks">أثناء المهام</string>
@@ -191,8 +190,6 @@
     <string name="mcp_servers_save_test">حفظ واختبار</string>
     <string name="mcp_servers_testing">جارٍ الاختبار…</string>
     <string name="mcp_servers_count">%1$d خوادم</string>
-    <string name="mcp_servers_help">حول</string>
-    <string name="mcp_servers_help_text">HTTPS فقط افتراضيًا؛ يحتاج HTTP المحلي إلى تحديد الخانة. تبقى الرموز على هذا الهاتف فقط.</string>
     <string name="mcp_servers_delete">حذف</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -373,4 +370,5 @@
         <item quantity="many">%1$d للمراجعة</item>
         <item quantity="other">%1$d للمراجعة</item>
     </plurals>
+    <string name="appearance_images_group">الصور</string>
 </resources>

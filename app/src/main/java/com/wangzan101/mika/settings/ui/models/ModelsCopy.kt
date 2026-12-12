@@ -365,12 +365,15 @@ object ModelsCopy {
     val IMAGE_LABEL: String get() = "${tr(R.string.role_image)} · ${tr(R.string.role_image_what)}"
     val IMAGE_ICON: ImageVector get() = MikaIcons.Photo
 
-    fun imageLine(ui: ModelSetupUi): RoleLine = RoleLine(tr(R.string.role_image), tr(R.string.role_image_what), unset = true)
+    /** 图片、视频模型一行右边的值:用的模型名;没选「未设置」;选了没开「已关闭」。 */
+    fun mediaModelValue(model: String?, enabled: Boolean): String = when {
+        model.isNullOrBlank() -> UNSET
+        !enabled -> tr(R.string.state_turned_off)
+        else -> model
+    }
 
     /** 「视频模型」:生成短视频,同样不在 [ModelRole] 里。 */
     val VIDEO_ICON: ImageVector get() = MikaIcons.Camera
-
-    fun videoLine(): RoleLine = RoleLine(tr(R.string.role_video), tr(R.string.role_video_what), unset = true)
 
     fun roleIcon(role: ModelRole): ImageVector = when (role) {
         ModelRole.Main -> MikaIcons.Spark

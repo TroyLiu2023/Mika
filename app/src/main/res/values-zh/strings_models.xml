@@ -310,7 +310,6 @@
     <string name="tool_video_save">保存视频</string>
     <string name="tool_share_video">分享视频到 App</string>
     <string name="role_video">视频模型</string>
-    <string name="role_video_what">让 Mika 生成短视频</string>
     <string name="video_hint">Mika 可以按你的描述、用你自己配置的视频模型生成短视频。描述会发给你选的服务商，每段视频由该服务商计费。</string>
     <string name="video_enable">允许 Mika 生成视频</string>
     <string name="video_enable_note">默认关闭。每次生成都会由服务商计费</string>
@@ -338,4 +337,8 @@
     <string name="provider_url_invalid">请填写有效的 http:// 或 https:// 地址</string>
     <string name="provider_url_duplicate">已存在使用这个地址的服务商</string>
     <string name="provider_url_save_failed">接口地址没存下来，请重试</string>
+    <string name="models_group_generate">生成</string>
+    <string name="models_group_more">更多</string>
+    <string name="models_decision">决策模型</string>
+    <string name="models_fallbacks">备用模型</string>
 </resources>

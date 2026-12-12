@@ -13,11 +13,11 @@
     <string name="web_search_api_key_required">Ключ API (обязательно)</string>
     <string name="web_search_missing_key">Для работы %1$s нужен ключ API.</string>
     <string name="web_search_get_key">Получить ключ API</string>
-    <string name="web_search_privacy">Ключ хранится на этом телефоне в зашифрованном виде. Результаты поиска считаются ненадёжным содержимым.</string>
     <string name="web_search_api_key">Ключ API (необязательно)</string>
     <string name="web_search_invalid_endpoint">Введите URL HTTP или HTTPS без параметров запроса.</string>
     <string name="web_search_action">Искать в интернете</string>
     <string name="web_search_google_unavailable_provider">Привязка к Google Search недоступна для %1$s. Требуется основная модель Gemini.</string>
     <string name="web_search_google_unavailable_none">Для привязки к Google Search требуется основная модель Gemini в разделе «Настройки › Модель».</string>
     <string name="web_search_google_unavailable_value">Недоступно</string>
+    <string name="web_search_google_needs_gemini">Доступно, если основная модель — Gemini</string>
 </resources>

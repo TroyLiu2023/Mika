@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika روشن است</string>
     <string name="pause_resumed">Mika دوباره روشن شد.</string>
     <string name="pause_a11y_restoring">در حال روشن کردن دوبارهٔ سرویس دسترس‌پذیری Mika…</string>
-    <string name="pause_a11y_label">سرویس دسترس‌پذیری</string>
     <string name="pause_wireless_label">اشکال‌زدایی بی‌سیم</string>
-    <string name="pause_helper_label">برنامهٔ کمکی گوشی</string>
     <string name="pause_helper_running">در حال اجرا</string>
     <string name="pause_helper_paused">متوقف شده</string>
     <string name="pause_helper_not_running">در حال اجرا نیست</string>

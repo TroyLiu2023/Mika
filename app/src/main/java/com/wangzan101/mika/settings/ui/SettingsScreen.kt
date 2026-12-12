@@ -690,7 +690,7 @@ internal fun SettingsContent(
             }
             // 网页搜索和模型一样是选一家服务、填密钥,也是 Mika 的一项能力:放在模型下面,一眼看到开没开
             webSearch?.let { config ->
-                ListRow(MikaIcons.Globe, stringResource(R.string.web_search_title), onClick = onOpenWebSearch) {
+                ListRow(MikaIcons.Search, stringResource(R.string.web_search_title), onClick = onOpenWebSearch) {
                     RowValue(WebSearchCopy.value(config)); RowChevron()
                 }
             }
@@ -704,7 +704,7 @@ internal fun SettingsContent(
                 PhoneOpsPill(status)
                 RowChevron()
             }
-            ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
+            ListRow(MikaIcons.Apps, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
             ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) {
                 RowValue(stringResource(if (readNotices) R.string.state_on else R.string.state_off)); RowChevron()
             }
@@ -742,8 +742,8 @@ internal fun SettingsContent(
         GroupLabel(stringResource(R.string.settings_preferences))
         GroupCard {
             ListRow(MikaIcons.Moon, stringResource(R.string.settings_during_work), first = true, onClick = onOpenDuringWork) { RowChevron() }
-            ListRow(MikaIcons.Message, CapsuleSettingsCopy.TITLE, onClick = onOpenCapsule) {
-                RowValue(CapsuleSettingsCopy.label(capsuleMode))
+            ListRow(MikaIcons.Ring, CapsuleSettingsCopy.TITLE, onClick = onOpenCapsule) {
+                RowValue(if (capsuleMode == CapsuleMode.Off) stringResource(R.string.state_turned_off) else CapsuleSettingsCopy.label(capsuleMode))
                 RowChevron()
             }
             ListRow(MikaIcons.Globe, stringResource(R.string.settings_language_appearance), onClick = onOpenLanguage) {
@@ -753,7 +753,7 @@ internal fun SettingsContent(
             // 人格和语言、外观是一类:定 Mika 怎么表现的全局取值。行尾是现在在用的,主界面上没有别的地方显示它
             onOpenPersonas?.let { open ->
                 val personas = (LocalContext.current.applicationContext as? com.wangzan101.mika.MikaApp)?.personas
-                ListRow(MikaIcons.Chats, stringResource(R.string.persona_title), onClick = open) {
+                ListRow(MikaIcons.Person, stringResource(R.string.persona_title), onClick = open) {
                     if (personas != null) RowValue(personaSummaryValue(personas))
                     RowChevron()
                 }
@@ -775,7 +775,7 @@ internal fun SettingsContent(
                 }
             }
             onOpenBackup?.let {
-                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
+                ListRow(MikaIcons.Data, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
             }
             ListRow(
                 MikaIcons.Archive,
@@ -804,7 +804,7 @@ internal fun SettingsContent(
 
         GroupLabel(stringResource(R.string.settings_system))
         GroupCard {
-            ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
+            ListRow(MikaIcons.More, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
             // 暂停是少用的总闸,放在高级和关于之间
             onOpenPause?.let {
                 ListRow(MikaIcons.Pause, stringResource(R.string.pause_title), onClick = it) {
@@ -855,7 +855,7 @@ fun AdvancedSettingsContent(
                 var first = true
                 fun take(): Boolean = first.also { first = false }
                 pluginsCount?.let {
-                    ListRow(MikaIcons.Spark, stringResource(R.string.plugins_title), first = take(), onClick = onOpenPlugins) {
+                    ListRow(MikaIcons.Cube, stringResource(R.string.plugins_title), first = take(), onClick = onOpenPlugins) {
                         RowValue(trPlural(R.plurals.plugins_count, it)); RowChevron()
                     }
                 }
@@ -876,12 +876,12 @@ fun AdvancedSettingsContent(
             var first = true
             fun take(): Boolean = first.also { first = false }
             proxy?.let {
-                ListRow(MikaIcons.Link, NetProxyCopy.TITLE, proxyNote, first = take(), onClick = onOpenProxy) {
+                ListRow(MikaIcons.Cloud, NetProxyCopy.TITLE, proxyNote, first = take(), onClick = onOpenProxy) {
                     RowValue(NetProxyCopy.value(it)); RowChevron()
                 }
             }
             if (showSelfCheck) {
-                ListRow(MikaIcons.Bug, stringResource(R.string.selfcheck_title), first = take(), onClick = onOpenSelfCheck) { RowChevron() }
+                ListRow(MikaIcons.ListChecks, stringResource(R.string.selfcheck_title), first = take(), onClick = onOpenSelfCheck) { RowChevron() }
             }
             if (showDeveloper) {
                 ListRow(MikaIcons.Code, stringResource(R.string.settings_developer), first = take(), onClick = onOpenDeveloper) { RowChevron() }
@@ -908,15 +908,14 @@ private fun sandboxValue(s: SandboxStatus): String = when (s) {
 }
 
 /**
- * 页面顶上的总状态:一切正常是「一切就绪」;否则变成第一个问题的提示,带修复按钮。
+ * 页面顶上的总状态:有问题时显示第一个问题的提示,带修复按钮;一切正常时不显示。
  * 焦点提醒改不了,只在手机操作页的「系统版本」一行里提示,不占这里。
  */
 @Composable
 private fun StatusSummary(check: Prerequisites.Check, onProblem: (Problem) -> Unit) {
     val problem = check.problems.firstOrNull { it != Problem.FocusMayLeak }
-    if (problem == null) {
-        StateCard(MikaIcons.Check, stringResource(R.string.all_ready), tone = TileTone.Ok, modifier = Modifier.testTag("settings-status"))
-    } else {
+    // 一切正常时不占位置:那张卡点不了,只是多一行字;有事要处理时才出现。
+    if (problem != null) {
         val copy = StatusCopy.banner(problem)
         StateCard(
             MikaIcons.Exclaim, copy.title, copy.detail,

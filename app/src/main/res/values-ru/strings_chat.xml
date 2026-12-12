@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">Заменить черновик</string>
     <string name="recommendations_title">Сохранённые задачи</string>
     <string name="recommendations_drag">Перетащите для изменения порядка</string>
-    <string name="recommendations_drag_hint">Перетащите значок, чтобы изменить порядок отображения.</string>
+    <string name="recommendations_drag_hint">Перетащите ручку справа, чтобы изменить порядок; нажмите минус слева, чтобы удалить.</string>
     <string name="recommendations_move_up">Переместить вверх</string>
     <string name="recommendations_move_down">Переместить вниз</string>
     <string name="recommendations_add">Добавить задачу</string>
@@ -378,4 +378,6 @@
     <string name="chat_edited_resend">Отправить заново</string>
     <string name="chat_resend_edited_title">Отправить изменённое сообщение</string>
     <string name="chat_hide_edits">Скрыть изменения</string>
+    <string name="recommendations_home_group">Начало нового чата</string>
+    <string name="recommendations_edit_list">Изменить</string>
 </resources>

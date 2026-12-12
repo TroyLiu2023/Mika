@@ -118,11 +118,11 @@ fun DetailNote(summary: String, detail: String, modifier: Modifier = Modifier) {
                 DirectionalIcon(
                     MikaIcons.Chevron, null,
                     Modifier.size(MikaSize.SmallIcon).rotate(chevronAngle),
-                    tint = MikaTheme.colors.accent,
+                    tint = MikaTheme.colors.ink2,
                 )
                 Text(
                     tr(R.string.details), Modifier.padding(start = 2.dp),
-                    style = MikaType.Hint.copy(fontWeight = FontWeight.SemiBold), color = MikaTheme.colors.accent,
+                    style = MikaType.Hint.copy(fontWeight = FontWeight.SemiBold), color = MikaTheme.colors.ink2,
                 )
             }
             AnimatedVisibility(
@@ -241,7 +241,7 @@ fun FoldRow(
                         ValueTone.Ok -> if (LocalPlainList.current) c.ink3 else c.ok
                         ValueTone.Warn -> c.warn
                         ValueTone.Bad -> c.bad
-                        ValueTone.Link -> c.accent
+                        ValueTone.Link -> c.ink
                     }
                     Text(
                         trailingText,
@@ -282,13 +282,13 @@ private fun FoldExpandPill(expanded: Boolean, reduceMotion: Boolean) {
     }
 }
 
-/** 图标块的底色和图形色。默认中性;只有状态才上色。 */
+/** 图标块的底色和图形色。默认中性;只有状态才上色。[Accent] 是「添加」这类动作行,也用黑白,不用强调色。 */
 enum class TileTone {
     Neutral, Accent, Ok, Warn, Bad;
 
     fun colors(c: MikaColors): Pair<Color, Color> = when (this) {
         Neutral -> c.neutralSoft to c.ink
-        Accent -> c.accentSoft to c.accent
+        Accent -> c.neutralSoft to c.ink
         Ok -> c.okSoft to c.ok
         Warn -> c.warnSoft to c.warn
         Bad -> c.badSoft to c.bad
@@ -433,7 +433,7 @@ fun RowScope.RowValue(text: String, tone: ValueTone = ValueTone.Plain, modifier:
             ValueTone.Ok -> if (LocalPlainList.current) c.ink3 else c.ok
             ValueTone.Warn -> c.warn
             ValueTone.Bad -> c.bad
-            ValueTone.Link -> c.accent
+            ValueTone.Link -> c.ink
         },
         maxLines = 1,
         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,

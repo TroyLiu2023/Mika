@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">초안 바꾸기</string>
     <string name="recommendations_title">저장한 작업</string>
     <string name="recommendations_drag">드래그하여 순서 변경</string>
-    <string name="recommendations_drag_hint">손잡이를 드래그하여 표시 순서를 바꾸세요.</string>
+    <string name="recommendations_drag_hint">오른쪽 손잡이를 끌어 순서를 바꾸고, 왼쪽 빼기 버튼으로 삭제합니다.</string>
     <string name="recommendations_move_up">위로 이동</string>
     <string name="recommendations_move_down">아래로 이동</string>
     <string name="recommendations_add">작업 추가</string>
@@ -333,4 +333,6 @@
     <string name="chat_edited_resend">다시 보내기</string>
     <string name="chat_resend_edited_title">수정한 메시지 다시 보내기</string>
     <string name="chat_hide_edits">수정 내역 숨기기</string>
+    <string name="recommendations_home_group">새 대화 첫 화면</string>
+    <string name="recommendations_edit_list">편집</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">Reemplazar borrador</string>
     <string name="recommendations_title">Tareas guardadas</string>
     <string name="recommendations_drag">Arrastra para cambiar el orden</string>
-    <string name="recommendations_drag_hint">Arrastra el control para cambiar el orden.</string>
+    <string name="recommendations_drag_hint">Arrastra el asa de la derecha para reordenar; toca el menos de la izquierda para eliminar.</string>
     <string name="recommendations_move_up">Subir</string>
     <string name="recommendations_move_down">Bajar</string>
     <string name="recommendations_add">Añadir tarea</string>
@@ -363,4 +363,6 @@
     <string name="chat_edited_resend">Reenviar</string>
     <string name="chat_resend_edited_title">Reenviar mensaje editado</string>
     <string name="chat_hide_edits">Ocultar ediciones</string>
+    <string name="recommendations_home_group">Inicio de chat nuevo</string>
+    <string name="recommendations_edit_list">Editar</string>
 </resources>

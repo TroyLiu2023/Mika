@@ -101,7 +101,7 @@ internal val MiniShape = MikaShapes.Tile
 internal val InitialSmall = MikaType.Caption.copy(fontWeight = FontWeight.Bold)
 
 /**
- * 网站的方块:有存下的网站图标就画在白底上;没有时是按主机名定的底色加名字的第一个字。
+ * 网站的方块:有存下的网站图标就画在白底上;没有时是灰底上名字的第一个字。
  * 图标文件在后台读,读过的留在进程里的小缓存里(按文件和保存时间)。
  */
 @Composable
@@ -113,8 +113,9 @@ fun SiteTile(face: SiteFace, size: Dp, shape: Shape, initialStyle: TextStyle) {
             Image(icon, null, Modifier.size(size * 0.62f))
         }
     } else {
-        Box(Modifier.size(size).background(Color(face.color), shape), contentAlignment = Alignment.Center) {
-            Text(face.initial, style = initialStyle, color = Color.White, maxLines = 1)
+        // 没有图标时是灰底灰字的首字,不按主机名上彩色
+        Box(Modifier.size(size).background(c.fill, shape), contentAlignment = Alignment.Center) {
+            Text(face.initial, style = initialStyle, color = c.ink2, maxLines = 1)
         }
     }
 }

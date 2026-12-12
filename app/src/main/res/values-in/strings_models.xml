@@ -307,7 +307,6 @@
     <string name="tool_video_save">Simpan video</string>
     <string name="tool_share_video">Bagikan video ke aplikasi</string>
     <string name="role_video">Model video</string>
-    <string name="role_video_what">Mengizinkan Mika membuat video pendek</string>
     <string name="video_hint">Mika dapat membuat video pendek dari prompt dengan model video Anda sendiri. Prompt dikirim ke layanan yang Anda pilih, dan setiap video ditagih oleh layanan tersebut.</string>
     <string name="video_enable">Izinkan Mika membuat video</string>
     <string name="video_enable_note">Nonaktif secara default. Setiap pembuatan ditagih oleh layanan</string>
@@ -335,4 +334,8 @@
     <string name="provider_url_invalid">Masukkan URL http:// atau https:// yang valid</string>
     <string name="provider_url_duplicate">Penyedia dengan alamat ini sudah ada</string>
     <string name="provider_url_save_failed">Tidak dapat menyimpan URL; coba lagi</string>
+    <string name="models_group_generate">Pembuatan</string>
+    <string name="models_group_more">Lainnya</string>
+    <string name="models_decision">Model keputusan</string>
+    <string name="models_fallbacks">Model cadangan</string>
 </resources>

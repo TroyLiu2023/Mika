@@ -464,7 +464,7 @@ internal fun FileLibraryScreen(
                     stringResource(R.string.file_library_load_failed), onRetry = { revision++ },
                     retryLabel = stringResource(R.string.file_library_retry),
                 )
-                rows.isEmpty() -> EmptyNote(stringResource(R.string.file_library_empty))
+                rows.isEmpty() -> EmptyNote(stringResource(if (allRows.isEmpty()) R.string.file_library_none else R.string.file_library_empty))
                 else -> {
                     val groups = rows.groupBy { row ->
                         row.at?.let { Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate() }

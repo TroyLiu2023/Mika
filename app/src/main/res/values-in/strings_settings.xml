@@ -67,7 +67,6 @@
     </plurals>
     <string name="capsule_settings_title">Kapsul mengambang</string>
     <string name="capsule_settings_sub">Lihat kemajuan tugas di layar saat memakai aplikasi lain</string>
-    <string name="capsule_settings_foot">Kapsul digambar memakai layanan aksesibilitas Mika yang sudah aktif, jadi tidak perlu izin tambahan. Jika layanan itu nonaktif atau tidak bisa menggambar, Anda tetap mendapat notifikasi.</string>
     <string name="capsule_settings_background">Beberapa ponsel menutup aplikasi di latar belakang. Jika kapsul menghilang, izinkan Mika berjalan di latar belakang dan mulai otomatis di setelan sistem ponsel Anda.</string>
     <string name="capsule_mode_off">Nonaktif</string>
     <string name="capsule_mode_tasks">Saat ada tugas</string>
@@ -171,8 +170,6 @@
     <string name="mcp_servers_save_test">Simpan dan uji</string>
     <string name="mcp_servers_testing">Menguji…</string>
     <string name="mcp_servers_count">%1$d server</string>
-    <string name="mcp_servers_help">Tentang</string>
-    <string name="mcp_servers_help_text">Hanya HTTPS secara bawaan; HTTP lokal perlu dicentang. Token hanya disimpan di ponsel ini.</string>
     <string name="mcp_servers_delete">Hapus</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -313,4 +310,5 @@
     <plurals name="settings_skills_pending">
         <item quantity="other">%1$d perlu ditinjau</item>
     </plurals>
+    <string name="appearance_images_group">Gambar</string>
 </resources>

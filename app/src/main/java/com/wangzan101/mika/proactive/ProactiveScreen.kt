@@ -290,7 +290,7 @@ fun ProactiveScreen(onBack: () -> Unit) {
             Text(
                 stringResource(R.string.proactive_details),
                 Modifier.clickable { detailsOpen = true }.padding(top = 4.dp).testTag("proactive-details"),
-                style = MikaType.Hint.copy(fontWeight = FontWeight.SemiBold), color = MikaTheme.colors.accent,
+                style = MikaType.Hint.copy(fontWeight = FontWeight.SemiBold), color = MikaTheme.colors.ink,
             )
         }
     }

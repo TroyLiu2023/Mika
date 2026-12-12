@@ -181,7 +181,7 @@ class PhoneSetupCopyTest {
         val gone = BuiltinShellStatus.Failed(BuiltinShellFailure.RootUnavailable)
         assertTrue(PhoneSetupCopy.statusLine(gone).contains("找不到 su"))
         assertFalse(PhoneSetupCopy.canReconnect(gone))
-        assertEquals("手机助手没在运行,正在用 root 启动…", PhoneSetupCopy.statusLine(BuiltinShellStatus.Connecting, rootStart = true))
+        assertEquals("手机助手没在运行，正在用 root 启动…", PhoneSetupCopy.statusLine(BuiltinShellStatus.Connecting, rootStart = true))
         assertEquals(PhoneSetupCopy.statusLine(BuiltinShellStatus.Connecting), PhoneSetupCopy.statusLine(BuiltinShellStatus.Connecting, rootStart = false))
         // 经 root 起的不靠 Wi-Fi:USB 调试关着也不提醒断 Wi-Fi 会停
         assertEquals(PhoneSetupCopy.statusLine(BuiltinShellStatus.Running), PhoneSetupCopy.statusLine(BuiltinShellStatus.Running, usbDebugging = false, rootStart = true))

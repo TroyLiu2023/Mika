@@ -81,7 +81,6 @@
     </plurals>
     <string name="capsule_settings_title">کپسول شناور</string>
     <string name="capsule_settings_sub">هنگام استفاده از برنامه‌های دیگر، پیشرفت کار را روی صفحه ببینید</string>
-    <string name="capsule_settings_foot">کپسول با سرویس دسترس‌پذیری فعال میکا نمایش داده می‌شود و به مجوز اضافی نیاز ندارد. اگر سرویس خاموش باشد یا نتواند کپسول را نمایش دهد، همچنان اعلان دریافت می‌کنید.</string>
     <string name="capsule_settings_background">بعضی گوشی‌ها برنامه‌ها را در پس‌زمینه می‌بندند. اگر کپسول ناپدید شد، در تنظیمات سیستم اجازهٔ اجرا در پس‌زمینه و شروع خودکار را به میکا بدهید.</string>
     <string name="capsule_mode_off">خاموش</string>
     <string name="capsule_mode_tasks">هنگام انجام کار</string>
@@ -186,8 +185,6 @@
     <string name="mcp_servers_save_test">ذخیره و آزمون</string>
     <string name="mcp_servers_testing">در حال آزمون…</string>
     <string name="mcp_servers_count">%1$d سرور</string>
-    <string name="mcp_servers_help">درباره</string>
-    <string name="mcp_servers_help_text">به‌طور پیش‌فرض فقط HTTPS؛ HTTP محلی نیاز به تیک دارد. توکن‌ها فقط روی همین گوشی می‌مانند.</string>
     <string name="mcp_servers_delete">حذف</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -336,4 +333,5 @@
         <item quantity="one">%1$d در انتظار بررسی</item>
         <item quantity="other">%1$d در انتظار بررسی</item>
     </plurals>
+    <string name="appearance_images_group">تصویرها</string>
 </resources>

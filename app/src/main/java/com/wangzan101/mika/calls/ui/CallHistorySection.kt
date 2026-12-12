@@ -173,7 +173,7 @@ internal fun CallHistorySection(
                 ListRow(
                     MikaIcons.Refresh,
                     stringResource(R.string.calls_reset_history_filters),
-                    titleColor = MikaTheme.colors.accent,
+                    titleColor = MikaTheme.colors.ink,
                     tone = TileTone.Accent,
                     onClick = { query = ""; filter = HistoryFilter.ALL; showAll = false; expanded = null },
                     modifier = Modifier.testTag("call-history-reset-filters"),

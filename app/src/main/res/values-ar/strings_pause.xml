@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika قيد التشغيل</string>
     <string name="pause_resumed">عاد Mika إلى العمل.</string>
     <string name="pause_a11y_restoring">جارٍ إعادة تشغيل خدمة إمكانية الوصول في Mika…</string>
-    <string name="pause_a11y_label">خدمة تسهيل الاستخدام</string>
     <string name="pause_wireless_label">تصحيح الأخطاء اللاسلكي</string>
-    <string name="pause_helper_label">أداة مساعدة الهاتف</string>
     <string name="pause_helper_running">قيد التشغيل</string>
     <string name="pause_helper_paused">متوقف مؤقتًا</string>
     <string name="pause_helper_not_running">غير مُشغَّل</string>

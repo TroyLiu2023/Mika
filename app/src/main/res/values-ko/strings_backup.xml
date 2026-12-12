@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">백업 및 데이터</string>
-    <string name="backup_warning_title">이 백업은 암호화되지 않았습니다</string>
+    <string name="backup_warning_title">내보낸 백업은 암호화되지 않습니다</string>
     <string name="backup_warning_body">API 키와 로그인 토큰이 들어 있어요. 공유하지 말고 가져온 뒤 삭제하세요.</string>
     <string name="backup_included_label">포함되는 항목</string>
     <string name="backup_included_body">제공자 및 키, 채팅, 페르소나, 스킬, 메모리, 워크플로, 작업 실행 기록, 미니 앱과 그 데이터, 설정.</string>

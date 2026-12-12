@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">Panggilan telepon AI</string>
+    <string name="calls_title">Panggilan AI</string>
     <string name="calls_action_failed">Tindakan pada panggilan gagal. Periksa kesiapan lalu coba lagi.</string>
     <string name="calls_ai_active">AI sedang menangani panggilan</string>
     <string name="calls_answer_pending">Jawab otomatis masih tertunda</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">Sertakan semua nomor panggilan masuk</string>
     <string name="calls_all_note">Termasuk nomor di luar daftar dan penelepon tanpa nomor yang ditampilkan</string>
     <string name="calls_allowlist">Nomor masuk yang boleh dijawab otomatis</string>
-    <string name="calls_privacy_note">Audio panggilan hanya dikirim ke layanan suara yang dipilih selama AI menangani panggilan. Rekaman audio tidak disimpan kecuali Anda mengaktifkan perekaman di setelan panggilan. Transkrip disimpan secara terenkripsi di ponsel ini; Anda dapat mengambil alih kapan saja.</string>
+    <string name="calls_privacy_note">Audio panggilan hanya dikirim ke layanan suara saat AI menangani panggilan. Tidak ada rekaman secara default.</string>
     <string name="calls_history_empty">Belum ada riwayat panggilan AI</string>
     <string name="calls_collapse">Ciutkan</string>
     <string name="calls_transcript">Tampilkan transkrip</string>

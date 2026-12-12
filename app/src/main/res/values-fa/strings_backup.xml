@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">پشتیبان‌گیری و داده‌ها</string>
-    <string name="backup_warning_title">این نسخه پشتیبان رمزگذاری نشده است</string>
+    <string name="backup_warning_title">پشتیبان‌های خروجی رمزگذاری نمی‌شوند</string>
     <string name="backup_warning_body">کلیدهای API و توکن‌های ورود شما در آن است. آن را به اشتراک نگذارید و پس از وارد کردن حذفش کنید.</string>
     <string name="backup_included_label">موارد شامل‌شده</string>
     <string name="backup_included_body">ارائه‌دهنده‌ها و کلیدها، گفتگوها، شخصیت‌ها، مهارت‌ها، حافظه، گردش‌کارها، اجراهای وظیفه، مینی‌اپ‌ها و داده‌هایشان و تنظیمات.</string>

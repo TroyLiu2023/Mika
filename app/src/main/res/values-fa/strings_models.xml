@@ -311,7 +311,6 @@
     <string name="tool_video_save">ذخیره ویدیو</string>
     <string name="tool_share_video">اشتراک ویدیو با برنامه</string>
     <string name="role_video">مدل ویدیو</string>
-    <string name="role_video_what">به Mika اجازه می‌دهد ویدیوهای کوتاه بسازد</string>
     <string name="video_hint">Mika می‌تواند با مدل ویدیویی که خودتان تنظیم می‌کنید از یک توضیح، ویدیوی کوتاه بسازد. توضیح‌ها به سرویسی که انتخاب می‌کنید فرستاده می‌شود و هزینه هر ویدیو توسط همان سرویس محاسبه می‌شود.</string>
     <string name="video_enable">اجازه دادن به Mika برای ساخت ویدیو</string>
     <string name="video_enable_note">به‌طور پیش‌فرض خاموش است. هزینه هر ساخت توسط سرویس محاسبه می‌شود</string>
@@ -339,4 +338,8 @@
     <string name="provider_url_invalid">یک نشانی معتبر http:// یا https:// وارد کنید</string>
     <string name="provider_url_duplicate">ارائه‌دهنده‌ای با این نشانی از قبل وجود دارد</string>
     <string name="provider_url_save_failed">نشانی ذخیره نشد؛ دوباره تلاش کنید</string>
+    <string name="models_group_generate">تولید</string>
+    <string name="models_group_more">بیشتر</string>
+    <string name="models_decision">مدل تصمیم</string>
+    <string name="models_fallbacks">مدل‌های پشتیبان</string>
 </resources>

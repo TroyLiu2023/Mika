@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika はオンです</string>
     <string name="pause_resumed">Mika を再開しました。</string>
     <string name="pause_a11y_restoring">Mika のユーザー補助をオンに戻しています…</string>
-    <string name="pause_a11y_label">ユーザー補助</string>
     <string name="pause_wireless_label">無線デバッグ</string>
-    <string name="pause_helper_label">スマホのヘルパー</string>
     <string name="pause_helper_running">実行中</string>
     <string name="pause_helper_paused">一時停止中</string>
     <string name="pause_helper_not_running">停止中</string>

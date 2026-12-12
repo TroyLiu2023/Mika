@@ -309,7 +309,6 @@
     <string name="tool_video_save">動画を保存</string>
     <string name="tool_share_video">動画をアプリに共有</string>
     <string name="role_video">動画モデル</string>
-    <string name="role_video_what">Mika が短い動画を生成できるようにする</string>
     <string name="video_hint">Mika は、あなたが設定した動画モデルでプロンプトから短い動画を生成できます。プロンプトは選んだサービスに送信され、動画ごとにそのサービスで課金されます。</string>
     <string name="video_enable">Mika に動画生成を許可する</string>
     <string name="video_enable_note">既定ではオフです。生成のたびにサービスで課金されます</string>
@@ -337,4 +336,8 @@
     <string name="provider_url_invalid">有効な http:// または https:// URL を入力してください</string>
     <string name="provider_url_duplicate">このアドレスのプロバイダーはすでに存在します</string>
     <string name="provider_url_save_failed">URL を保存できませんでした。もう一度お試しください</string>
+    <string name="models_group_generate">生成</string>
+    <string name="models_group_more">その他</string>
+    <string name="models_decision">判断モデル</string>
+    <string name="models_fallbacks">予備モデル</string>
 </resources>

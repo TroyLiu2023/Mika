@@ -255,10 +255,10 @@ fun RecentsExclusionRow(excluded: Boolean, onSet: (Boolean) -> Boolean, first: B
 }
 
 private fun iconOf(c: RecoveryCapability): ImageVector = when (c) {
-    RecoveryCapability.Accessibility -> MikaIcons.Hand
+    RecoveryCapability.Accessibility -> MikaIcons.Refresh
     RecoveryCapability.BatteryWhitelist -> MikaIcons.Sun
-    RecoveryCapability.RestoreAfterReboot -> MikaIcons.Wrench
-    RecoveryCapability.AutoWirelessDebugging -> MikaIcons.Refresh
+    RecoveryCapability.RestoreAfterReboot -> MikaIcons.Power
+    RecoveryCapability.AutoWirelessDebugging -> MikaIcons.Wifi
 }
 
 private fun focusKeyOf(c: RecoveryCapability): String = when (c) {

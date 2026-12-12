@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_auto_off_short">끔</string>
     <string name="calls_auto_standby_short">대기 중</string>
     <string name="calls_rule_delay">응답 지연</string>
     <string name="calls_seconds_value">%1$d초</string>

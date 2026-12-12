@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_auto_off_short">Desactivado</string>
     <string name="calls_auto_standby_short">En espera</string>
     <string name="calls_rule_delay">Responder tras</string>
     <string name="calls_seconds_value">%1$d s</string>

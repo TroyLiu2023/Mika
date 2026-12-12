@@ -1,10 +1,6 @@
 package com.wangzan101.mika.proactive.ui
 
-import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -35,9 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -50,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.wangzan101.mika.R
 import com.wangzan101.mika.proactive.LazyPage
 import com.wangzan101.mika.proactive.card
+import com.wangzan101.mika.ui.components.AppIcon
 import com.wangzan101.mika.ui.components.FooterNote
 import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.SearchField
@@ -57,8 +49,6 @@ import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaSize
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * 读取通知 › 读哪些 App:上面搜索,下面「在读」「其他 App」两组,每行 App 图标、名字和圆圈勾选。
@@ -193,32 +183,4 @@ private fun CheckCircle(on: Boolean) {
     } else {
         Box(Modifier.size(24.dp).border(1.8.dp, c.ink3.copy(alpha = 0.5f), CircleShape))
     }
-}
-
-/** App 自己的图标;后台读,读出来之前留一块浅灰占位。同一进程里读过的不再读。 */
-@Composable
-private fun AppIcon(pkg: String) {
-    val pm = LocalContext.current.packageManager
-    val px = with(LocalDensity.current) { 30.dp.roundToPx() }
-    val bitmap by produceState(AppIcons.cached(pkg), pkg) {
-        if (value == null) value = withContext(Dispatchers.IO) { AppIcons.load(pm, pkg, px) }
-    }
-    val shape = RoundedCornerShape(8.dp)
-    val b = bitmap
-    if (b != null) Image(b, null, Modifier.size(30.dp))
-    else Box(Modifier.size(30.dp).background(MikaTheme.colors.fill, shape))
-}
-
-private object AppIcons {
-    private val cache = java.util.concurrent.ConcurrentHashMap<String, ImageBitmap>()
-
-    fun cached(pkg: String): ImageBitmap? = cache[pkg]
-
-    fun load(pm: PackageManager, pkg: String, px: Int): ImageBitmap? = cache[pkg] ?: runCatching {
-        val d = pm.getApplicationIcon(pkg)
-        val bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
-        d.setBounds(0, 0, px, px)
-        d.draw(Canvas(bmp))
-        bmp.asImageBitmap()
-    }.getOrNull()?.also { cache[pkg] = it }
 }

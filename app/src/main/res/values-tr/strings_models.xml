@@ -307,7 +307,6 @@
     <string name="models_groups">Model grupları</string>
     <string name="model_not_chat_capable">Mika bu modeli sohbet için kullanamaz. Aşağıda yine de yalnızca ses olarak işaretleyebilirsiniz.</string>
     <string name="role_video">Video modeli</string>
-    <string name="role_video_what">Mika’nın kısa videolar oluşturmasını sağlar</string>
     <string name="tool_share_video">Videoyu uygulamayla paylaş</string>
     <string name="tool_video_frames">Videoya bak</string>
     <string name="tool_video_generate">Video oluştur</string>
@@ -339,4 +338,8 @@
     <string name="provider_url_invalid">Geçerli bir http:// veya https:// URL\'si girin</string>
     <string name="provider_url_duplicate">Bu adrese sahip bir sağlayıcı zaten var</string>
     <string name="provider_url_save_failed">URL kaydedilemedi; tekrar deneyin</string>
+    <string name="models_group_generate">Üretim</string>
+    <string name="models_group_more">Daha fazla</string>
+    <string name="models_decision">Karar modeli</string>
+    <string name="models_fallbacks">Yedek modeller</string>
 </resources>

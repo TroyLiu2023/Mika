@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_auto_off_short">オフ</string>
     <string name="calls_auto_standby_short">待機中</string>
     <string name="calls_rule_delay">応答まで</string>
     <string name="calls_seconds_value">%1$d 秒</string>

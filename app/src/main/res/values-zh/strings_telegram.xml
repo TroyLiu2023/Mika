@@ -7,7 +7,7 @@
     <string name="telegram_status_paused">已暂停</string>
     <string name="telegram_status_failed">连接异常</string>
     <string name="telegram_status_rebind">需重新配对</string>
-    <string name="telegram_status_disconnected">未配对</string>
+    <string name="telegram_status_disconnected">未连接</string>
 
     <string name="telegram_state_connected">Telegram 机器人运行中</string>
     <string name="telegram_state_connecting">正在连接 Telegram…</string>

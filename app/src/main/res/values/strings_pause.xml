@@ -8,9 +8,7 @@
     <string name="pause_active_title">Mika is on</string>
     <string name="pause_resumed">Mika is back on.</string>
     <string name="pause_a11y_restoring">Turning Mika’s accessibility service back on…</string>
-    <string name="pause_a11y_label">Accessibility service</string>
     <string name="pause_wireless_label">Wireless debugging</string>
-    <string name="pause_helper_label">Phone helper</string>
     <string name="pause_helper_running">Running</string>
     <string name="pause_helper_paused">Paused</string>
     <string name="pause_helper_not_running">Not running</string>

@@ -170,7 +170,7 @@ fun AboutScreen(
                 buildAnnotatedString {
                     val (before, after) = stringResource(R.string.about_released_under).split("%1\$s").let { it[0] to it.getOrElse(1) { "" } }
                     append(before)
-                    withStyle(SpanStyle(color = c.accent)) { append(AboutCopy.LICENSE_LINK) }
+                    withStyle(SpanStyle(color = c.ink)) { append(AboutCopy.LICENSE_LINK) }
                     append(after)
                 },
                 Modifier.clip(RoundedCornerShape(MikaRadius.BubbleTail)).clickable(onClick = onOpenLicense).padding(horizontal = 6.dp, vertical = 2.dp)

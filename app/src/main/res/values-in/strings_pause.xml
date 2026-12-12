@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika aktif</string>
     <string name="pause_resumed">Mika aktif kembali.</string>
     <string name="pause_a11y_restoring">Mengaktifkan kembali layanan aksesibilitas Mika…</string>
-    <string name="pause_a11y_label">Layanan aksesibilitas</string>
     <string name="pause_wireless_label">Proses debug nirkabel</string>
-    <string name="pause_helper_label">Pembantu ponsel</string>
     <string name="pause_helper_running">Berjalan</string>
     <string name="pause_helper_paused">Dijeda</string>
     <string name="pause_helper_not_running">Tidak berjalan</string>

@@ -324,7 +324,6 @@
     <string name="tool_video_save">Сохранить видео</string>
     <string name="tool_share_video">Поделиться видео в приложении</string>
     <string name="role_video">Видеомодель</string>
-    <string name="role_video_what">Разрешает Mika создавать короткие видео</string>
     <string name="video_hint">Mika может создавать короткие видео по описанию с помощью вашей видеомодели. Описания отправляются в выбранный вами сервис, и каждый ролик тарифицируется этим сервисом.</string>
     <string name="video_enable">Разрешить Mika создавать видео</string>
     <string name="video_enable_note">По умолчанию выключено. Каждая генерация тарифицируется сервисом</string>
@@ -352,4 +351,8 @@
     <string name="provider_url_invalid">Введите корректный URL http:// или https://</string>
     <string name="provider_url_duplicate">Провайдер с этим адресом уже существует</string>
     <string name="provider_url_save_failed">Не удалось сохранить URL; попробуйте снова</string>
+    <string name="models_group_generate">Генерация</string>
+    <string name="models_group_more">Ещё</string>
+    <string name="models_decision">Модель решений</string>
+    <string name="models_fallbacks">Резервные модели</string>
 </resources>

@@ -67,7 +67,6 @@
     </plurals>
     <string name="capsule_settings_title">フローティングカプセル</string>
     <string name="capsule_settings_sub">ほかのアプリを使っている間も、画面上でタスクの進行状況を確認できます</string>
-    <string name="capsule_settings_foot">カプセルは、すでにオンになっている Mika のユーザー補助サービスで表示するので、追加の権限は不要です。そのサービスがオフの場合や、表示できない場合でも、通知は届きます。</string>
     <string name="capsule_settings_background">スマホによっては、バックグラウンドのアプリが終了されます。カプセルが消える場合は、スマホのシステム設定で、Mika のバックグラウンド実行と自動起動を許可してください。</string>
     <string name="capsule_mode_off">オフ</string>
     <string name="capsule_mode_tasks">タスク中</string>
@@ -171,8 +170,6 @@
     <string name="mcp_servers_save_test">保存してテスト</string>
     <string name="mcp_servers_testing">テスト中…</string>
     <string name="mcp_servers_count">%1$d 台</string>
-    <string name="mcp_servers_help">この機能について</string>
-    <string name="mcp_servers_help_text">既定では HTTPS のみ。ローカル・LAN の HTTP はチェックが必要です。トークンはこの端末にだけ保存されます。</string>
     <string name="mcp_servers_delete">削除</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -313,4 +310,5 @@
     <plurals name="settings_skills_pending">
         <item quantity="other">確認待ち %1$d 件</item>
     </plurals>
+    <string name="appearance_images_group">画像</string>
 </resources>

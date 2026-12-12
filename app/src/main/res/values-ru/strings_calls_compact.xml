@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_auto_off_short">Выкл.</string>
     <string name="calls_auto_standby_short">Ожидание</string>
     <string name="calls_rule_delay">Ответить через</string>
     <string name="calls_seconds_value">%1$d с</string>

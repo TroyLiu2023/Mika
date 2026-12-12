@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika açık</string>
     <string name="pause_resumed">Mika yeniden açık.</string>
     <string name="pause_a11y_restoring">Mika’nın erişilebilirlik hizmeti yeniden açılıyor…</string>
-    <string name="pause_a11y_label">Erişilebilirlik hizmeti</string>
     <string name="pause_wireless_label">Kablosuz hata ayıklama</string>
-    <string name="pause_helper_label">Telefon yardımcısı</string>
     <string name="pause_helper_running">Çalışıyor</string>
     <string name="pause_helper_paused">Duraklatıldı</string>
     <string name="pause_helper_not_running">Çalışmıyor</string>

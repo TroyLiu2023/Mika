@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">استبدال المسودة</string>
     <string name="recommendations_title">المهام المحفوظة</string>
     <string name="recommendations_drag">اسحب لتغيير الترتيب</string>
-    <string name="recommendations_drag_hint">اسحب المقبض لتغيير ترتيب العرض.</string>
+    <string name="recommendations_drag_hint">اسحب المقبض على اليمين لإعادة الترتيب، واضغط علامة الطرح على اليسار للحذف.</string>
     <string name="recommendations_move_up">نقل لأعلى</string>
     <string name="recommendations_move_down">نقل لأسفل</string>
     <string name="recommendations_add">إضافة مهمة</string>
@@ -408,4 +408,6 @@
     <string name="chat_edited_resend">إعادة الإرسال</string>
     <string name="chat_resend_edited_title">إعادة إرسال الرسالة المعدّلة</string>
     <string name="chat_hide_edits">إخفاء التعديلات</string>
+    <string name="recommendations_home_group">بداية المحادثة الجديدة</string>
+    <string name="recommendations_edit_list">تعديل</string>
 </resources>

@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika가 켜져 있음</string>
     <string name="pause_resumed">Mika가 다시 켜졌어요.</string>
     <string name="pause_a11y_restoring">Mika의 접근성 서비스를 다시 켜는 중…</string>
-    <string name="pause_a11y_label">접근성 서비스</string>
     <string name="pause_wireless_label">무선 디버깅</string>
-    <string name="pause_helper_label">휴대전화 도우미</string>
     <string name="pause_helper_running">실행 중</string>
     <string name="pause_helper_paused">일시 중지됨</string>
     <string name="pause_helper_not_running">실행 안 됨</string>

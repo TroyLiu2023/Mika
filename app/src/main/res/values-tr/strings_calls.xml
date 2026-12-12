@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">Yapay zeka telefon aramaları</string>
+    <string name="calls_title">AI aramaları</string>
     <string name="calls_action_failed">Arama eylemi başarısız oldu. Hazır olup olmadığını kontrol edip tekrar deneyin.</string>
     <string name="calls_ai_active">Aramayı yapay zeka yürütüyor</string>
     <string name="calls_answer_pending">Otomatik yanıt bekleniyor</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">Tüm gelen numaraları dahil et</string>
     <string name="calls_all_note">Liste dışındaki numaraları ve bilinmeyen arayanları içerir</string>
     <string name="calls_allowlist">İzin verilen gelen numaralar</string>
-    <string name="calls_privacy_note">Arama sesi yalnızca yapay zeka yürütmesi sırasında seçilen ses hizmetine gönderilir. Arama ayarlarında kaydı açmadığınız sürece ses kaydı saklanmaz. Deşifreler bu telefonda şifrelenir; istediğiniz an Bizzat konuş\'u kullanın.</string>
+    <string name="calls_privacy_note">Arama sesi yalnızca yapay zekâ aramayı yürütürken ses hizmetine gider. Varsayılan olarak kayıt yapılmaz.</string>
     <string name="calls_history_empty">Henüz yapay zeka arama kaydı yok</string>
     <string name="calls_collapse">Daralt</string>
     <string name="calls_transcript">Deşifreyi göster</string>

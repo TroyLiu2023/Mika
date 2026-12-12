@@ -307,7 +307,6 @@
     <string name="tool_video_save">동영상 저장</string>
     <string name="tool_share_video">동영상을 앱으로 공유</string>
     <string name="role_video">동영상 모델</string>
-    <string name="role_video_what">Mika가 짧은 동영상을 생성하도록 허용</string>
     <string name="video_hint">Mika는 직접 설정한 동영상 모델로 프롬프트에서 짧은 동영상을 생성할 수 있습니다. 프롬프트는 선택한 서비스로 전송되며, 동영상마다 해당 서비스에서 과금됩니다.</string>
     <string name="video_enable">Mika의 동영상 생성 허용</string>
     <string name="video_enable_note">기본적으로 꺼져 있습니다. 생성할 때마다 서비스에서 과금됩니다</string>
@@ -335,4 +334,8 @@
     <string name="provider_url_invalid">유효한 http:// 또는 https:// URL을 입력하세요</string>
     <string name="provider_url_duplicate">이 주소를 사용하는 공급자가 이미 있습니다</string>
     <string name="provider_url_save_failed">URL을 저장하지 못했습니다. 다시 시도하세요</string>
+    <string name="models_group_generate">생성</string>
+    <string name="models_group_more">더 보기</string>
+    <string name="models_decision">결정 모델</string>
+    <string name="models_fallbacks">예비 모델</string>
 </resources>

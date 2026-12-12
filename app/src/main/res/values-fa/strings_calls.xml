@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">تماس‌های تلفنی هوش مصنوعی</string>
+    <string name="calls_title">تماس هوش مصنوعی</string>
     <string name="calls_action_failed">اقدام تماس ناموفق بود. آمادگی را بررسی و دوباره تلاش کنید.</string>
     <string name="calls_ai_active">هوش مصنوعی در حال مدیریت تماس است</string>
     <string name="calls_answer_pending">پاسخ خودکار در انتظار است</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">شامل همه شماره‌های ورودی</string>
     <string name="calls_all_note">شامل شماره‌های خارج از فهرست و تماس‌گیرندگان ناشناس</string>
     <string name="calls_allowlist">شماره‌های ورودی مجاز</string>
-    <string name="calls_privacy_note">صدای تماس فقط هنگام مدیریت هوش مصنوعی به سرویس صوتی انتخاب‌شده ارسال می‌شود. ضبط صدا ذخیره نمی‌شود مگر اینکه ضبط را در تنظیمات تماس روشن کنید. متن‌های گفتگو به‌صورت رمزنگاری‌شده روی این گوشی نگهداری می‌شوند؛ هر زمان می‌توانید از صحبت شخصی استفاده کنید.</string>
+    <string name="calls_privacy_note">صدای تماس فقط وقتی هوش مصنوعی تماس را پیش می‌برد به سرویس صوتی فرستاده می‌شود. به‌طور پیش‌فرض چیزی ضبط نمی‌شود.</string>
     <string name="calls_history_empty">هنوز سابقه تماس هوش مصنوعی وجود ندارد</string>
     <string name="calls_collapse">جمع کردن</string>
     <string name="calls_transcript">نمایش متن گفتگو</string>

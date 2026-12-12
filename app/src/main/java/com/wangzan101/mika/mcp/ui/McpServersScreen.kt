@@ -26,7 +26,6 @@ import com.wangzan101.mika.settings.McpServerStore
 import com.wangzan101.mika.ui.NavSlide
 import com.wangzan101.mika.ui.components.ButtonKind
 import com.wangzan101.mika.ui.components.ButtonSize
-import com.wangzan101.mika.ui.components.FooterNote
 import com.wangzan101.mika.ui.components.GroupCard
 import com.wangzan101.mika.ui.components.GroupLabel
 import com.wangzan101.mika.ui.components.ListRow
@@ -210,7 +209,6 @@ private fun McpServerList(
                 )
             }
         }
-        FooterNote(stringResource(R.string.mcp_servers_help_text))
     }
 }
 

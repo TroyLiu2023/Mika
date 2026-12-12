@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">Thay bản nháp</string>
     <string name="recommendations_title">Tác vụ đã lưu</string>
     <string name="recommendations_drag">Kéo để sắp xếp lại</string>
-    <string name="recommendations_drag_hint">Kéo tay cầm để thay đổi thứ tự.</string>
+    <string name="recommendations_drag_hint">Kéo tay nắm bên phải để đổi thứ tự; chạm dấu trừ bên trái để xoá.</string>
     <string name="recommendations_move_up">Di chuyển lên</string>
     <string name="recommendations_move_down">Di chuyển xuống</string>
     <string name="recommendations_add">Thêm tác vụ</string>
@@ -331,4 +331,6 @@
     <string name="chat_edited_resend">Gửi lại</string>
     <string name="chat_resend_edited_title">Gửi lại tin nhắn đã sửa</string>
     <string name="chat_hide_edits">Ẩn chỉnh sửa</string>
+    <string name="recommendations_home_group">Trang đầu cuộc trò chuyện mới</string>
+    <string name="recommendations_edit_list">Sửa</string>
 </resources>

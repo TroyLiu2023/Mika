@@ -13,11 +13,11 @@
     <string name="web_search_api_key_required">Clave de API (obligatoria)</string>
     <string name="web_search_missing_key">%1$s necesita una clave de API para funcionar.</string>
     <string name="web_search_get_key">Obtener una clave de API</string>
-    <string name="web_search_privacy">La clave se guarda cifrada en este teléfono. Los resultados se tratan como contenido no confiable.</string>
     <string name="web_search_api_key">Clave de API (opcional)</string>
     <string name="web_search_invalid_endpoint">Introduce una URL HTTP o HTTPS sin parámetros de consulta.</string>
     <string name="web_search_action">Buscar en la web</string>
     <string name="web_search_google_unavailable_provider">La fundamentación con Google Search no está disponible en %1$s. Requiere un modelo principal de Gemini.</string>
     <string name="web_search_google_unavailable_none">La fundamentación con Google Search requiere un modelo principal de Gemini en Ajustes › Modelo.</string>
     <string name="web_search_google_unavailable_value">No disponible</string>
+    <string name="web_search_google_needs_gemini">Disponible cuando el modelo principal sea Gemini</string>
 </resources>

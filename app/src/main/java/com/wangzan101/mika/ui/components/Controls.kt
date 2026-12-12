@@ -209,10 +209,11 @@ fun MikaButton(
     val shape = size.shape
     val interactionSource = remember { MutableInteractionSource() }
     val (targetBg, targetFg) = when (kind) {
-        ButtonKind.Primary -> c.accent to c.onAccent
-        ButtonKind.Secondary -> c.surface to c.accent
+        // 按钮一律黑白:主按钮黑底白字(深色模式反过来),强调色只留给对话里的发送、选中和进度
+        ButtonKind.Primary -> c.ink to c.surface
+        ButtonKind.Secondary -> c.surface to c.ink
         ButtonKind.Tonal -> c.fill to c.ink
-        ButtonKind.Text -> Color.Transparent to c.accent
+        ButtonKind.Text -> Color.Transparent to c.ink
     }
     val bg by animateColorAsState(targetBg, MikaMotion.switch(reduce), label = "btn-bg")
     val fg by animateColorAsState(targetFg, MikaMotion.switch(reduce), label = "btn-fg")

@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika 執行中</string>
     <string name="pause_resumed">Mika 已恢復。</string>
     <string name="pause_a11y_restoring">正在重新開啟 Mika 的無障礙…</string>
-    <string name="pause_a11y_label">無障礙</string>
     <string name="pause_wireless_label">無線偵錯</string>
-    <string name="pause_helper_label">手機助手</string>
     <string name="pause_helper_running">執行中</string>
     <string name="pause_helper_paused">已暫停</string>
     <string name="pause_helper_not_running">未執行</string>

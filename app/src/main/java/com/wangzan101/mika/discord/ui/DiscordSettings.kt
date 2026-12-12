@@ -266,7 +266,7 @@ fun DiscordSettingsScreen(
                         Text(
                             "!pair ${session.code}",
                             style = MikaType.Title.copy(fontFamily = FontFamily.Monospace),
-                            color = c.accent,
+                            color = c.ink,
                         )
                     }
                     Hairline(start = 16.dp)

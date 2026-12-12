@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">Yedekleme ve veriler</string>
-    <string name="backup_warning_title">Bu yedek şifrelenmemiş</string>
+    <string name="backup_warning_title">Dışa aktarılan yedekler şifrelenmez</string>
     <string name="backup_warning_body">API anahtarlarınızı ve oturum token\'larınızı içerir. Paylaşmayın, içe aktardıktan sonra silin.</string>
     <string name="backup_included_label">Neler dahil</string>
     <string name="backup_included_body">Sağlayıcılar ve anahtarlar, sohbetler, kişilikler, beceriler, bellek, iş akışları, görev çalıştırmaları, mini uygulamalar ve verileri ve ayarlar.</string>

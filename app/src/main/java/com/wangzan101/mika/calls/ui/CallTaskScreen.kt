@@ -279,7 +279,7 @@ internal fun CallTaskScreen(
     val showExtras = extrasOpen || anyExtra
     GroupCard {
         ListRow(if (showExtras) MikaIcons.ListChecks else MikaIcons.Plus,
-            stringResource(R.string.calls_task_more), first = true, titleColor = MikaTheme.colors.accent,
+            stringResource(R.string.calls_task_more), first = true, titleColor = MikaTheme.colors.ink,
             onClick = { if (!anyExtra) extrasOpen = !extrasOpen }.takeIf { !anyExtra },
             modifier = Modifier.testTag("call-task-more")) {
             if (filledExtras > 0) RowValue("$filledExtras/3")

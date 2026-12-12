@@ -2,7 +2,7 @@
 <resources>
     <!-- Backup & data (Settings > Backup & data). English-only initial strings with translatable="false" pending localization. -->
     <string name="backup_title">Backup &amp; data</string>
-    <string name="backup_warning_title">This backup is not encrypted</string>
+    <string name="backup_warning_title">Exported backups aren’t encrypted</string>
     <string name="backup_warning_body">It contains your API keys and sign-in tokens. Don’t share it, and delete it after importing.</string>
     <string name="backup_included_label">What is included</string>
     <string name="backup_included_body">Providers and keys, chats, personas, skills, memory, workflows, task runs, mini apps and their data, and settings.</string>

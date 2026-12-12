@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">Backup e dados</string>
-    <string name="backup_warning_title">Este backup não é criptografado</string>
+    <string name="backup_warning_title">Os backups exportados não são criptografados</string>
     <string name="backup_warning_body">Contém suas chaves de API e tokens de login. Não compartilhe e apague depois de importar.</string>
     <string name="backup_included_label">O que está incluído</string>
     <string name="backup_included_body">Provedores e chaves, conversas, personas, habilidades, memória, fluxos de trabalho, execuções de tarefas, miniapps e seus dados e configurações.</string>

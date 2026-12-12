@@ -319,7 +319,6 @@
     <string name="tool_video_save">Guardar vídeo</string>
     <string name="tool_share_video">Compartir vídeo con una app</string>
     <string name="role_video">Modelo de vídeo</string>
-    <string name="role_video_what">Permite que Mika genere vídeos cortos</string>
     <string name="video_hint">Mika puede generar vídeos cortos a partir de una descripción con tu propio modelo de vídeo. Las descripciones se envían al servicio que elijas y cada vídeo se factura en ese servicio.</string>
     <string name="video_enable">Permitir que Mika genere vídeos</string>
     <string name="video_enable_note">Desactivado de forma predeterminada. El servicio factura cada generación</string>
@@ -347,4 +346,8 @@
     <string name="provider_url_invalid">Introduce una URL http:// o https:// válida</string>
     <string name="provider_url_duplicate">Ya existe un proveedor con esta dirección</string>
     <string name="provider_url_save_failed">No se pudo guardar la URL; inténtalo de nuevo</string>
+    <string name="models_group_generate">Generación</string>
+    <string name="models_group_more">Más</string>
+    <string name="models_decision">Modelo de decisión</string>
+    <string name="models_fallbacks">Modelos de respaldo</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">AI 接打电话</string>
+    <string name="calls_title">AI 电话</string>
     <string name="calls_action_failed">操作未完成，请检查就绪状态后重试</string>
     <string name="calls_ai_active">AI 正在通话</string>
     <string name="calls_answer_pending">即将自动接听</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">接听所有来电</string>
     <string name="calls_all_note">包含名单外号码及隐藏号码</string>
     <string name="calls_allowlist">允许自动接听的号码</string>
-    <string name="calls_privacy_note">仅在 AI 接管期间向所选语音服务发送通话音频，默认不保存录音，可在电话设置里开启。文字记录加密保存在本机，可随时人工接管。</string>
+    <string name="calls_privacy_note">通话音频只在 AI 接听时发给语音服务，默认不录音。</string>
     <string name="calls_history_empty">暂无 AI 通话记录</string>
     <string name="calls_collapse">收起</string>
     <string name="calls_transcript">展开文字记录</string>

@@ -34,7 +34,6 @@ import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.PageScaffold
 import com.wangzan101.mika.ui.components.RowChevron
 import com.wangzan101.mika.ui.components.StateCard
-import com.wangzan101.mika.ui.components.TileTone
 import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
@@ -165,7 +164,6 @@ fun BackupScreen(onBack: () -> Unit) {
             MikaIcons.Shield,
             stringResource(R.string.backup_warning_title),
             stringResource(R.string.backup_warning_body),
-            TileTone.Warn,
         )
 
         GroupCard {
@@ -174,7 +172,7 @@ fun BackupScreen(onBack: () -> Unit) {
 
         GroupCard {
             ListRow(
-                MikaIcons.Download, stringResource(R.string.backup_export),
+                MikaIcons.Share, stringResource(R.string.backup_export),
                 first = true, onClick = {
                     if (!busy) {
                         val name = "mika-backup-${BuildConfig.VERSION_NAME}-${LocalDate.now()}.zip"
@@ -183,7 +181,7 @@ fun BackupScreen(onBack: () -> Unit) {
                 },
             ) { }
             ListRow(
-                MikaIcons.Archive, stringResource(R.string.backup_import),
+                MikaIcons.Download, stringResource(R.string.backup_import),
                 onClick = { if (!busy) importLauncher.launch(arrayOf("application/zip")) },
             ) { }
         }

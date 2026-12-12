@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">Звонки с ИИ</string>
+    <string name="calls_title">ИИ-звонки</string>
     <string name="calls_action_failed">Не удалось выполнить действие со звонком. Проверьте готовность и повторите попытку.</string>
     <string name="calls_ai_active">ИИ ведёт разговор</string>
     <string name="calls_answer_pending">Ожидается автоматический ответ</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">Включать все входящие номера</string>
     <string name="calls_all_note">В том числе номера вне списка и скрытые номера</string>
     <string name="calls_allowlist">Номера, разрешённые для автоответа</string>
-    <string name="calls_privacy_note">Звук разговора отправляется в выбранный голосовой сервис, только пока звонок ведёт ИИ. Аудиозаписи не сохраняются, пока вы не включите запись в настройках звонков. Расшифровки хранятся на этом телефоне в зашифрованном виде. Перехватить разговор можно в любой момент.</string>
+    <string name="calls_privacy_note">Звук звонка отправляется в голосовой сервис, только пока ИИ ведёт разговор. По умолчанию ничего не записывается.</string>
     <string name="calls_history_empty">В истории пока нет звонков с ИИ</string>
     <string name="calls_collapse">Свернуть</string>
     <string name="calls_transcript">Показать расшифровку</string>

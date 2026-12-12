@@ -119,7 +119,7 @@ fun WebSearchScreen(initial: WebSearchConfig, onSave: (WebSearchConfig) -> Unit,
     val context = androidx.compose.ui.platform.LocalContext.current
     PageScaffold(stringResource(R.string.web_search_title), onBack) {
         GroupCard {
-            ListRow(MikaIcons.Globe, stringResource(R.string.web_search_title), stringResource(R.string.web_search_sub), first = true) {
+            ListRow(MikaIcons.Search, stringResource(R.string.web_search_title), stringResource(R.string.web_search_sub), first = true) {
                 MikaSwitch(
                     enabled,
                     { next ->
@@ -137,18 +137,21 @@ fun WebSearchScreen(initial: WebSearchConfig, onSave: (WebSearchConfig) -> Unit,
         if (!enabled) return@PageScaffold
         GroupLabel(stringResource(R.string.web_search_provider))
         GroupCard(Modifier.testTag("web-search-provider")) {
-            WebSearchProvider.entries.forEachIndexed { i, p ->
-                val usable = p != WebSearchProvider.Google || grounding.available
+            // 用不了的(主模型不是 Gemini 时的 Google)排到最后,说明写怎样才能用
+            fun usable(p: WebSearchProvider) = p != WebSearchProvider.Google || grounding.available
+            WebSearchProvider.entries.sortedBy { !usable(it) }.forEachIndexed { i, p ->
+                val usable = usable(p)
                 RadioRow(
                     WebSearchCopy.name(p), p == provider, { provider = p },
-                    subtitle = WebSearchCopy.note(p), first = i == 0, enabled = usable,
+                    subtitle = if (usable) WebSearchCopy.note(p) else stringResource(R.string.web_search_google_needs_gemini),
+                    first = i == 0, enabled = usable,
                     modifier = Modifier.testTag("web-search-provider-${p.wire}"),
                 )
             }
         }
         if (provider.needsEndpoint || provider.takesKey) {
             GroupLabel(WebSearchCopy.name(provider))
-            GroupCard(note = if (provider.takesKey) stringResource(R.string.web_search_privacy) else null) {
+            GroupCard {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                     if (provider.needsEndpoint) {
                         val error = problem == WebSearchProvider.Problem.Endpoint && entry.endpoint.isNotBlank()

@@ -7,9 +7,7 @@
     <string name="pause_active_title">O Mika está ativo</string>
     <string name="pause_resumed">O Mika está ativo de novo.</string>
     <string name="pause_a11y_restoring">Reativando o serviço de acessibilidade do Mika…</string>
-    <string name="pause_a11y_label">Serviço de acessibilidade</string>
     <string name="pause_wireless_label">Depuração sem fio</string>
-    <string name="pause_helper_label">Assistente do celular</string>
     <string name="pause_helper_running">Em execução</string>
     <string name="pause_helper_paused">Pausado</string>
     <string name="pause_helper_not_running">Parado</string>

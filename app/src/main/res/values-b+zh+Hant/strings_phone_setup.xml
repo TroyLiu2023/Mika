@@ -16,7 +16,7 @@
     <string name="calls_step_go">去設定</string>
     <string name="calls_step_change">改</string>
     <string name="calls_checklist_title">準備清單</string>
-    <string name="calls_checklist_lead">AI 接打電話要的東西都在這一頁，按順序做完就能用。</string>
+    <string name="calls_checklist_lead">AI 電話要的東西都在這一頁，按順序做完就能用。</string>
     <string name="calls_checklist_left">還差 %1$d 步</string>
     <string name="calls_checklist_done">全部完成</string>
     <string name="calls_settings_title">電話設定</string>

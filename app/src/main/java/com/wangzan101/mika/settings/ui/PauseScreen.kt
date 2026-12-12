@@ -185,13 +185,13 @@ fun PauseScreen(onBack: () -> Unit, onFix: (Fix) -> Unit, onQuit: (() -> Unit)? 
         GroupLabel(stringResource(R.string.pause_used_label))
         GroupCard {
             ListRow(
-                MikaIcons.Shield, stringResource(R.string.pause_a11y_label), null, first = true,
+                MikaIcons.Hand, stringResource(R.string.settings_a11y), null, first = true,
             ) { RowValue(a11yText, a11yTone) }
             ListRow(
                 MikaIcons.Wrench, stringResource(R.string.pause_wireless_label), null,
             ) { RowValue(wirelessText, if (state.paused && state.wirelessDebugging) ValueTone.Bad else ValueTone.Plain) }
             ListRow(
-                MikaIcons.Phone, stringResource(R.string.pause_helper_label), null,
+                MikaIcons.Link, stringResource(R.string.selfcheck_check_helper), null,
             ) { RowValue(helperText, helperTone) }
         }
     }

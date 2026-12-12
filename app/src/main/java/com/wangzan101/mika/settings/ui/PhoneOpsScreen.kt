@@ -134,7 +134,7 @@ fun PhoneOpsScreen(
                 GroupCard {
                     val label = stringResource(R.string.settings_splash_skip)
                     ListRow(
-                        MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub), first = true,
+                        MikaIcons.TouchControl, label, stringResource(R.string.settings_splash_skip_sub), first = true,
                         onClick = { change(!splashSkip) },
                         modifier = Modifier.focusHighlightTarget(SettingsFocusKey.SPLASH_SKIP),
                     ) {

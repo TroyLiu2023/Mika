@@ -72,7 +72,7 @@ fun MiniAppsPage(onBack: () -> Unit, onNew: () -> Unit) {
         extraActions = listOf(
             // 文件管理器给 .mikaapp 的类型五花八门（zip、octet-stream、空），所以不按类型筛
             MiniAppsAction(stringResource(R.string.miniapp_import), MikaIcons.Download, "miniapps-import") { pick.launch("*/*") },
-            MiniAppsAction(stringResource(R.string.miniapp_directory), MikaIcons.Globe, "miniapps-directory") { market = true },
+            MiniAppsAction(stringResource(R.string.miniapp_directory), MikaIcons.Lines, "miniapps-directory") { market = true },
         ),
     )
 }

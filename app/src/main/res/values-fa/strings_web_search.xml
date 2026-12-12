@@ -13,11 +13,11 @@
     <string name="web_search_api_key_required">کلید API (الزامی)</string>
     <string name="web_search_missing_key">%1$s برای کار کردن به کلید API نیاز دارد.</string>
     <string name="web_search_get_key">دریافت کلید API</string>
-    <string name="web_search_privacy">کلید به‌صورت رمزگذاری‌شده در این گوشی ذخیره می‌شود. نتایج جست‌وجو غیرقابل اعتماد در نظر گرفته می‌شوند.</string>
     <string name="web_search_api_key">کلید API (اختیاری)</string>
     <string name="web_search_invalid_endpoint">یک نشانی HTTP یا HTTPS بدون پارامترهای پرس‌وجو وارد کنید.</string>
     <string name="web_search_action">جست‌وجو در وب</string>
     <string name="web_search_google_unavailable_provider">اتصال به Google Search در %1$s در دسترس نیست. به مدل اصلی Gemini نیاز دارد.</string>
     <string name="web_search_google_unavailable_none">اتصال به Google Search به یک مدل اصلی Gemini در تنظیمات › مدل نیاز دارد.</string>
     <string name="web_search_google_unavailable_value">در دسترس نیست</string>
+    <string name="web_search_google_needs_gemini">وقتی مدل اصلی Gemini باشد در دسترس است</string>
 </resources>

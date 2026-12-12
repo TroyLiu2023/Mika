@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_title">AI phone calls</string>
+    <string name="calls_title">AI calls</string>
     <string name="calls_action_failed">The call action failed. Check readiness and retry.</string>
     <string name="calls_ai_active">AI is handling the call</string>
     <string name="calls_answer_pending">Automatic answer is pending</string>
@@ -17,7 +17,7 @@
     <string name="calls_all_incoming">Include all incoming numbers</string>
     <string name="calls_all_note">Includes numbers outside the list and unknown callers</string>
     <string name="calls_allowlist">Allowed incoming numbers</string>
-    <string name="calls_privacy_note">Call audio is sent to the selected voice service only during AI handling. Audio is not recorded unless you turn on call recording in Call settings. Transcripts stay encrypted on this phone; use Take over at any time.</string>
+    <string name="calls_privacy_note">Call audio goes to the voice service only while the AI is handling the call. Nothing is recorded by default.</string>
     <string name="calls_history_empty">No AI call records yet</string>
     <string name="calls_collapse">Collapse</string>
     <string name="calls_transcript">Show transcript</string>

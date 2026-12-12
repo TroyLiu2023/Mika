@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">Taslağı değiştir</string>
     <string name="recommendations_title">Kayıtlı görevler</string>
     <string name="recommendations_drag">Sıralamak için sürükleyin</string>
-    <string name="recommendations_drag_hint">Sırayı değiştirmek için tutamacı sürükleyin.</string>
+    <string name="recommendations_drag_hint">Sıralamak için sağdaki tutamacı sürükleyin; silmek için soldaki eksiye dokunun.</string>
     <string name="recommendations_move_up">Yukarı taşı</string>
     <string name="recommendations_move_down">Aşağı taşı</string>
     <string name="recommendations_add">Görev ekle</string>
@@ -348,4 +348,6 @@
     <string name="chat_edited_resend">Yeniden gönder</string>
     <string name="chat_resend_edited_title">Düzenlenen mesajı yeniden gönder</string>
     <string name="chat_hide_edits">Düzenlemeleri gizle</string>
+    <string name="recommendations_home_group">Yeni sohbet ana sayfası</string>
+    <string name="recommendations_edit_list">Düzenle</string>
 </resources>

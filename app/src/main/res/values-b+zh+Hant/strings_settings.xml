@@ -34,7 +34,7 @@
     <string name="settings_status">狀態</string>
     <string name="settings_a11y">無障礙服務</string>
     <string name="settings_system_version">系統版本</string>
-    <string name="settings_android_focus">Android %1$s · Android 12、13 上背景操作可能影響主螢幕焦點,建議 Android 14+</string>
+    <string name="settings_android_focus">Android %1$s · Android 12、13 上背景操作可能影響主螢幕焦點，建議 Android 14+</string>
     <string name="settings_android">Android %1$s</string>
     <string name="settings_notif_master">通知總開關</string>
     <string name="settings_allowed">已允許</string>
@@ -67,7 +67,6 @@
     </plurals>
     <string name="capsule_settings_title">浮動膠囊</string>
     <string name="capsule_settings_sub">用別的 App 時，在螢幕上看任務進展</string>
-    <string name="capsule_settings_foot">膠囊借用 Mika 已開著的無障礙服務畫在螢幕上，不用另外授權；無障礙服務沒開或畫不出來時，照舊用通知提醒你。</string>
     <string name="capsule_settings_background">有的手機會關掉背景的 App；膠囊不見了的話，請在系統設定裡允許 Mika 在背景執行、自動啟動。</string>
     <string name="capsule_mode_off">關閉</string>
     <string name="capsule_mode_tasks">有任務時顯示</string>
@@ -86,16 +85,16 @@
     <string name="routes_saved">已記住的操作路線</string>
     <string name="loading">正在讀取</string>
     <plurals name="routes_count">
-        <item quantity="other">%1$d 條 · 做過的事下次照著做,更快</item>
+        <item quantity="other">%1$d 條 · 做過的事下次照著做，更快</item>
     </plurals>
     <string name="routes_clear_all">全部清除</string>
-    <string name="routes_clear_title">清除全部已記住的操作路線?</string>
-    <string name="routes_clear_body">清除後,做過的事下次會重新一步步來做,不影響別的設定。</string>
-    <string name="routes_disabled_note">多次對不上,已自動停用。重新啟用前不會自己照著做。</string>
-    <string name="route_disabled">這條操作路線多次對不上,已自動停用:%1$s</string>
+    <string name="routes_clear_title">清除全部已記住的操作路線？</string>
+    <string name="routes_clear_body">清除後，做過的事下次會重新一步步來做，不影響別的設定。</string>
+    <string name="routes_disabled_note">多次對不上，已自動停用。重新啟用前不會自己照著做。</string>
+    <string name="route_disabled">這條操作路線多次對不上，已自動停用：%1$s</string>
     <string name="routes_enable">重新啟用</string>
-    <string name="routes_delete_title">刪除這條路線?</string>
-    <string name="routes_delete_body">「%1$s」會被刪除,其他路線不受影響;下次這件事會重新一步步來做。</string>
+    <string name="routes_delete_title">刪除這條路線？</string>
+    <string name="routes_delete_body">「%1$s」會被刪除，其他路線不受影響；下次這件事會重新一步步來做。</string>
     <string name="clear">清除</string>
     <string name="net_proxy">網路代理</string>
     <string name="net_proxy_hint">Mika 呼叫模型（對話、模型清單、帳號登入）、在 App 裡下載更新、內建瀏覽器，以及「檔案與計算環境」裡的指令（那裡允許連網時）都走這個代理。這台手機和區域網路裡的位址（localhost、192.168.x.x、10.x.x.x、以 .local 結尾的名稱）一律直連，本機模型照常能用。可以帶「使用者:密碼@」，加密保存在這台手機上。留空表示直連。</string>
@@ -170,27 +169,25 @@
     <string name="mcp_servers_save">儲存</string>
     <string name="mcp_servers_save_test">儲存並測試</string>
     <string name="mcp_servers_testing">正在測試…</string>
-    <string name="mcp_servers_count">共 %1$d 個</string>
-    <string name="mcp_servers_help">說明</string>
-    <string name="mcp_servers_help_text">預設只允許 HTTPS；本機、區域網路的 HTTP 要勾選。權杖只存在本機。</string>
+    <string name="mcp_servers_count">%1$d 個</string>
     <string name="mcp_servers_delete">刪除</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
     <string name="mcp_servers_transport_stdio">本機程序</string>
-    <string name="mcp_servers_command">命令(可執行檔與參數)</string>
-    <string name="mcp_servers_stdio_help">在 Linux 沙箱裡執行,請先在沙箱裡裝好伺服器。</string>
+    <string name="mcp_servers_command">命令（可執行檔與參數）</string>
+    <string name="mcp_servers_stdio_help">在 Linux 沙箱裡執行，請先在沙箱裡裝好伺服器。</string>
     <string name="mcp_servers_use_oauth">使用 OAuth 2.1 登入</string>
     <string name="mcp_servers_sign_in">登入</string>
     <string name="mcp_servers_signing_in">等待瀏覽器登入…</string>
     <string name="mcp_servers_sign_in_ok">登入成功。用「儲存並測試」檢查工具。</string>
-    <string name="mcp_servers_sign_in_failed">登入失敗:%1$s</string>
+    <string name="mcp_servers_sign_in_failed">登入失敗：%1$s</string>
     <string name="mcp_oauth_page_ok">登入成功，可以回到 Mika 了。</string>
     <string name="mcp_oauth_page_failed">登入失敗，請回到 Mika 重試。</string>
-    <string name="mcp_servers_run_failed">MCP 伺服器連線失敗:%1$s</string>
+    <string name="mcp_servers_run_failed">MCP 伺服器連線失敗：%1$s</string>
     <string name="mcp_servers_status_ok">可用 · %1$d 個工具</string>
-    <string name="mcp_servers_status_fail">連線失敗:%1$s</string>
+    <string name="mcp_servers_status_fail">連線失敗：%1$s</string>
     <string name="mcp_servers_refresh_all">測試全部</string>
-    <string name="mcp_servers_allowlist">允許的工具(英文逗號分隔,留空為全部)</string>
+    <string name="mcp_servers_allowlist">允許的工具（英文逗號分隔，留空為全部）</string>
     <string name="mcp_category_all">全部</string>
     <string name="mcp_category_ai">AI</string>
     <string name="mcp_category_data">資料</string>
@@ -238,13 +235,13 @@
     <string name="mcp_clear_token_title">清空已儲存的存取權杖？</string>
     <string name="mcp_clear_token_body">會從本機移除此伺服器已儲存的存取權杖。之後的請求將不帶權杖連線。</string>
     <string name="mcp_manage_edit">編輯詳細資料</string>
-    <string name="mcp_manage_delete_note">刪除會從 Mika 移除該伺服器及其儲存的憑證,但不會撤銷你在該服務官網授予的存取權限。</string>
+    <string name="mcp_manage_delete_note">刪除會從 Mika 移除該伺服器及其儲存的憑證，但不會撤銷你在該服務官網授予的存取權限。</string>
     <string name="mcp_custom_headers">請求標頭</string>
     <string name="mcp_custom_header_name">請求標頭名稱</string>
     <string name="mcp_custom_header_value">請求標頭值</string>
     <string name="mcp_custom_add_header">新增請求標頭</string>
     <string name="mcp_custom_advanced">進階</string>
-    <string name="mcp_custom_timeout">連線逾時(秒)</string>
+    <string name="mcp_custom_timeout">連線逾時（秒）</string>
     <string name="mcp_custom_preview">結果預覽長度</string>
     <string name="mcp_custom_budget">單次任務成本預算</string>
     <string name="settings_show_task_cost">顯示任務費用</string>
@@ -289,12 +286,12 @@
         <item quantity="other">%1$d 分鐘</item>
     </plurals>
     <string name="settings_attachment_file_limit">單一上傳檔案上限</string>
-    <string name="settings_attachment_file_limit_sub">聊天附件與裝置檔案匯入接受的單一檔案最大體積;微信圖片與電腦傳輸仍為固定限額。預設 200 MB。</string>
+    <string name="settings_attachment_file_limit_sub">聊天附件與裝置檔案匯入接受的單一檔案最大體積；微信圖片與電腦傳輸仍為固定限額。預設 200 MB。</string>
     <plurals name="settings_attachment_file_limit_mb_n">
         <item quantity="other">%1$d MB</item>
     </plurals>
     <string name="settings_workspace_size_limit">單一工作區上限</string>
-    <string name="settings_workspace_size_limit_sub">每個工作區可用的空間,存進去的都算:沙盒裡產生的檔案、聊天附件、裝置檔案匯入、聊天管道傳來的圖片與電腦傳來的檔案;預設 4 GB。</string>
+    <string name="settings_workspace_size_limit_sub">每個工作區可用的空間，存進去的都算：沙盒裡產生的檔案、聊天附件、裝置檔案匯入、聊天管道傳來的圖片與電腦傳來的檔案；預設 4 GB。</string>
     <plurals name="settings_workspace_size_limit_gb_n">
         <item quantity="other">%1$d GB</item>
     </plurals>
@@ -313,4 +310,5 @@
     <plurals name="settings_skills_pending">
         <item quantity="other">%1$d 條待確認</item>
     </plurals>
+    <string name="appearance_images_group">圖片</string>
 </resources>

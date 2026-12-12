@@ -76,7 +76,6 @@
     </plurals>
     <string name="capsule_settings_title">Плавающая капсула</string>
     <string name="capsule_settings_sub">Показывает ход задачи на экране, пока вы пользуетесь другими приложениями</string>
-    <string name="capsule_settings_foot">Капсула рисуется с помощью уже включённой службы специальных возможностей Mika, поэтому дополнительное разрешение не нужно. Если эта служба выключена или не может рисовать, уведомления вы всё равно получите.</string>
     <string name="capsule_settings_background">Некоторые телефоны закрывают приложения в фоне. Если капсула пропадает, разрешите Mika работать в фоне и запускаться автоматически в системных настройках телефона.</string>
     <string name="capsule_mode_off">Выключена</string>
     <string name="capsule_mode_tasks">Во время задач</string>
@@ -183,8 +182,6 @@
     <string name="mcp_servers_save_test">Сохранить и проверить</string>
     <string name="mcp_servers_testing">Проверка…</string>
     <string name="mcp_servers_count">%1$d серверов</string>
-    <string name="mcp_servers_help">О функции</string>
-    <string name="mcp_servers_help_text">По умолчанию только HTTPS; для локального HTTP нужно поставить галочку. Токены хранятся только на этом телефоне.</string>
     <string name="mcp_servers_delete">Удалить</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -349,4 +346,5 @@
         <item quantity="many">%1$d ждут проверки</item>
         <item quantity="other">%1$d ждут проверки</item>
     </plurals>
+    <string name="appearance_images_group">Изображения</string>
 </resources>

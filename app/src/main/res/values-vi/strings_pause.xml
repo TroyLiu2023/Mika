@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika đang bật</string>
     <string name="pause_resumed">Mika đã bật lại.</string>
     <string name="pause_a11y_restoring">Đang bật lại dịch vụ hỗ trợ tiếp cận của Mika…</string>
-    <string name="pause_a11y_label">Dịch vụ hỗ trợ tiếp cận</string>
     <string name="pause_wireless_label">Gỡ lỗi không dây</string>
-    <string name="pause_helper_label">Trình trợ giúp điện thoại</string>
     <string name="pause_helper_running">Đang chạy</string>
     <string name="pause_helper_paused">Đã tạm dừng</string>
     <string name="pause_helper_not_running">Không chạy</string>

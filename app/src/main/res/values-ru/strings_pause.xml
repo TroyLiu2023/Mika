@@ -7,9 +7,7 @@
     <string name="pause_active_title">Mika работает</string>
     <string name="pause_resumed">Mika снова работает.</string>
     <string name="pause_a11y_restoring">Снова включаем службу специальных возможностей Mika…</string>
-    <string name="pause_a11y_label">Служба специальных возможностей</string>
     <string name="pause_wireless_label">Отладка по Wi-Fi</string>
-    <string name="pause_helper_label">Помощник на телефоне</string>
     <string name="pause_helper_running">Работает</string>
     <string name="pause_helper_paused">На паузе</string>
     <string name="pause_helper_not_running">Не работает</string>

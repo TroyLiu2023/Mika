@@ -255,13 +255,13 @@ class ModelSetupScreenTest {
 
     @Test fun decisionModelHasAnIndependentSettingsEntry() {
         show(connected(), onboarding = false)
-        compose.onNodeWithText("决策模型 · Jev").performScrollTo().performClick()
+        compose.onNodeWithTag("models-decision").performScrollTo().performClick()
         assertEquals(listOf("decision"), calls)
     }
 
     @Test fun decisionModelIsNotAnOnboardingRequirement() {
         show(connected(), onboarding = true)
-        compose.onNodeWithText("决策模型 · Jev").assertDoesNotExist()
+        compose.onNodeWithTag("models-decision").assertDoesNotExist()
         compose.onNodeWithTag("setup-next").assertIsEnabled()
     }
 
@@ -298,9 +298,13 @@ class ModelSetupScreenTest {
         for (role in ModelRole.entries) assertTrue(store.use(role, p.id, id, caps))
         compose.setContent { MikaTheme { ModelSetupScreen(store, onboarding = false, onBack = {}, onDone = {}) } }
         for (role in ModelRole.entries) {
+            // 故障转移链在「更多」里的「备用模型」子页
+            compose.onNodeWithTag("models-fallbacks").performScrollTo().performClick()
             compose.onNodeWithText("${ModelsCopy.roleName(role)} 故障转移链").performScrollTo().performClick()
             compose.onNodeWithTag("role-fallback-${role.name.lowercase()}-0").performScrollTo().performClick()
             openFormAndGoBack(ModelsCopy.fallbackLabel(role, 0))
+            compose.onNodeWithContentDescription("返回").performClick()
+            compose.awaitOne("备用模型").assertIsDisplayed()
             compose.onNodeWithContentDescription("返回").performClick()
         }
     }

@@ -163,7 +163,7 @@ private fun IntroBody(kind: SignInKind, running: Boolean, failure: String?, busy
             Text(
                 ModelSetupCopy.CANCEL,
                 Modifier.clickable { actions.cancel(kind) }.padding(start = 12.dp, top = 4.dp, bottom = 4.dp).testTag("signin-cancel"),
-                style = MikaType.Caption, color = c.accent,
+                style = MikaType.Caption, color = c.ink,
             )
         }
     }

@@ -17,7 +17,7 @@
     <string name="chat_example_replace_action">Replace draft</string>
     <string name="recommendations_title">Saved tasks</string>
     <string name="recommendations_drag">Drag to reorder</string>
-    <string name="recommendations_drag_hint">Drag the handle to change the order.</string>
+    <string name="recommendations_drag_hint">Drag the handle on the right to reorder; tap the minus on the left to delete.</string>
     <string name="recommendations_move_up">Move up</string>
     <string name="recommendations_move_down">Move down</string>
     <string name="recommendations_add">Add task</string>
@@ -348,4 +348,6 @@
     <string name="chat_edited_resend">Resend</string>
     <string name="chat_resend_edited_title">Resend edited message</string>
     <string name="chat_hide_edits">Hide edits</string>
+    <string name="recommendations_home_group">New chat home</string>
+    <string name="recommendations_edit_list">Edit</string>
 </resources>

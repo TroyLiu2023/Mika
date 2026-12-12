@@ -681,7 +681,7 @@ internal fun CallReceivePage(
                 enabled = controlsEnabled && (config.autoAnswer || canTurnOn),
             )
         }
-        if (paused) ListRow(null, stringResource(R.string.calls_auto_resume), titleColor = MikaTheme.colors.accent,
+        if (paused) ListRow(null, stringResource(R.string.calls_auto_resume), titleColor = MikaTheme.colors.ink,
             onClick = onResume.takeIf { controlsEnabled }, modifier = Modifier.testTag("call-resume-auto"))
         // 后台待命正常时不用看;停了、需要处理时才出来
         val standbyStopped = !state.backgroundStandbyRunning && !state.backgroundStandbyStarting
@@ -811,12 +811,13 @@ private fun CallPreferencesPage(
 internal fun callVoiceShort(summary: String): String = summary.substringBefore(" · ")
 
 @Composable
-private fun autoAnswerSummary(config: CallConfig, state: CallRuntimeState): String = when (state.autoAnswerStage) {
-    CallAutoAnswerStage.OFF -> stringResource(when {
-        !config.enabled -> R.string.calls_system_default
-        !state.manualReady -> R.string.calls_needs_setup
-        else -> R.string.calls_auto_off_short
-    })
+private fun autoAnswerSummary(config: CallConfig, state: CallRuntimeState): String? = when (state.autoAnswerStage) {
+    // 只是关着时开关自己就说明了,不再写一遍
+    CallAutoAnswerStage.OFF -> when {
+        !config.enabled -> stringResource(R.string.calls_system_default)
+        !state.manualReady -> stringResource(R.string.calls_needs_setup)
+        else -> null
+    }
     CallAutoAnswerStage.BLOCKED -> state.autoAnswerBlockedReason?.display() ?: stringResource(R.string.calls_needs_setup)
     CallAutoAnswerStage.STANDBY -> stringResource(R.string.calls_auto_standby_short)
     CallAutoAnswerStage.BUSY -> stringResource(R.string.calls_auto_busy)

@@ -90,7 +90,8 @@ class SettingsScreenTest {
     @Test
     fun homeShowsGroupsStatusAndValues() {
         home()
-        compose.onNodeWithText("一切就绪").assertIsDisplayed()
+        // 一切正常时顶上不放状态卡
+        compose.onNodeWithTag("settings-status").assertDoesNotExist()
         for (g in listOf("模型", "能力", "远程", "偏好", "数据与隐私", "系统")) {
             compose.onAllNodesWithText(g).onFirst().performScrollTo().assertIsDisplayed()
         }
@@ -358,7 +359,7 @@ class SettingsScreenTest {
         compose.awaitOne("一直显示").assertIsDisplayed()
     }
 
-    /** 悬浮胶囊子页三选一,选了回调新值;页脚说明用的是无障碍服务。 */
+    /** 悬浮胶囊子页三选一,选了回调新值;关掉后样式设置收起来。 */
     @Test
     fun capsulePageOffersThreeChoices() {
         var mode by mutableStateOf(CapsuleMode.DuringTasks)
@@ -372,10 +373,14 @@ class SettingsScreenTest {
         compose.onNodeWithText("几秒没碰后的显示程度", substring = true).assertDoesNotExist()
         compose.onNodeWithText("前台应用铺满屏幕", substring = true).assertDoesNotExist()
         // 脚注在三个选项下面,矮屏或大字号时要滚一下才看得到
-        compose.onNodeWithText("无障碍服务", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("胶囊不见了", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("一直显示").performScrollTo().performClick()
         compose.onNodeWithText("关闭").performScrollTo().performClick()
         assertEquals(listOf(CapsuleMode.Always, CapsuleMode.Off), picked)
+        // 关着时样式和行为设置都收起来,只留「不用胶囊也能叫出 Mika」
+        compose.onNodeWithText("贴边自动隐藏").assertDoesNotExist()
+        compose.onNodeWithTag("capsule-idle-opacity").assertDoesNotExist()
+        compose.onNodeWithText("不用胶囊也能叫出 Mika").performScrollTo().assertIsDisplayed()
     }
 
     /** 「全部清除」先问一句;确认后清空,条数变成 0、按钮消失;取消则不动。 */
@@ -393,7 +398,7 @@ class SettingsScreenTest {
         compose.clickInDialog("取消")
         assertEquals(0, cleared)
         compose.onNodeWithText("全部清除").performClick()
-        compose.awaitOne("清除全部已记住的操作路线?", inDialog = true).assertIsDisplayed()
+        compose.awaitOne("清除全部已记住的操作路线？", inDialog = true).assertIsDisplayed()
         compose.clickInDialog("清除")
         assertEquals(1, cleared)
         compose.onNodeWithText("0 条", substring = true).assertIsDisplayed()
@@ -415,7 +420,7 @@ class SettingsScreenTest {
                 onRestore = { r -> restored += r.id; routes = routes.map { if (it.id == r.id) it.copy(disabled = false) else it } })
         }
         compose.onNodeWithText("路线乙").assertIsDisplayed()
-        compose.onNodeWithText("多次对不上,已自动停用。重新启用前不会自己照着做。").assertIsDisplayed()
+        compose.onNodeWithText("多次对不上，已自动停用。重新启用前不会自己照着做。").assertIsDisplayed()
         // 点一条打开操作面板;停用的那条才有「重新启用」
         compose.onNodeWithText("路线乙").performClick()
         compose.awaitOne("重新启用").performClick()
@@ -427,7 +432,7 @@ class SettingsScreenTest {
         compose.onNodeWithText("重新启用").assertDoesNotExist()
         // 删一条:先问,取消不动;确认后只少这一条
         compose.onNodeWithText("删除").performClick()
-        compose.awaitOne("删除这条路线?", inDialog = true).assertIsDisplayed()
+        compose.awaitOne("删除这条路线？", inDialog = true).assertIsDisplayed()
         compose.clickInDialog("取消")
         compose.runOnIdle { assertTrue(deleted.isEmpty()) }
         compose.onNodeWithText("路线乙").performClick()
@@ -528,7 +533,7 @@ class SettingsScreenTest {
 
     @Test
     fun unsupportedHidesAdvanced() {
-        advanced(SandboxStatus.Unsupported("此设备不支持(需要 arm64)"))
+        advanced(SandboxStatus.Unsupported("此设备不支持（需要 arm64）"))
         compose.onAllNodesWithText(SandboxCopy.NETWORK_TITLE).assertCountEquals(0)
         compose.onAllNodesWithText("重置运行环境").assertCountEquals(0)
     }

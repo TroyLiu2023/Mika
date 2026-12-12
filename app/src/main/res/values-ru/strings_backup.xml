@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">Резервное копирование и данные</string>
-    <string name="backup_warning_title">Эта резервная копия не зашифрована</string>
+    <string name="backup_warning_title">Экспортированные копии не шифруются</string>
     <string name="backup_warning_body">Внутри ваши API-ключи и токены входа. Не делитесь им и удалите после импорта.</string>
     <string name="backup_included_label">Что входит</string>
     <string name="backup_included_body">Провайдеры и ключи, чаты, персоны, навыки, память, рабочие процессы, запуски задач, мини-приложения с их данными и настройки.</string>

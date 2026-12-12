@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">Cadangan &amp; data</string>
-    <string name="backup_warning_title">Cadangan ini tidak dienkripsi</string>
+    <string name="backup_warning_title">Cadangan yang diekspor tidak dienkripsi</string>
     <string name="backup_warning_body">Berisi API key dan token login Anda. Jangan dibagikan, dan hapus setelah diimpor.</string>
     <string name="backup_included_label">Yang disertakan</string>
     <string name="backup_included_body">Penyedia dan kunci, chat, persona, keterampilan, memori, alur kerja, eksekusi tugas, aplikasi mini beserta datanya, dan pengaturan.</string>

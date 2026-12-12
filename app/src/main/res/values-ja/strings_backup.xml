@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">バックアップとデータ</string>
-    <string name="backup_warning_title">このバックアップは暗号化されていません</string>
+    <string name="backup_warning_title">エクスポートしたバックアップは暗号化されません</string>
     <string name="backup_warning_body">API キーとログイントークンが入っています。共有せず、インポート後に削除してください。</string>
     <string name="backup_included_label">含まれるもの</string>
     <string name="backup_included_body">プロバイダーとキー、チャット、ペルソナ、スキル、メモリ、ワークフロー、タスク実行、ミニアプリとそのデータ、設定。</string>

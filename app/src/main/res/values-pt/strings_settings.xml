@@ -73,7 +73,6 @@
     </plurals>
     <string name="capsule_settings_title">Cápsula flutuante</string>
     <string name="capsule_settings_sub">Veja o andamento das tarefas na tela enquanto usa outros apps</string>
-    <string name="capsule_settings_foot">A cápsula é desenhada pelo serviço de acessibilidade do Mika que já está ativado, então não precisa de nenhuma permissão extra. Se esse serviço estiver desativado ou não conseguir desenhar, você ainda recebe notificações.</string>
     <string name="capsule_settings_background">Alguns celulares fecham apps em segundo plano. Se a cápsula sumir, permita que o Mika rode em segundo plano e inicie automaticamente nas configurações do sistema do seu celular.</string>
     <string name="capsule_mode_off">Desativada</string>
     <string name="capsule_mode_tasks">Durante tarefas</string>
@@ -179,8 +178,6 @@
     <string name="mcp_servers_save_test">Salvar e testar</string>
     <string name="mcp_servers_testing">Testando…</string>
     <string name="mcp_servers_count">%1$d servidores</string>
-    <string name="mcp_servers_help">Sobre</string>
-    <string name="mcp_servers_help_text">Só HTTPS por padrão; HTTP local ou de rede local exige marcar a opção. Os tokens ficam neste telefone.</string>
     <string name="mcp_servers_delete">Remover</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -337,4 +334,5 @@
         <item quantity="many">%1$d para revisar</item>
         <item quantity="other">%1$d para revisar</item>
     </plurals>
+    <string name="appearance_images_group">Imagens</string>
 </resources>

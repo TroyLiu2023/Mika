@@ -67,7 +67,6 @@
     </plurals>
     <string name="capsule_settings_title">Viên nang nổi</string>
     <string name="capsule_settings_sub">Xem tiến trình tác vụ trên màn hình khi dùng ứng dụng khác</string>
-    <string name="capsule_settings_foot">Viên nang được vẽ bằng dịch vụ trợ năng của Mika đã bật sẵn, nên không cần thêm quyền nào. Nếu dịch vụ đó tắt hoặc không vẽ được, bạn vẫn sẽ nhận thông báo.</string>
     <string name="capsule_settings_background">Một số điện thoại đóng ứng dụng chạy nền. Nếu viên nang biến mất, hãy cho phép Mika chạy nền và tự khởi động trong cài đặt hệ thống của điện thoại.</string>
     <string name="capsule_mode_off">Tắt</string>
     <string name="capsule_mode_tasks">Trong lúc tác vụ</string>
@@ -171,8 +170,6 @@
     <string name="mcp_servers_save_test">Lưu &amp; kiểm tra</string>
     <string name="mcp_servers_testing">Đang kiểm tra…</string>
     <string name="mcp_servers_count">%1$d máy chủ</string>
-    <string name="mcp_servers_help">Giới thiệu</string>
-    <string name="mcp_servers_help_text">Mặc định chỉ cho phép HTTPS; HTTP nội bộ cần đánh dấu. Token chỉ lưu trên điện thoại này.</string>
     <string name="mcp_servers_delete">Xóa</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -312,4 +309,5 @@
     <plurals name="settings_skills_pending">
         <item quantity="other">%1$d chờ xác nhận</item>
     </plurals>
+    <string name="appearance_images_group">Hình ảnh</string>
 </resources>

@@ -29,4 +29,5 @@
     <string name="device_remote_unlock_paused">Tự động mở khóa đang tạm dừng. Để tiếp tục, hãy lưu lại thông tin khóa màn hình trong Cài đặt › Kết nối máy tính.</string>
     <string name="device_access_credential_required">Chưa cấu hình · điện thoại này có khóa màn hình nên tự mở khóa cần mã PIN hoặc mật khẩu</string>
     <string name="device_access_unlock_unsupported">Không khả dụng trên điện thoại này · dưới Android 13, Mika không thể nhập PIN hoặc mật khẩu khóa màn hình nên không thể tự chạy khi máy đang khóa. Hãy tự mở khóa trước</string>
+    <string name="device_access_short_sub">Nhận việc từ máy tính cả khi đang khóa màn hình</string>
 </resources>

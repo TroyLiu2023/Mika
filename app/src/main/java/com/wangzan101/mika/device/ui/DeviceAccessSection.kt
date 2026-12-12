@@ -57,9 +57,10 @@ import kotlinx.coroutines.withContext
  * 电脑连接页中的主屏准备设置;[localTasks] 为 true 时变体为「任务运行」页的本机任务开关:
  * 组名/开关行/脚注换本机任务文案,绑定的是独立的 localEnabled 开关;凭据编辑区两个变体整段共用。
  * 新凭据不进可恢复状态,不显示旧凭据;编辑时禁止截屏。
+ * [embedded] 为 true 时只画行,放进调用方的卡片里(连接电脑页的「允许电脑」):开关行用短说明,锁屏凭据开了才出现,脚注交给调用方。
  */
 @Composable
-fun DeviceAccessSection(settings: DeviceAccessSettings, localTasks: Boolean = false) {
+fun DeviceAccessSection(settings: DeviceAccessSettings, localTasks: Boolean = false, embedded: Boolean = false) {
     val config by settings.config.collectAsState()
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf(false) }
@@ -82,13 +83,14 @@ fun DeviceAccessSection(settings: DeviceAccessSettings, localTasks: Boolean = fa
     }
     fun closeEditor() { value = ""; repeat = ""; editing = false }
 
-    GroupLabel(stringResource(if (localTasks) R.string.device_local_group else R.string.device_access_group))
-    GroupCard(note = stringResource(if (localTasks) R.string.device_local_foot else R.string.device_access_foot)) {
+    val rows: @Composable () -> Unit = {
         ListRow(
-            if (localTasks) MikaIcons.Phone else MikaIcons.Desktop,
-            stringResource(if (localTasks) R.string.device_local_title else R.string.device_access_title),
-            note = stringResource(if (localTasks) R.string.device_local_sub else R.string.device_access_sub),
-            first = true,
+            if (localTasks) MikaIcons.Phone else if (embedded) MikaIcons.Lock else MikaIcons.Desktop,
+            stringResource(if (localTasks) R.string.device_local_title else if (embedded) R.string.device_access_group else R.string.device_access_title),
+            subtitle = if (embedded) stringResource(R.string.device_access_short_sub) else null,
+            note = if (embedded) null else stringResource(if (localTasks) R.string.device_local_sub else R.string.device_access_sub),
+            first = !embedded,
+            onClick = if (embedded) ({ if (!busy) change({ settings.setEnabled(!config.enabled) }) }) else null,
             modifier = Modifier.focusHighlightTarget(if (localTasks) SettingsFocusKey.LOCK_SCREEN_TASKS else SettingsFocusKey.REMOTE_DEVICE_ACCESS),
         ) {
             MikaSwitch(if (localTasks) config.localEnabled else config.enabled,
@@ -96,6 +98,8 @@ fun DeviceAccessSection(settings: DeviceAccessSettings, localTasks: Boolean = fa
                 Modifier.testTag(if (localTasks) "device-access-local-enabled" else "device-access-enabled"), enabled = !busy)
         }
         val unlockEnabled = if (localTasks) config.localEnabled else config.enabled
+        // 放进别的卡片时,凭据跟着开关出现:开关关着用不上
+        if (!embedded || unlockEnabled) {
         // 滑动解锁或没有锁屏的手机不用凭据也能解;只有设了安全锁屏(PIN、密码、图案)时才提醒。读不到按设了算。
         val deviceSecure = runCatching { context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure }.getOrNull() ?: true
         // 安卓 13 以下设了锁屏密码:锁屏时输不了凭据,如实说明,不让存用不上的凭据(已存的仍可清除)
@@ -124,6 +128,11 @@ fun DeviceAccessSection(settings: DeviceAccessSettings, localTasks: Boolean = fa
         if (config.kind != null) RowActions {
             MikaButton(stringResource(R.string.device_access_clear), { change({ settings.clearCredential() }) }, kind = ButtonKind.Tonal, size = ButtonSize.Small, enabled = !busy)
         }
+        }
+    }
+    if (embedded) rows() else {
+        GroupLabel(stringResource(if (localTasks) R.string.device_local_group else R.string.device_access_group))
+        GroupCard(note = stringResource(if (localTasks) R.string.device_local_foot else R.string.device_access_foot)) { rows() }
     }
     if (failed && !editing) FooterNote(stringResource(R.string.device_access_save_failed))
     if (editing) {

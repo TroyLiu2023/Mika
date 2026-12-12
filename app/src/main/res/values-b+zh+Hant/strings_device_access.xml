@@ -29,4 +29,5 @@
     <string name="device_remote_unlock_paused">自動解鎖已暫停。在「設定 › 連接電腦」裡重新儲存螢幕鎖定憑證即可恢復。</string>
     <string name="device_access_credential_required">未設定 · 這支手機設了螢幕鎖定密碼，要儲存 PIN 碼或密碼才能自動解鎖</string>
     <string name="device_access_unlock_unsupported">這台手機不支援 · Android 13 以下無法自動輸入螢幕鎖定 PIN 碼或密碼，鎖定時無法自動執行，請先手動解鎖</string>
+    <string name="device_access_short_sub">鎖定時也能接電腦交來的任務</string>
 </resources>

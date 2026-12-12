@@ -29,4 +29,5 @@
     <string name="device_remote_unlock_paused">فتح القفل التلقائي متوقف مؤقتًا. لاستئنافه، احفظ بيانات اعتماد قفل الشاشة مجددًا ضمن «الإعدادات › توصيل كمبيوتر».</string>
     <string name="device_access_credential_required">غير مُعدّ · لهذا الهاتف قفل شاشة، لذا يحتاج الفتح التلقائي إلى رمز PIN أو كلمة المرور</string>
     <string name="device_access_unlock_unsupported">غير متاح على هذا الهاتف · في الإصدارات الأقدم من Android 13 لا يستطيع Mika إدخال رمز PIN أو كلمة مرور قفل الشاشة، لذا لا يمكنه العمل والهاتف مقفل. افتح القفل بنفسك أولًا</string>
+    <string name="device_access_short_sub">استلام المهام من الكمبيوتر حتى أثناء قفل الهاتف</string>
 </resources>

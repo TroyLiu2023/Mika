@@ -30,4 +30,5 @@
     <string name="device_remote_unlock_paused">Otomatik kilit açma duraklatıldı. Sürdürmek için Ayarlar › Bilgisayara bağlan altında ekran kilidi kimliğini yeniden kaydedin.</string>
     <string name="device_access_credential_required">Yapılandırılmadı · bu telefonda ekran kilidi var; otomatik kilit açma için PIN veya şifre gerekir</string>
     <string name="device_access_unlock_unsupported">Bu telefonda kullanılamaz · Android 13\'ten eski sürümlerde Mika ekran kilidi PIN\'ini veya şifresini giremez, bu yüzden telefon kilitliyken çalışamaz. Önce kilidi kendiniz açın</string>
+    <string name="device_access_short_sub">Telefon kilitliyken de bilgisayardan gelen işleri al</string>
 </resources>

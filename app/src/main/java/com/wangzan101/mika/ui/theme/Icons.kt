@@ -258,6 +258,17 @@ object MikaIcons {
     val Bookmark = stroke("bookmark", "M7 4.5 h10 v15 l-5 -3.5 l-5 3.5 z")
     /** 显示器:电脑版网页。 */
     val Desktop = stroke("desktop", "M5 5 h14 a1.5 1.5 0 0 1 1.5 1.5 v8 a1.5 1.5 0 0 1 -1.5 1.5 H5 a1.5 1.5 0 0 1 -1.5 -1.5 v-8 A1.5 1.5 0 0 1 5 5 z", "M9 20 h6 M12 16 v4")
+    /** USB 插头:经数据线连电脑。 */
+    val Usb = stroke(
+        "usb", "M12 20.5 V4.5", "M9.5 7 L12 4.5 L14.5 7", "M12 15 L8 12.5 V10", "M12 17.5 L16 15 V12.5",
+        "M7 9 h2 v2 h-2 z", "M15 10.5 h2 v2 h-2 z",
+    )
+    /** Wi-Fi 三道弧。 */
+    val Wifi = stroke("wifi", "M3 9.5 a13 13 0 0 1 18 0", "M6 13 a8.5 8.5 0 0 1 12 0", "M9 16.5 a4.2 4.2 0 0 1 6 0", "M12 19.6 v0.1")
+    /** 井号:端口号。 */
+    val Hash = stroke("hash", "M9.5 4 L8 20", "M16 4 L14.5 20", "M4.5 9 h15", "M4 15 h15")
+    /** 云:外网网关。 */
+    val Cloud = stroke("cloud", "M7 18.5 a4.5 4.5 0 0 1 -0.6 -9 a6 6 0 0 1 11.5 -0.4 a4.6 4.6 0 0 1 0.1 9.4 z")
     val Shield = stroke("shield", "M12 3 l7.5 3 v5.5 c0 4.6 -3.2 8.4 -7.5 9.5 c-4.3 -1.1 -7.5 -4.9 -7.5 -9.5 V6 z")
     /** 手:无障碍。 */
     val Hand = stroke(

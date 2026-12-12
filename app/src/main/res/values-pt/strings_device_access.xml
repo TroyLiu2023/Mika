@@ -30,4 +30,5 @@
     <string name="device_remote_unlock_paused">O desbloqueio automático está pausado. Para retomar, salve de novo a credencial do bloqueio de tela em Configurações › Conectar um computador.</string>
     <string name="device_access_credential_required">Não configurada · este celular tem bloqueio de tela; o desbloqueio automático precisa do PIN ou da senha</string>
     <string name="device_access_unlock_unsupported">Indisponível neste telefone · em versões anteriores ao Android 13, o Mika não consegue digitar o PIN ou a senha de bloqueio, então não pode executar com o telefone bloqueado. Desbloqueie-o primeiro</string>
+    <string name="device_access_short_sub">Receber tarefas do computador mesmo com o telefone bloqueado</string>
 </resources>

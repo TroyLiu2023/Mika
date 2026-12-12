@@ -29,4 +29,5 @@
     <string name="device_remote_unlock_paused">自动解锁已暂停。在「设置 › 连接电脑」里重新保存锁屏凭据即可恢复。</string>
     <string name="device_access_credential_required">未设置 · 这台手机设了锁屏密码，要保存 PIN 或密码才能自动解锁</string>
     <string name="device_access_unlock_unsupported">这台手机不支持 · 安卓 13 以下无法自动输入锁屏 PIN 或密码，锁屏时不能自动运行，请先手动解锁</string>
+    <string name="device_access_short_sub">锁屏时也能接电脑交来的任务</string>
 </resources>

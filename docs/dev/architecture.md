@@ -701,7 +701,7 @@ REST 和长连接都经 `NetProxy`。
 
 电脑任务台经 `RemoteHistory` 只读接口查看手机保存的对话与运行。
 `PhoneHistory` 直接读 `ConversationStore`、`RunStore` 和 `TraceStore`，按对话核对运行归属，活动任务读任务中心自己的状态。
-`McpSettings.historyEnabled` 默认关闭，由手机「连接电脑 → 高级设置」授权，适用于 USB 与私有网络。
+`McpSettings.historyEnabled` 默认关闭，由手机「连接电脑 › 允许电脑 › 查看历史记录」授权，适用于 USB 与私有网络。
 新接口仍先过 `RemoteAccess`；机主授权后，模型请求与回复正文只在任务台显式展开时分页读取。
 控制接口继续只认 `RemoteTaskHub` 登记的任务，历史读取不扩大任务控制范围。
 任务状态附带实际 `"run_id"`，供前端将远程任务与同一历史轮次合并；任务台在原有可见页面的刷新调度中更新录制，保持所选轮次与草稿。

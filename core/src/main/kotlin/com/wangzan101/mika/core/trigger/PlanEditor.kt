@@ -59,7 +59,7 @@ data class PlanDraft(
     val windowStart: String = "22:00",
     val windowEnd: String = "02:00",
     val preauthorizedCallNumber: String = "",
-    /** 复制的下一次排期恰好是回拨后重复的钟点时，保留它的偏移。 */
+    /** 复制的首次执行恰好是回拨后重复的钟点时，保留它的偏移；时间框文字和时区没改过就按这个精确时刻保存，跟重复方式无关。 */
     val copiedFirstAt: ZonedDateTime? = null,
 )
 
@@ -163,7 +163,7 @@ private fun roundedCopyFirstAt(atMs: Long, zone: String): ZonedDateTime {
 }
 
 /**
- * 复制的首次执行时刻：下一次还在将来的，和过期间隔的下一个班次，都从这里走。
+ * 复制的首次执行时刻：下一次还在将来的(一次性和固定间隔)，和过期间隔的下一个班次，都从这里走。
  * 页面只写当地钟点；它恰好是回拨后重复的钟点时(那个钟点当天出现两次)，按钟点解析会落到早的那一次，
  * 早的那次已经过去就存不下来，所以记下它的偏移([PlanDraft.copiedFirstAt])，保存时照这个还原。
  */
@@ -222,7 +222,7 @@ fun editedTrigger(
                     firstAt == formatPlanEditorTime(it.nextAtMs, zone.id)
             }?.nextAtMs
             val copiedTime = draft.copiedFirstAt?.takeIf {
-                draft.repeat == PlanRepeat.Interval && it.zone == zone && firstAt == formatPlanEditorTime(it.toLocalDateTime())
+                it.zone == zone && firstAt == formatPlanEditorTime(it.toLocalDateTime())
             }?.toInstant()?.toEpochMilli()
             nextAt = originalTime ?: copiedTime ?: try {
                 // 模型沿用 ISO 时间以保留秒和偏移；页面继续使用当地 yyyy-MM-dd HH:mm。

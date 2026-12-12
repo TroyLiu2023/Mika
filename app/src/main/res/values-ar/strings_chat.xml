@@ -89,6 +89,13 @@
     <string name="drawer_plans">المهام المجدولة</string>
     <string name="memory_and_skills">الذاكرة والمهارات</string>
     <string name="drawer_browser">المتصفح</string>
+    <string name="drawer_all_features">كل الميزات</string>
+    <string name="drawer_nav_pinned_hint">إظهار في الشريط الجانبي</string>
+    <string name="drawer_nav_more_hint">محفوظة في كل الميزات</string>
+    <string name="drawer_nav_move_up">نقل لأعلى</string>
+    <string name="drawer_nav_move_down">نقل لأسفل</string>
+    <string name="drawer_nav_pin">إظهار في الشريط الجانبي</string>
+    <string name="drawer_nav_unpin">إزالة من الشريط الجانبي</string>
     <string name="drawer_recent">الأخيرة</string>
     <string name="drawer_delete_title">هل تريد حذف هذه المحادثة؟</string>
     <string name="drawer_delete_body">سيتم حذف «%1$s» والملفات الموجودة فيها.</string>

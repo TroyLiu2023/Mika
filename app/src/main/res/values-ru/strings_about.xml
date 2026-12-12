@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">Ваш личный помощник в телефоне: делает дела за вас</string>
     <string name="about_check">Проверить обновления</string>
-    <string name="drawer_update">Обновить</string>
     <string name="about_check_sub">Новые версии берутся из GitHub Releases</string>
     <string name="about_check_sub_new">Доступна новая версия</string>
     <string name="about_up_to_date">Установлена последняя версия</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">Версия %1$s; создаёт на устройстве QR-код для привязки WeChat. %2$s</string>
     <string name="licenses_note_commonmark">Версия %1$s (с расширениями таблиц и зачёркивания); разбирает Markdown в ответах для отображения. %2$s</string>
     <string name="licenses_note_jsoup">Версия %1$s; превращает HTML в читаемый текст при чтении веб-страниц без браузера. %2$s</string>
+    <string name="licenses_note_haze">Версия %1$s; рисует эффект матового стекла у поиска и кнопки нового чата внизу боковой панели. %2$s</string>
     <string name="licenses_note_xterm">Версия %1$s (и %2$s); эмулятор терминала на странице пользовательского терминала. %3$s</string>
     <string name="licenses_note_shizuku">Версия %1$s (api и provider); подключается к локальной вспомогательной службе через официальный API, только если Shizuku установлен, запущен и разрешён на устройстве. %2$s</string>
     <string name="licenses_note_mcp_logos">Сами глифы контурных значков брендов на страницах каталога, списка и управления сервисами распространяются по CC0 1.0; знаки брендов принадлежат их владельцам и служат только для обозначения подключаемых сервисов.</string>

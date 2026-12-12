@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 
 import androidx.compose.material3.Text
@@ -225,18 +226,25 @@ internal fun NavEntry(
     }
 }
 
-/** 侧栏搜索框右边的新对话按钮:中性圆底 + 深色加号,和顶栏 ✚ 一个样子。 */
+/** 侧栏右上角的设置:圆形齿轮按钮;有要处理的问题或有新版时右上角一个小红点。 */
 @Composable
-internal fun NewConversationButton(onClick: () -> Unit) {
+internal fun SettingsButton(dot: Boolean, onClick: () -> Unit) {
     val c = MikaTheme.colors
+    val label = stringResource(R.string.settings_title)
     Box(
-        // 和搜索框一样高、一样的圆角,浅灰底和上面的功能格子一套
-        Modifier.size(38.dp).clip(NavShape).background(c.fill)
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_new), onClick = onClick)
-            .testTag("drawer-new"),
+        Modifier.size(46.dp).clip(CircleShape)
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+            .testTag("drawer-settings"),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(MikaIcons.New, stringResource(R.string.chat_new), Modifier.size(18.dp), tint = c.ink)
+        Icon(MikaIcons.Gear, label, Modifier.size(22.dp), tint = c.ink)
+        if (dot) {
+            Box(
+                Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 9.dp).size(12.dp)
+                    .background(c.bg, CircleShape).padding(2.dp)
+                    .background(c.bad, CircleShape).testTag("drawer-settings-dot"),
+            )
+        }
     }
 }
 

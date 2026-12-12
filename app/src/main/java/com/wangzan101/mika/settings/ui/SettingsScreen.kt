@@ -665,7 +665,7 @@ internal fun SettingsContent(
             }
         }
 
-        // 设置只放改一次就不管的配置;用户自己的东西(定时任务、小应用、文件、常用任务、记忆……)在侧栏格子里,见 docs/dev/ui.md「东西放哪」
+        // 设置只放改一次就不管的配置;用户自己的东西(定时任务、小应用、文件、常用任务、记忆……)在侧栏的功能列表里,见 docs/dev/ui.md「东西放哪」
         GroupLabel(stringResource(R.string.settings_connections))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {

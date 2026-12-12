@@ -86,6 +86,13 @@
     <string name="drawer_plans">Tarefas agendadas</string>
     <string name="memory_and_skills">Memória e habilidades</string>
     <string name="drawer_browser">Navegador</string>
+    <string name="drawer_all_features">Todos os recursos</string>
+    <string name="drawer_nav_pinned_hint">Mostrar na barra lateral</string>
+    <string name="drawer_nav_more_hint">Guardado em Todos os recursos</string>
+    <string name="drawer_nav_move_up">Mover para cima</string>
+    <string name="drawer_nav_move_down">Mover para baixo</string>
+    <string name="drawer_nav_pin">Mostrar na barra lateral</string>
+    <string name="drawer_nav_unpin">Remover da barra lateral</string>
     <string name="drawer_recent">Recentes</string>
     <string name="drawer_delete_title">Excluir esta conversa?</string>
     <string name="drawer_delete_body">“%1$s” e os arquivos dela serão excluídos.</string>

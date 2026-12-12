@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">مساعدك الشخصي على هاتفك، ينجز المهام نيابةً عنك</string>
     <string name="about_check">التحقق من وجود تحديثات</string>
-    <string name="drawer_update">تحديث</string>
     <string name="about_check_sub">احصل على الإصدارات الجديدة من GitHub Releases</string>
     <string name="about_check_sub_new">يتوفر إصدار جديد</string>
     <string name="about_up_to_date">محدّث</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">الإصدار %1$s؛ ينشئ على الجهاز رمز QR لربط WeChat. %2$s</string>
     <string name="licenses_note_commonmark">الإصدار %1$s (مع امتدادي الجداول والشطب)؛ يحلّل Markdown في الإجابات إلى بنية لعرضها. %2$s</string>
     <string name="licenses_note_jsoup">الإصدار %1$s؛ يحوّل HTML إلى نص مقروء عند قراءة صفحات الويب دون متصفح. %2$s</string>
+    <string name="licenses_note_haze">الإصدار %1$s؛ يرسم تأثير الزجاج لحقل البحث وزر المحادثة الجديدة أسفل الشريط الجانبي. %2$s</string>
     <string name="licenses_note_xterm">الإصدار %1$s (و %2$s)؛ محاكي الطرفية في صفحة طرفية المستخدم. %3$s</string>
     <string name="licenses_note_shizuku">الإصدار %1$s (api و provider)؛ يرتبط بخدمة المساعد المحلية عبر الواجهة الرسمية فقط عندما يكون Shizuku مثبتًا وقيد التشغيل ومصرّحًا له على الجهاز. %2$s</string>
     <string name="licenses_note_mcp_logos">رموز أيقونات العلامات التجارية المحددة في صفحات دليل الخدمات وقائمتها وإدارتها مرخصة بـ CC0 1.0؛ وتبقى كل علامة ملكًا لصاحبها وتُستخدم فقط لتمييز الخدمات القابلة للاتصال.</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">내 휴대전화 속 개인 비서, 일을 대신 해 줘요</string>
     <string name="about_check">업데이트 확인</string>
-    <string name="drawer_update">업데이트</string>
     <string name="about_check_sub">GitHub Releases에서 새 버전 받기</string>
     <string name="about_check_sub_new">새 버전이 있어요</string>
     <string name="about_up_to_date">최신 버전</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">버전 %1$s. 기기에서 WeChat 연결용 QR 코드를 만듭니다. %2$s</string>
     <string name="licenses_note_commonmark">버전 %1$s(표, 취소선 확장 포함). 답변의 Markdown을 구조로 해석해 표시합니다. %2$s</string>
     <string name="licenses_note_jsoup">버전 %1$s. 브라우저 없이 웹페이지를 읽을 때 HTML을 읽을 수 있는 텍스트로 바꿉니다. %2$s</string>
+    <string name="licenses_note_haze">버전 %1$s. 사이드바 아래 검색창과 새 채팅 버튼의 유리 효과를 그립니다. %2$s</string>
     <string name="licenses_note_xterm">버전 %1$s(및 %2$s). 사용자 터미널 화면의 터미널 에뮬레이터. %3$s</string>
     <string name="licenses_note_shizuku">버전 %1$s(api 및 provider). 기기에 Shizuku가 설치·실행·승인된 경우에만 공식 API로 로컬 도우미 서비스에 연결합니다. %2$s</string>
     <string name="licenses_note_mcp_logos">서비스 카탈로그·목록·관리 화면의 브랜드 윤곽 아이콘 글리프 자체는 CC0 1.0입니다. 각 브랜드 로고는 해당 브랜드의 소유이며 연결 가능한 서비스를 표시하는 데만 씁니다.</string>

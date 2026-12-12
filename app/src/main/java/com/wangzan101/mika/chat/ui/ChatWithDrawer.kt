@@ -91,7 +91,7 @@ fun ChatWithDrawer(
     conversationTitle: (String) -> String? = { null },
     /** 侧栏搜索用的索引;没有时侧栏不显示搜索框。 */
     search: ConversationSearch? = null,
-    /** 开了个人助手时为非空:侧栏格子里多一格。 */
+    /** 侧栏功能列表里各功能点了做什么。 */
     onPlans: () -> Unit = {},
     onMiniApps: () -> Unit = {},
     onFiles: () -> Unit = {},

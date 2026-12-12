@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">Telefonunuzdaki kişisel asistanınız, işlerinizi sizin için halleder</string>
     <string name="about_check">Güncellemeleri denetle</string>
-    <string name="drawer_update">Güncelle</string>
     <string name="about_check_sub">Yeni sürümleri GitHub Releases\'tan alın</string>
     <string name="about_check_sub_new">Yeni sürüm mevcut</string>
     <string name="about_up_to_date">Güncel</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">Sürüm %1$s; WeChat bağlama QR kodunu cihazda oluşturur. %2$s</string>
     <string name="licenses_note_commonmark">Sürüm %1$s (tablo ve üstü çizili uzantılarıyla); yanıtlardaki Markdown’ı görüntülemek için yapıya dönüştürür. %2$s</string>
     <string name="licenses_note_jsoup">Sürüm %1$s; tarayıcı açmadan web sayfası okurken HTML’i okunabilir metne çevirir. %2$s</string>
+    <string name="licenses_note_haze">Sürüm %1$s; kenar çubuğunun altındaki arama kutusu ve yeni sohbet düğmesinin cam efektini çizer. %2$s</string>
     <string name="licenses_note_xterm">Sürüm %1$s (ve %2$s); kullanıcı terminali sayfasındaki terminal öykünücüsü. %3$s</string>
     <string name="licenses_note_shizuku">Sürüm %1$s (api ve provider); yalnızca Shizuku cihazda kurulu, çalışır ve yetkili olduğunda resmi API ile yerel yardımcı hizmete bağlanır. %2$s</string>
     <string name="licenses_note_mcp_logos">Hizmet kataloğu, listesi ve yönetim sayfalarındaki marka anahat simgelerinin glifleri CC0 1.0’dır; her marka logosu yine kendi sahibine aittir ve yalnızca bağlanabilir hizmetleri tanıtmak için kullanılır.</string>

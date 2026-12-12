@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">دستیار شخصی شما در گوشی، برای انجام کارهایتان</string>
     <string name="about_check">بررسی به‌روزرسانی‌ها</string>
-    <string name="drawer_update">به‌روزرسانی</string>
     <string name="about_check_sub">دریافت نسخه‌های جدید از GitHub Releases</string>
     <string name="about_check_sub_new">نسخهٔ جدید موجود است</string>
     <string name="about_up_to_date">به‌روز است</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">نسخه %1$s؛ کد QR اتصال WeChat را روی دستگاه می‌سازد. %2$s</string>
     <string name="licenses_note_commonmark">نسخه %1$s (با افزونه‌های جدول و خط‌خورده)؛ Markdown پاسخ‌ها را برای نمایش به ساختار تبدیل می‌کند. %2$s</string>
     <string name="licenses_note_jsoup">نسخه %1$s؛ هنگام خواندن صفحه‌های وب بدون مرورگر، HTML را به متن خوانا تبدیل می‌کند. %2$s</string>
+    <string name="licenses_note_haze">نسخه %1$s؛ جلوه شیشه‌ای کادر جستجو و دکمه گفتگوی جدید را در پایین نوار کناری می‌کشد. %2$s</string>
     <string name="licenses_note_xterm">نسخه %1$s (و %2$s)؛ شبیه‌ساز ترمینال در صفحه ترمینال کاربر. %3$s</string>
     <string name="licenses_note_shizuku">نسخه %1$s (api و provider)؛ فقط وقتی Shizuku روی دستگاه نصب، اجرا و مجاز شده باشد از راه API رسمی به سرویس کمکی محلی وصل می‌شود. %2$s</string>
     <string name="licenses_note_mcp_logos">خود نقش‌های آیکون‌های طرح‌دار برندها در صفحه‌های فهرست، کاتالوگ و مدیریت سرویس‌ها CC0 1.0 هستند؛ نشان هر برند همچنان از آنِ همان برند است و فقط برای شناساندن سرویس‌های قابل اتصال به کار می‌رود.</string>

@@ -85,6 +85,13 @@
     <string name="drawer_plans">Zamanlanmış görevler</string>
     <string name="memory_and_skills">Bellek ve beceriler</string>
     <string name="drawer_browser">Tarayıcı</string>
+    <string name="drawer_all_features">Tüm özellikler</string>
+    <string name="drawer_nav_pinned_hint">Kenar çubuğunda göster</string>
+    <string name="drawer_nav_more_hint">Tüm özellikler içinde</string>
+    <string name="drawer_nav_move_up">Yukarı taşı</string>
+    <string name="drawer_nav_move_down">Aşağı taşı</string>
+    <string name="drawer_nav_pin">Kenar çubuğunda göster</string>
+    <string name="drawer_nav_unpin">Kenar çubuğundan kaldır</string>
     <string name="drawer_recent">Son</string>
     <string name="drawer_delete_title">Bu sohbet silinsin mi?</string>
     <string name="drawer_delete_body">\“%1$s\” ve içindeki dosyalar silinecek.</string>

@@ -60,6 +60,13 @@
     <string name="drawer_plans">کارهای زمان‌بندی‌شده</string>
     <string name="memory_and_skills">حافظه و مهارت‌ها</string>
     <string name="drawer_browser">مرورگر</string>
+    <string name="drawer_all_features">همه قابلیت‌ها</string>
+    <string name="drawer_nav_pinned_hint">نمایش در نوار کناری</string>
+    <string name="drawer_nav_more_hint">در همه قابلیت‌ها</string>
+    <string name="drawer_nav_move_up">انتقال به بالا</string>
+    <string name="drawer_nav_move_down">انتقال به پایین</string>
+    <string name="drawer_nav_pin">نمایش در نوار کناری</string>
+    <string name="drawer_nav_unpin">حذف از نوار کناری</string>
     <string name="drawer_recent">اخیر</string>
     <string name="drawer_delete_title">این گفتگو حذف شود؟</string>
     <string name="drawer_delete_body">«%1$s» و فایل‌های داخل آن حذف می‌شوند.</string>

@@ -18,7 +18,7 @@ internal object SettingsSearchIndex {
     private val DATA = R.string.settings_data_privacy
     private val SYSTEM = R.string.settings_system
     private val ADVANCED = R.string.settings_advanced
-    /** 侧栏格子里的功能不在设置里,搜索照样能找到,位置写「侧栏」。 */
+    /** 侧栏功能列表里的功能不在设置里,搜索照样能找到,位置写「侧栏」。 */
     private val SIDEBAR = R.string.settings_path_sidebar
 
     private fun pageItem(
@@ -157,7 +157,7 @@ internal object SettingsSearchIndex {
 
         SettingsSearchEntry("about", SettingsDestination.About, R.string.settings_about, listOf(SYSTEM)),
 
-        // 侧栏格子里的功能,和侧栏一样的顺序
+        // 侧栏功能列表里的功能,和侧栏默认顺序一样
         SettingsSearchEntry("plans", SettingsDestination.Plans, R.string.drawer_plans, listOf(SIDEBAR)),
         SettingsSearchEntry("miniapps", SettingsDestination.MiniApps, R.string.miniapp_flag_title, listOf(SIDEBAR)),
         SettingsSearchEntry("files", SettingsDestination.Files, R.string.file_library_title, listOf(SIDEBAR)),

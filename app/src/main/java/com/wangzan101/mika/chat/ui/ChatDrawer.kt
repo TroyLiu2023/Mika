@@ -13,7 +13,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -39,7 +42,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,7 +61,9 @@ import com.wangzan101.mika.ui.theme.MikaType
 import com.wangzan101.mika.ui.theme.WordmarkWeight
 
 /**
- * 侧栏:从起始边随聊天卡片一起滑出。顶部是标志;功能格子;搜索框和新对话一行;中间是进行中(段标题右边进「后台屏」页)和最近的对话;最底下设置和关于并排。
+ * 侧栏:从起始边随聊天卡片一起滑出。顶部左边是标志,右边是设置(要处理的问题或有新版时带小红点);
+ * 下面是功能列表(长按拖动排序,「全部功能」那一行是分界线),再下面是进行中(段标题右边进「后台屏」页)、项目、置顶和最近的对话;
+ * 最底下悬着搜索框和新对话两块玻璃,对话从它们下面滚过。点搜索框进入搜索:功能列表收起,只列结果,搜索栏跟着键盘上移。
  * 打开和关上由外面的抽屉管,这里只摆内容,点了什么交给回调。
  */
 @Composable
@@ -72,7 +81,7 @@ fun ChatDrawer(
     searchFilter: SearchArchiveFilter = SearchArchiveFilter.All,
     onSearchFilterChange: (SearchArchiveFilter) -> Unit = {},
     onNew: () -> Unit,
-    /** 开了个人助手时为非空:格子里多一格「个人助手」。 */
+    /** 功能列表里各功能点了做什么。 */
     onPlans: () -> Unit = {},
     onMiniApps: () -> Unit = {},
     onFiles: () -> Unit = {},
@@ -85,7 +94,7 @@ fun ChatDrawer(
     onSettings: () -> Unit,
     onOpen: (DrawerConversation) -> Unit,
     onAbout: () -> Unit = {},
-    /** 有新版本:「关于 Mika」带小红点。 */
+    /** 有新版本:设置带小红点(设置首页里有更新入口)。 */
     aboutDot: Boolean = false,
     /** 长按一条存过的对话:在它原地弹出操作菜单(置顶、改名、删除);带上那一行在窗口里的位置和大小。 */
     onActions: (DrawerConversation, Rect) -> Unit = { _, _ -> },
@@ -132,8 +141,13 @@ fun ChatDrawer(
     }
     val selectedCount = selected.count { it in selectableIds }
     val allSelected = selectableIds.isNotEmpty() && selectedCount == selectableIds.size
-    // 搜索时把几个入口收起来，把高度让给结果;清空后原样回来。搜索框在入口上面，位置不跳
+    // 点进搜索框就进入搜索:功能列表收起,底栏换成浅灰搜索框加「取消」;有字时列表换成结果
+    var searchFocused by remember { mutableStateOf(false) }
+    val searchMode = canSearch && !selecting && !archivedView && (searchFocused || query.isNotBlank())
     val searchActive = canSearch && !selecting && !archivedView && query.isNotBlank()
+    val focusManager = LocalFocusManager.current
+    val haze = remember { HazeState() }
+    val barShown = !selecting && !archivedView
     Column(
         modifier.fillMaxHeight().then(if (permanent) Modifier else Modifier.widthIn(max = DrawerWidth)).fillMaxWidth()
             .background(containerColor)
@@ -141,44 +155,27 @@ fun ChatDrawer(
             .testTag("drawer"),
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp, bottom = 10.dp),
+            Modifier.fillMaxWidth().height(60.dp).padding(start = 22.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            MikaLogo(32.dp, corner = 9.dp)
+            MikaLogo(34.dp, corner = 10.dp)
             Text("Mika", Modifier.weight(1f), style = MikaType.Title.copy(fontWeight = WordmarkWeight), color = c.ink)
             // 多选从长按菜单进;进去以后这里换成「取消」,返回键同样能退出
             if (selecting) HeaderAction(stringResource(R.string.cancel), "drawer-select-cancel", c.ink2, onExitSelect)
+            else SettingsButton(dot = aboutDot || !readiness(check).second, onClick = onSettings)
         }
-        if (!searchActive && !selecting && !archivedView) {
-            // 用户自己的东西和常用功能都在顶上的格子里;设置里只放配置
-            val entries = listOfNotNull(
-                DrawerEntry(MikaIcons.Clock, stringResource(R.string.drawer_plans), "drawer-plans", onPlans),
-                DrawerEntry(MikaIcons.Apps, stringResource(R.string.miniapp_flag_title), "drawer-miniapps", onMiniApps),
-                DrawerEntry(MikaIcons.Paperclip, stringResource(R.string.file_library_title), "drawer-files", onFiles),
-                DrawerEntry(MikaIcons.Star, stringResource(R.string.recommendations_title), "drawer-saved-tasks", onSavedTasks),
-                DrawerEntry(MikaIcons.Globe, stringResource(R.string.drawer_browser), "drawer-browser", onBrowser),
-                DrawerEntry(MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
-                DrawerEntry(MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
-                DrawerEntry(MikaIcons.Heart, stringResource(R.string.memory_and_skills), "drawer-memory", onMemory),
-            )
-            DrawerShortcuts(entries, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-            if (permanent) onShowScreen?.let {
-                Column(Modifier.padding(horizontal = 12.dp)) { NavEntry(MikaIcons.Screens, stringResource(R.string.screens_preview), onClick = it) }
-            }
-        }
-        // 搜索框和新对话一行,挨着下面的对话列表:管对话的放在一起。正在搜索时按钮让开、搜索框占满;
-        // 还没有对话(没东西可搜,不显示搜索框)时这一行只留按钮,靠右;多选、归档时整行收起
-        if (!selecting && !archivedView) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            ) {
-                if (canSearch) DrawerSearchField(query, onQueryChange, Modifier.weight(1f))
-                if (!searchActive) NewConversationButton(onNew)
-            }
-        }
+        // 用户自己的东西和常用功能;设置里只放配置
+        val entries = listOf(
+            DrawerEntry("saved", MikaIcons.Star, stringResource(R.string.recommendations_title), "drawer-saved-tasks", onSavedTasks),
+            DrawerEntry("plans", MikaIcons.Clock, stringResource(R.string.drawer_plans), "drawer-plans", onPlans),
+            DrawerEntry("files", MikaIcons.Folder, stringResource(R.string.file_library_title), "drawer-files", onFiles),
+            DrawerEntry("browser", MikaIcons.Globe, stringResource(R.string.drawer_browser), "drawer-browser", onBrowser),
+            DrawerEntry("mini", MikaIcons.Cube, stringResource(R.string.miniapp_flag_title), "drawer-miniapps", onMiniApps),
+            DrawerEntry("calls", MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
+            DrawerEntry("memory", MikaIcons.Book, stringResource(R.string.memory_and_skills), "drawer-memory", onMemory),
+            DrawerEntry("teach", MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
+        )
         // 搜索时搜索框下面按归档状态筛;归档视图里没有搜索,自然也没有这一行
         if (searchActive) SearchArchiveFilterRow(searchFilter, onSearchFilterChange)
         // 普通列表的滚动位置在抽屉收起和切入搜索/归档期间保留;收起时不挂载 LazyColumn,避免空列表把位置夹回顶部
@@ -193,6 +190,7 @@ fun ChatDrawer(
         val terms = remember(query) { ConversationSearch.termsOf(query) }
         // 归档视图按本周 / 本月 / 更早分组;分组也跟着列表走
         val archiveGrouping = remember(archived) { archiveGroups(archived, System.currentTimeMillis()) }
+        Box(Modifier.fillMaxWidth().weight(1f).imePadding()) {
         if (open) {
             key(mode) {
                 val list = when (mode) {
@@ -212,7 +210,11 @@ fun ChatDrawer(
                         list.requestScrollToItem(0)
                     }
                 }
-                LazyColumn(Modifier.fillMaxWidth().weight(1f).lazyListScrollbar(list), state = list) {
+                LazyColumn(
+                    Modifier.fillMaxSize().hazeSource(haze).lazyListScrollbar(list), state = list,
+                    // 底下留出玻璃底栏的高度,最后一条也能滚上来露出
+                    contentPadding = PaddingValues(bottom = if (barShown) 84.dp else 12.dp),
+                ) {
                     if (searchActive) {
                         item("h-search") { SectionLabel(stringResource(R.string.drawer_search_results)) }
                         // 扫正文期间一直提示;标题命中已经列出来时也提示,表示结果还会补全
@@ -240,6 +242,17 @@ fun ChatDrawer(
                             }
                         }
                     } else {
+                        // 功能列表一直占着第一项,搜索、多选时只是不画:整项拿掉再放回会让列表按下一项定位,回来时功能列表被滚到上面看不见
+                        item("nav") {
+                            if (!searchMode && !selecting) {
+                                Column {
+                                    DrawerNavList(entries, Modifier.padding(top = 2.dp, bottom = 4.dp))
+                                    if (permanent) onShowScreen?.let {
+                                        Column(Modifier.padding(horizontal = 12.dp)) { NavEntry(MikaIcons.Screens, stringResource(R.string.screens_preview), onClick = it) }
+                                    }
+                                }
+                            }
+                        }
                         if (sections.running.isNotEmpty()) {
                             // 「进行中」这一段的右边进「后台屏」页:看每个在跑的任务正在用哪个 App、实时画面
                             item("h-running") { RunningLabel(onScreens) }
@@ -303,41 +316,36 @@ fun ChatDrawer(
                     if (!searchActive && !selecting && !archivedView && archived.isNotEmpty()) {
                         item("archive-entry") { ArchiveEntry(archived.size, onOpenArchive) }
                     }
-                    item(DRAWER_END_KEY) { Box(Modifier.height(12.dp)) }
+                    item(DRAWER_END_KEY) { Box(Modifier.height(1.dp)) }
                 }
             }
-        } else {
-            Box(Modifier.fillMaxWidth().weight(1f))
+        }
+        if (barShown) {
+            // 屏幕最底下一层淡淡的渐变,对话滑到玻璃附近慢慢变淡,不是一刀切断
+            if (!searchMode) {
+                Box(
+                    Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(96.dp)
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, c.bg.copy(alpha = 0.6f)))),
+                )
+            }
+            DrawerBottomBar(
+                haze, searching = searchMode, canSearch = canSearch,
+                query = query, onQueryChange = onQueryChange,
+                onFocusChange = { searchFocused = it },
+                onCancel = {
+                    onQueryChange("")
+                    focusManager.clearFocus()
+                },
+                onNew = onNew,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
         }
         // 批量删除的进度 / 结果在底部停留几秒
         deleteBatch?.let { DeleteStatusBar(it) }
         archiveBatch?.let { ArchiveStatusBar(it) }
         if (!selecting) archiveUndo?.let { ArchiveUndoBar(it, onUndoArchive) }
-        if (selecting) {
-            SelectBar(selectedCount, allSelected, onSelectAll, archivedView, onArchiveSelected, onUnarchiveSelected, onDeleteSelected)
-        } else {
-            // 设置固定在侧栏最底下靠左;有新版时右边才出现「更新」带红点,点它进「关于 Mika」
-            Row(
-                Modifier.fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp).testTag("drawer-footer"),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SettingsEntry(onSettings)
-                // 右边:有新版时是「更新」,否则是此刻的状态
-                if (aboutDot) NavEntry(MikaIcons.Refresh, stringResource(R.string.drawer_update), Modifier, dot = true, onClick = onAbout)
-                else {
-                    val (state, ok) = readiness(check)
-                    Row(
-                        Modifier.height(46.dp).padding(horizontal = 12.dp).testTag("drawer-status"),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    ) {
-                        Box(Modifier.size(6.dp).background(if (ok) c.ok else c.warnSolid, CircleShape))
-                        Text(state, style = MikaType.Hint, color = if (ok) c.ink3 else c.warn)
-                    }
-                }
-            }
-        }
+        if (selecting) SelectBar(selectedCount, allSelected, onSelectAll, archivedView, onArchiveSelected, onUnarchiveSelected, onDeleteSelected)
     }
 }
 

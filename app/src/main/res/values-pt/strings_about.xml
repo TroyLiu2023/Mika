@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">Seu assistente pessoal no celular, resolvendo as coisas por você</string>
     <string name="about_check">Verificar atualizações</string>
-    <string name="drawer_update">Atualizar</string>
     <string name="about_check_sub">Baixe novas versões pelo GitHub Releases</string>
     <string name="about_check_sub_new">Nova versão disponível</string>
     <string name="about_up_to_date">Atualizado</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">Versão %1$s; gera no aparelho o QR code de vinculação do WeChat. %2$s</string>
     <string name="licenses_note_commonmark">Versão %1$s (com as extensões de tabelas e tachado); converte o Markdown das respostas em estrutura para exibição. %2$s</string>
     <string name="licenses_note_jsoup">Versão %1$s; converte HTML em texto legível ao ler páginas da web sem navegador. %2$s</string>
+    <string name="licenses_note_haze">Versão %1$s; desenha o efeito de vidro da busca e do botão de nova conversa na parte inferior da barra lateral. %2$s</string>
     <string name="licenses_note_xterm">Versão %1$s (e %2$s); o emulador de terminal da página de terminal do usuário. %3$s</string>
     <string name="licenses_note_shizuku">Versão %1$s (api e provider); conecta-se ao serviço auxiliar local pela API oficial somente quando o Shizuku está instalado, em execução e autorizado no aparelho. %2$s</string>
     <string name="licenses_note_mcp_logos">Os glifos dos ícones de contorno de marcas nas páginas de catálogo, lista e gerenciamento de serviços são CC0 1.0; cada marca continua pertencendo ao seu titular e é usada só para identificar serviços conectáveis.</string>

@@ -84,6 +84,13 @@
     <string name="drawer_plans">Tugas terjadwal</string>
     <string name="memory_and_skills">Memori &amp; keterampilan</string>
     <string name="drawer_browser">Browser</string>
+    <string name="drawer_all_features">Semua fitur</string>
+    <string name="drawer_nav_pinned_hint">Tampilkan di bilah samping</string>
+    <string name="drawer_nav_more_hint">Disimpan di Semua fitur</string>
+    <string name="drawer_nav_move_up">Pindahkan ke atas</string>
+    <string name="drawer_nav_move_down">Pindahkan ke bawah</string>
+    <string name="drawer_nav_pin">Tampilkan di bilah samping</string>
+    <string name="drawer_nav_unpin">Hapus dari bilah samping</string>
     <string name="drawer_recent">Terbaru</string>
     <string name="drawer_delete_title">Hapus obrolan ini?</string>
     <string name="drawer_delete_body">“%1$s” dan berkas di dalamnya akan dihapus.</string>

@@ -85,6 +85,13 @@
     <string name="drawer_plans">Scheduled tasks</string>
     <string name="memory_and_skills">Memory &amp; skills</string>
     <string name="drawer_browser">Browser</string>
+    <string name="drawer_all_features">All features</string>
+    <string name="drawer_nav_pinned_hint">Show in sidebar</string>
+    <string name="drawer_nav_more_hint">Kept in All features</string>
+    <string name="drawer_nav_move_up">Move up</string>
+    <string name="drawer_nav_move_down">Move down</string>
+    <string name="drawer_nav_pin">Show in sidebar</string>
+    <string name="drawer_nav_unpin">Remove from sidebar</string>
     <string name="drawer_recent">Recent</string>
     <string name="drawer_delete_title">Delete this chat?</string>
     <string name="drawer_delete_body">“%1$s” and the files in it will be deleted.</string>

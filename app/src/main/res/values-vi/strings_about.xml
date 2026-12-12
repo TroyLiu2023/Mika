@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">Trợ lý cá nhân trên điện thoại của bạn, giúp bạn hoàn thành mọi việc</string>
     <string name="about_check">Kiểm tra cập nhật</string>
-    <string name="drawer_update">Cập nhật</string>
     <string name="about_check_sub">Nhận phiên bản mới từ GitHub Releases</string>
     <string name="about_check_sub_new">Có phiên bản mới</string>
     <string name="about_up_to_date">Đã là bản mới nhất</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">Phiên bản %1$s; tạo mã QR liên kết WeChat ngay trên máy. %2$s</string>
     <string name="licenses_note_commonmark">Phiên bản %1$s (kèm tiện ích bảng và gạch ngang); phân tích Markdown trong câu trả lời thành cấu trúc để hiển thị. %2$s</string>
     <string name="licenses_note_jsoup">Phiên bản %1$s; chuyển HTML thành văn bản dễ đọc khi đọc trang web mà không mở trình duyệt. %2$s</string>
+    <string name="licenses_note_haze">Phiên bản %1$s; vẽ hiệu ứng kính cho ô tìm kiếm và nút trò chuyện mới ở cuối thanh bên. %2$s</string>
     <string name="licenses_note_xterm">Phiên bản %1$s (và %2$s); trình giả lập terminal trên trang terminal của người dùng. %3$s</string>
     <string name="licenses_note_shizuku">Phiên bản %1$s (api và provider); chỉ kết nối dịch vụ trợ giúp cục bộ qua API chính thức khi Shizuku đã được cài, đang chạy và được cấp quyền trên máy. %2$s</string>
     <string name="licenses_note_mcp_logos">Bản thân glyph biểu tượng đường viền thương hiệu trên các trang danh mục, danh sách và quản lý dịch vụ dùng CC0 1.0; logo của từng thương hiệu vẫn thuộc về thương hiệu đó và chỉ dùng để nhận diện các dịch vụ có thể kết nối.</string>

@@ -84,6 +84,13 @@
     <string name="drawer_plans">예약 작업</string>
     <string name="memory_and_skills">메모리 및 스킬</string>
     <string name="drawer_browser">브라우저</string>
+    <string name="drawer_all_features">전체 기능</string>
+    <string name="drawer_nav_pinned_hint">사이드바에 표시</string>
+    <string name="drawer_nav_more_hint">전체 기능에 보관</string>
+    <string name="drawer_nav_move_up">위로 이동</string>
+    <string name="drawer_nav_move_down">아래로 이동</string>
+    <string name="drawer_nav_pin">사이드바에 표시</string>
+    <string name="drawer_nav_unpin">사이드바에서 제거</string>
     <string name="drawer_recent">최근</string>
     <string name="drawer_delete_title">이 채팅을 삭제할까요?</string>
     <string name="drawer_delete_body">“%1$s”과(와) 그 안의 파일이 삭제돼요.</string>

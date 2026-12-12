@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">Asisten pribadi di ponsel Anda, yang mengerjakan banyak hal untuk Anda</string>
     <string name="about_check">Periksa pembaruan</string>
-    <string name="drawer_update">Perbarui</string>
     <string name="about_check_sub">Dapatkan versi baru dari GitHub Releases</string>
     <string name="about_check_sub_new">Versi baru tersedia</string>
     <string name="about_up_to_date">Sudah terbaru</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">Versi %1$s; membuat kode QR penautan WeChat di perangkat. %2$s</string>
     <string name="licenses_note_commonmark">Versi %1$s (dengan ekstensi tabel dan coretan); mengurai Markdown dalam jawaban menjadi struktur untuk ditampilkan. %2$s</string>
     <string name="licenses_note_jsoup">Versi %1$s; mengubah HTML menjadi teks yang mudah dibaca saat membaca halaman web tanpa browser. %2$s</string>
+    <string name="licenses_note_haze">Versi %1$s; menggambar efek kaca pada kolom pencarian dan tombol obrolan baru di bawah bilah samping. %2$s</string>
     <string name="licenses_note_xterm">Versi %1$s (dan %2$s); emulator terminal di halaman terminal pengguna. %3$s</string>
     <string name="licenses_note_shizuku">Versi %1$s (api dan provider); menyambung ke layanan pembantu lokal lewat API resmi hanya jika Shizuku terpasang, berjalan, dan diizinkan di perangkat. %2$s</string>
     <string name="licenses_note_mcp_logos">Glif ikon garis merek di halaman katalog, daftar, dan pengelolaan layanan berlisensi CC0 1.0; setiap logo merek tetap milik mereknya dan hanya dipakai untuk menandai layanan yang dapat disambungkan.</string>

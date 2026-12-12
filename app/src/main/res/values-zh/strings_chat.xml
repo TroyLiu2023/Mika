@@ -84,6 +84,13 @@
     <string name="drawer_plans">定时任务</string>
     <string name="memory_and_skills">记忆与技能</string>
     <string name="drawer_browser">浏览器</string>
+    <string name="drawer_all_features">全部功能</string>
+    <string name="drawer_nav_pinned_hint">在侧边栏显示</string>
+    <string name="drawer_nav_more_hint">收在全部功能里</string>
+    <string name="drawer_nav_move_up">上移</string>
+    <string name="drawer_nav_move_down">下移</string>
+    <string name="drawer_nav_pin">放到侧边栏</string>
+    <string name="drawer_nav_unpin">从侧边栏移走</string>
     <string name="drawer_recent">最近</string>
     <string name="drawer_delete_title">删除这个对话？</string>
     <string name="drawer_delete_body">「%1$s」和里面的文件都会删掉。</string>

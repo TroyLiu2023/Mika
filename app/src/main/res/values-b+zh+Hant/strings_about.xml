@@ -2,7 +2,6 @@
 <resources>
     <string name="about_tagline">你手機上的私人助理，替你把事辦成</string>
     <string name="about_check">檢查更新</string>
-    <string name="drawer_update">更新</string>
     <string name="about_check_sub">從 GitHub 釋出頁取得新版本</string>
     <string name="about_check_sub_new">有新版本</string>
     <string name="about_up_to_date">已是最新</string>
@@ -124,6 +123,7 @@
     <string name="licenses_note_zxing">版本 %1$s，在本機產生微信綁定 QR 碼。%2$s</string>
     <string name="licenses_note_commonmark">版本 %1$s（含表格、刪除線擴充），把回答裡的 Markdown 解析成結構後顯示。%2$s</string>
     <string name="licenses_note_jsoup">版本 %1$s，不開瀏覽器讀網頁時把 HTML 解析成可讀文字。%2$s</string>
+    <string name="licenses_note_haze">版本 %1$s，畫側邊欄底部搜尋框和新對話的玻璃效果。%2$s</string>
     <string name="licenses_note_xterm">版本 %1$s（及 %2$s），使用者終端機頁的終端機模擬器。%3$s</string>
     <string name="licenses_note_shizuku">版本 %1$s（api 與 provider），僅在裝置已安裝、啟動並授權 Shizuku 時依官方 API 綁定本機助手服務。%2$s</string>
     <string name="licenses_note_mcp_logos">服務目錄／清單／管理頁的品牌輪廓圖示字形本體為 CC0 1.0；各品牌標誌仍歸各自品牌所有，僅用於「可連接的服務」標示。</string>

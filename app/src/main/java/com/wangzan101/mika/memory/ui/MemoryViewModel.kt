@@ -120,10 +120,10 @@ class MemoryViewModel(
     /** 手写新增([id] 为 null)或改一条([id] 给出):过了返回 null,没过返回原因给输入框自己显示(框还开着,打的字不丢)。 */
     fun save(id: String?, kind: MemoryKind, content: String, keywords: List<String>): String? {
         val source = MemorySource("manual", atMs = clock())
-        val result = if (id == null) store.add(kind, content, keywords, source) else store.update(id, content, keywords, source)
+        // 用户自己手写的:他写什么存什么
+        val result = if (id == null) store.add(kind, content, keywords, source, userAsked = true) else store.update(id, content, keywords, source, userAsked = true)
         return when ((result.exceptionOrNull() as? MemoryRejected)?.code) {
             null -> null
-            "sensitive" -> tr(R.string.memory_sensitive)
             "too_long" -> tr(R.string.memory_too_long)
             "memory_full" -> tr(R.string.memory_full)
             "unavailable" -> tr(R.string.memory_unavailable)
@@ -177,7 +177,8 @@ class MemoryViewModel(
         // 别家标准格式的导入技能原样保存,不按 Mika 的五小节校验(敏感内容导入时只提示)
         val checked = if (p.drafts()[draftId]?.standardImport == true) null
             else edited ?: p.drafts()[draftId]?.takeIf { it.imported }?.markdown
-        val problem = checked?.let { SkillDrafter.validate(it, toolNames, scriptTool, runnableScripts) }
+        // 用户收下(改过)的就是他要的:不再按密码、号码拦
+        val problem = checked?.let { SkillDrafter.validate(it, toolNames, scriptTool, runnableScripts, userAsked = true) }
         if (problem != null) {
             local.update { it.copy(message = SKILL_PROBLEMS[problem] ?: tr(R.string.skill_bad_format)) }
             return
@@ -256,7 +257,7 @@ class MemoryViewModel(
             skillsChanged()
             return null
         }
-        SkillDrafter.validate(text, toolNames, scriptTool, runnableScripts)?.let { return SKILL_PROBLEMS[it] ?: tr(R.string.skill_bad_format) }
+        SkillDrafter.validate(text, toolNames, scriptTool, runnableScripts, userAsked = true)?.let { return SKILL_PROBLEMS[it] ?: tr(R.string.skill_bad_format) }
         p.update(name) { it.copy(markdown = PersonalSkills.withName(text, name)) } ?: return tr(R.string.skill_changed)
         skillsChanged()
         return null
@@ -277,7 +278,6 @@ class MemoryViewModel(
 
     companion object {
         private val SKILL_PROBLEMS get() = mapOf(
-            "sensitive" to tr(R.string.memory_sensitive),
             "invalid_name" to tr(R.string.skill_invalid_name),
             "missing_description" to tr(R.string.skill_missing_description),
             "missing_section" to tr(R.string.skill_missing_section),

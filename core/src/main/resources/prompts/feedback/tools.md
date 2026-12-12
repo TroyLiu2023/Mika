@@ -366,9 +366,6 @@ Check whether the order is already paid. If the task includes payment, complete 
 ## skill.quote_not_from_user
 quote is not something the user said in this conversation. Save a skill only when the user asked for it; quote their exact words.
 
-## skill.sensitive
-Nothing was saved: the skill contains a password, code, card or ID number, key or similar. Remove it and use a placeholder like <参数>.
-
 ## skill.invalid_name
 Nothing was saved: name in the front matter must be lowercase letters, digits and hyphens, like order-coffee.
 
@@ -433,7 +430,7 @@ Saved as your own conclusion, not as something the user said: it contains detail
 The new content or keywords contain details (names, numbers, addresses) that are neither in the entry as it stands nor in what the user said in this conversation. Nothing was changed; do not retry it with the same details. Tell the user it was not changed and why.
 
 ## memory.sensitive
-Mika does not remember this kind of information (passwords, codes, card or ID numbers, keys).
+This is your own conclusion, not the user's words, and it holds a password, code, card or ID number or key, so it was not saved. If the user wants it remembered, they can tell you the value themselves.
 
 ## memory.full
 Memory is full; the user needs to tidy it up in settings. Continue the task.
@@ -656,7 +653,7 @@ Earlier turns in this conversation: {{count}}. turn counts back from the most re
 No detailed record of this turn is kept any more (only recent tasks keep one); what it ended with is in outcome.
 
 ## approval.unavailable
-This step changes or deletes something and needs the user's OK, but this run cannot ask the user, so it was not run. Do it another way that only reads, or tell the user what you would need to do.
+This step needs the user's OK, or is not done for a task started from here, and nobody can be asked in this run, so it was not run. Do not try it another way; finish the rest and say in your answer which step was not done and that it is waiting for the user.
 
 ## root.denied
 su refused to run the command: root access for Mika was denied or taken back in the root manager. Do not try again; tell the user, or do the task without root.

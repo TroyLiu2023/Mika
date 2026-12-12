@@ -102,14 +102,14 @@ fun FooterNote(text: String, modifier: Modifier = Modifier, color: Color = Color
     )
 }
 
-/** 一行摘要 + 可展开的「详情」:默认只显示 [summary],点「详情」展开 [detail] 全文。间距由调用方用 [modifier] 给。 */
+/** 一行摘要 + 可展开的「详情」:默认只显示 [summary](可以为空,只留「详情」),点「详情」展开 [detail] 全文。间距由调用方用 [modifier] 给。 */
 @Composable
 fun DetailNote(summary: String, detail: String, modifier: Modifier = Modifier) {
     var open by rememberSaveable { mutableStateOf(false) }
     val reduce = MikaTheme.reduceMotion
     val chevronAngle by animateFloatAsState(if (open) 90f else 0f, MikaMotion.switch(reduce), label = "detail-chevron")
     Column(modifier) {
-        Text(summary, style = MikaType.Hint, color = MikaTheme.colors.ink3)
+        if (summary.isNotBlank()) Text(summary, style = MikaType.Hint, color = MikaTheme.colors.ink3)
         if (detail.isNotBlank()) {
             Row(
                 Modifier.clickable { open = !open }.padding(top = 4.dp),

@@ -43,7 +43,6 @@
     <string name="memory_was">كان: %1$s</string>
     <string name="memory_content">المحتوى</string>
     <string name="memory_keywords">الكلمات المفتاحية (مفصولة بمسافات)</string>
-    <string name="memory_sensitive">لا أتذكر هذا النوع من المعلومات</string>
     <string name="memory_too_long">يجب أن يتراوح طول الذاكرة بين 1 و200 حرف</string>
     <string name="memory_length">%1$d / %2$d حرف</string>
     <string name="memory_full">الذاكرة ممتلئة؛ احذف بعض العناصر أولًا</string>

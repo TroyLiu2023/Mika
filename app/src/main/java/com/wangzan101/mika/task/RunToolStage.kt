@@ -3,10 +3,8 @@ package com.wangzan101.mika.task
 import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.core.screen.uistate.IdleScroll
-import com.wangzan101.mika.core.cap.web.PagePacing
 import com.wangzan101.mika.core.screen.uistate.PlacePace
 import kotlin.random.Random
-import com.wangzan101.mika.core.action.OutwardPacing
 import com.wangzan101.mika.settings.ui.StatusCopy
 import com.wangzan101.mika.cap.sandbox.GrantedFolderFiles
 import com.wangzan101.mika.cap.sandbox.SandboxDirs
@@ -17,7 +15,6 @@ import com.wangzan101.mika.core.agent.AgentLoop
 import com.wangzan101.mika.core.run.record.RunEvent
 import com.wangzan101.mika.core.agent.TaskState
 import com.wangzan101.mika.core.run.RunOrigin
-import com.wangzan101.mika.core.run.Attendance
 import com.wangzan101.mika.core.cap.sandbox.FolderFileImporter
 import com.wangzan101.mika.channel.AndroidChannelOwnerPort
 import com.wangzan101.mika.core.run.ChildAgentRunner
@@ -31,6 +28,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
 import com.wangzan101.mika.core.assembly.toolDispatcher
+import com.wangzan101.mika.core.assembly.pagePacing
 import com.wangzan101.mika.core.cap.web.WEB
 
 // 运行装配:工具分发器
@@ -76,7 +74,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         }
     }
     // 各来源能拿到哪些能力统一查 OriginCapabilities;下面只再叠加本次运行的条件
-    val allowed = OriginCapabilities.of(provenance.origin)
+    val allowed = OriginCapabilities.of(provenance)
     // 对话里有通知提醒(第三方文字)时和电脑交来的任务一样:不管「自主模式」开没开,付款照样先问
     val runApproval = approvalControl.start(alwaysAsk = allowed.alwaysAskPayments || noticeTainted).also { approval = it }
     // 插件:环境变量、工具规格、提示词钩子共用同一个脚本入口
@@ -101,7 +99,8 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
             sink.event(RunEvent.State(System.currentTimeMillis(), "vision_fallback", "${from.name} -> ${to.name}"))
         })
     }
-    // 子代理(spawn_agent):手机上的对话和电脑交来的任务(MCP)都给;子任务和主任务同一套确认,MCP 里付款照样先问
+    // 子代理(spawn_agent):机主自己的任务(手机上、私聊渠道、定时)和电脑交来的任务(MCP)都给;子任务和主任务同一套确认,MCP 里付款照样先问。
+    // 子任务和主任务一样能点、能滑、能填:一次只派一个时共用主任务的手机屏(主任务这时在等它),并排派的各开一个网页标签页
     val childRunner = if (allowed.childAgents && web != null) ChildAgentRunner(
         create = { childSpec, childResources ->
             val childWeb = if (childSpec.parallelChild) {
@@ -109,12 +108,13 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
                     metrics.densityDpi, childResources, env.evalHooks.webAssetLoaders)
             } else web
             val childTools = toolDispatcher(accessedPhone, model.capabilities.vision,
-                web = childWeb, webPacing = { PagePacing.human() }, webPlacePace = { PlacePace.of(catalog.sitePace(it)) },
+                web = childWeb, webPacing = { pace.pagePacing() }, webPlacePace = { PlacePace.of(catalog.sitePace(it)) },
                 webIdleScroll = { IdleScroll(Random.Default) },
                 appPacing = { pace.appPacing() }, appTempo = { pace.of(it).tempo }, appCapped = { pace.capped(it) }, appIdleScroll = { IdleScroll(Random.Default) },
                 vision = visionService, imageOps = BitmapImageOps,
                 sandbox = sandbox, workspace = { workspaceKey.wire }, runSpec = childSpec,
                 conversationId = conversationId, inlineScreen = speed.inlineScreen,
+                stableRefs = speed.inlineScreen, deepLinks = speed.deepLinks,
                 sandboxBudgetMs = sandboxBudgetMs,
                 adaptiveVision = speed.adaptiveVision,
                 // 子代理也能搜、能不开浏览器读网页:并行查资料时不必都退回浏览器
@@ -125,18 +125,19 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
                 // 子任务跟着询问 / 自主;询问时它也过关卡,子任务里花钱的一步一律不做
                 confirmations = runApproval.gate(), approvals = runApproval, autonomous = runApproval.startedAutonomous,
                 promptTransform = { promptHook.transform(it) },
-                reviewFinalAnswer = false, flags = speed, outwardPacing = OutwardPacing.human(), personaLabel = personaLabel)
+                // 子任务也操作手机(一次只派一个时,见 SpawnAgent):和主任务同一道每步关卡,也不碰 Mika 自己的界面
+                gate = gate?.let { g -> stepGate(ph, g) { childTools.surface } } ?: {}, selfPackage = service.packageName,
+                reviewFinalAnswer = false, flags = speed, outwardPacing = pace.outwardPacing(), personaLabel = personaLabel)
         },
         store = (service.application as MikaApp).childRuns,
         ownerAlive = { job?.isActive == true },
     ).also { children = it } else null
-    // 自身端口:只给手机上、有用户的 UI 主任务;子任务、条件检查、定时、渠道、MCP 都没有。
+    // 自身端口:只给手机上的 UI 主任务;子任务、条件检查、定时、渠道、MCP 都没有。
     // 状态只读工具一直给;操作类工具等用户打开「允许 Mika 操作自己的界面」。
     val selfPort = if (allowed.selfPort && !conditionCheck) {
         (service.application as? MikaApp)?.let { app -> com.wangzan101.mika.self.AndroidSelfPort(app, conversationId, key) }
     } else null
-    val deviceImports = if (allowed.deviceImports &&
-        provenance.attendance != Attendance.Unattended && !runSpec.readOnly) {
+    val deviceImports = if (allowed.deviceImports && !runSpec.readOnly) {
         DeviceWorkspaceImports(SandboxDirs(service), sandbox::freeBytes, DeviceImportStore.get(service),
             resolveWorkspace = { workspaceKey }, conversationIdFor = { conversationId },
             limits = { FeatureFlags.get(service).attachmentLimits() }) // 每次导入现取档位,与聊天附件同一套
@@ -171,8 +172,8 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         taskMemory = taskMemory,
         utterances = utterances, conversationId = conversationId,
         web = web,
-        // 同一个网站一页一页看:换页前补足停留,不连着秒开
-        webPacing = { PagePacing.human() },
+        // 同一个网站一页一页看:操作节奏选了慢一些的档位时换页前补足停留;「快」只等页面加载完
+        webPacing = { pace.pagePacing() },
         // 停留时像人一样把页面轻轻滚几下
         webIdleScroll = { IdleScroll(Random.Default) },
         // 在 App 里一步一步操作:动作之间停一会儿,限制浏览快慢的 App 停得更久、屏数有上限
@@ -227,11 +228,11 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         skillFetch = com.wangzan101.mika.skills.SkillSources.fetch,
         // 这个对话之前几轮的运行记录(只读;history_read 只认 runSpec 里这个对话的轮次)
         runRecords = RunStore(service).reader(),
-        // 这两天的通知原文和存着的各天、各周、各月的归纳(主动能力攒下的):只给用户在手机上发起的任务;主动能力没开时不去碰它
+        // 这两天的通知原文和存着的各天、各周、各月的归纳(主动能力攒下的):给机主自己的任务;主动能力没开时不去碰它
         notices = if (allowed.notices && !conditionCheck && FeatureFlags.get(service).proactive()) {
             (service.application as MikaApp).proactive.noticeSource()
         } else null,
-        // 机主结果推送:机主绑了渠道就给手机 UI 主任务,发不发由模型按用户的话定;绑定快照、复查与同文幂等都在发送器一侧
+        // 机主结果推送:机主绑了渠道就给机主自己的任务,发不发由模型按用户的话定;绑定快照、复查与同文幂等都在发送器一侧
         channelOwner = if (allowed.channelOwner && !conditionCheck) {
             AndroidChannelOwnerPort(service.application as MikaApp, key).takeIf { it.channels().isNotEmpty() }
         } else null,

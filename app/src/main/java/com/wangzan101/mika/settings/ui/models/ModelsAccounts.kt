@@ -8,6 +8,9 @@ import androidx.compose.ui.platform.testTag
 import com.wangzan101.mika.core.model.ModelRole
 import com.wangzan101.mika.settings.Provider
 import com.wangzan101.mika.settings.ProviderConfig
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import com.wangzan101.mika.ui.components.DetailNote
 import com.wangzan101.mika.ui.components.FooterNote
 import com.wangzan101.mika.ui.components.GroupCard
 import com.wangzan101.mika.ui.components.ListRow
@@ -25,7 +28,7 @@ internal fun ChatGptConnection(ui: ModelSetupUi, state: ListState?, actions: Pro
     val c = MikaTheme.colors
     val account = ui.chatGptAccount
     val signedIn = account?.signedIn == true
-    GroupCard(note = if (signedIn) ModelsCopy.CHATGPT_PLAN_NOTE else ModelsCopy.CHATGPT_SIGNED_OUT_NOTE) {
+    GroupCard(note = if (signedIn) ModelsCopy.CHATGPT_PLAN_NOTE else null) {
         ListRow(null, ModelsCopy.STATUS, first = true) {
             when {
                 !signedIn -> RowValue(ModelsCopy.CHATGPT_SIGNED_OUT, ValueTone.Warn)
@@ -90,6 +93,8 @@ internal fun AccountConnection(ui: ModelSetupUi, p: Provider, state: ListState?,
         }
     }
     (ui.manualPick[p.id] as? ListState.Failed)?.let { FooterNote(it.message, Modifier.testTag("set-main-failed"), color = c.bad) }
-    if (signedIn && kind == SignInKind.Xai) FooterNote(ModelsCopy.XAI_403_NOTE, Modifier.testTag("account-403-note"), color = c.warn)
+    if (signedIn && kind == SignInKind.Xai) {
+        DetailNote(ModelsCopy.XAI_403_LINK, ModelsCopy.XAI_403_NOTE, Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp).testTag("account-403-note"))
+    }
     failure?.let { FooterNote(it, color = c.bad) }
 }

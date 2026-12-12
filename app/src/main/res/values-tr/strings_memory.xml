@@ -43,7 +43,6 @@
     <string name="memory_was">Öncekiydi: %1$s</string>
     <string name="memory_content">İçerik</string>
     <string name="memory_keywords">Anahtar kelimeler (boşlukla ayrılmış)</string>
-    <string name="memory_sensitive">Bu tür bilgileri hatırlamıyorum</string>
     <string name="memory_too_long">Bir bellek 1 ila 200 karakter olmalıdır</string>
     <string name="memory_length">%1$d / %2$d karakter</string>
     <string name="memory_full">Bellek dolu; önce birkaçını silin</string>

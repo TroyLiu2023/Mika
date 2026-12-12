@@ -106,6 +106,9 @@ internal fun TaskService.begin(newGoal: String, requestedConversation: String?,
         brief = brief, preauthorizedCallNumber = preauthorizedCallNumber, miniappScope = miniappScope, miniappFeed = miniappFeed)
 }
 
+/** 群聊里起的任务(含群聊里建的定时计划到点起的)记成群聊:能力照旧收着,见 [RunProvenance.ownerTask]。 */
+private fun RunProvenance.inChat(peer: ChannelPeer?): RunProvenance = if (peer?.group != null) copy(groupChat = true) else this
+
 /** 数据来源的 Run（[scope] 不为 null）给人看的那句，见 [TaskRun.feedTitle]；别的 Run 不读清单，为 null。 */
 private fun TaskService.feedTitle(scope: String?, goal: String): String? = scope?.let {
     runCatching { com.wangzan101.mika.miniapp.MiniApps.get(this).feedRunTitle(it, goal) }.getOrNull()
@@ -149,7 +152,7 @@ internal fun TaskService.startNew(newGoal: String, requestedConversation: String
         is StartResult.Queued -> {
             nameConversation(store, conversationId, newGoal, provenance)
             r.run.conversationEpoch = epoch
-            r.run.provenance = provenance
+            r.run.provenance = provenance.inChat(channelPeer)
             r.run.triggerWindowKey = triggerKey
             r.run.triggerActionGoal = triggerActionGoal
             r.run.triggerCondition = triggerCondition
@@ -184,7 +187,7 @@ internal fun TaskService.startNew(newGoal: String, requestedConversation: String
             // 清空成功标准、运行编号,状态置为「正在准备」
             val run = r.run
             run.conversationEpoch = epoch
-            run.provenance = provenance
+            run.provenance = provenance.inChat(channelPeer)
             run.triggerWindowKey = triggerKey
             run.triggerActionGoal = triggerActionGoal
             run.triggerCondition = triggerCondition

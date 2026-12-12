@@ -120,7 +120,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.wangzan101.mika.workflow.WorkflowRuntime(
             com.wangzan101.mika.workflow.WorkflowStore(
                 java.io.File(filesDir, com.wangzan101.mika.workflow.WorkflowStore.FILE),
-                com.wangzan101.mika.settings.KeystoreKeyCipher("mika-workflows"),
+                com.wangzan101.mika.backup.PlainData.codec("mika-workflows"),
             ),
             com.wangzan101.mika.settings.MikaPause.get(this),
         ) { dispatch -> TaskService.startWorkflow(this, dispatch.attemptId) }
@@ -467,7 +467,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     val savedChecklists by lazy {
         com.wangzan101.mika.chat.SavedChecklistStore(
             java.io.File(filesDir, com.wangzan101.mika.chat.SavedChecklistStore.FILE),
-            com.wangzan101.mika.settings.KeystoreKeyCipher("mika-saved-checklists"),
+            com.wangzan101.mika.backup.PlainData.codec("mika-saved-checklists"),
         )
     }
 
@@ -783,6 +783,8 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         }
         // One-time legacy voice migration before any migrated consumer is initialized; a failure retains legacy behavior.
         t.step("legacy voice migration") { runCatching { migrateLegacyVoice() } }
+        // 以前加密存的非秘密数据(工作流、记忆、人设……)一次改写成明文,换手机时随系统备份带走;要在这些存储读写之前
+        t.step("plain data migration") { runCatching { com.wangzan101.mika.backup.PlainData.migrate(this) } }
         scope.launch(Dispatchers.IO) {
             // 上次进程在复制或绑定分享草稿途中退出时留下的临时文件;目录至多保留一份有效草稿。正在导入的附件它会留着。
             runCatching { sharedDrafts.cleanup() }

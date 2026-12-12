@@ -35,6 +35,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.wangzan101.mika.R
+import com.wangzan101.mika.channel.ui.ChannelDetails
 import com.wangzan101.mika.channel.ui.ChannelGroupMentionSection
 import com.wangzan101.mika.core.cap.slack.SlackApi
 import com.wangzan101.mika.core.cap.slack.SlackAuthException
@@ -46,7 +47,6 @@ import com.wangzan101.mika.slack.SlackRuntime
 import com.wangzan101.mika.ui.QrCodeImage
 import com.wangzan101.mika.ui.components.ButtonKind
 import com.wangzan101.mika.ui.components.ButtonSize
-import com.wangzan101.mika.ui.components.CapabilityTag
 import com.wangzan101.mika.ui.components.GroupCard
 import com.wangzan101.mika.ui.components.GroupLabel
 import com.wangzan101.mika.ui.components.Hairline
@@ -54,7 +54,6 @@ import com.wangzan101.mika.ui.components.ListRow
 import com.wangzan101.mika.ui.components.MikaButton
 import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.MikaSwitch
-import com.wangzan101.mika.ui.components.PageIntro
 import com.wangzan101.mika.ui.components.PageScaffold
 import com.wangzan101.mika.ui.components.StateCard
 import com.wangzan101.mika.ui.components.TileTone
@@ -159,7 +158,6 @@ fun SlackSettingsScreen(
             onBack()
         },
     ) {
-        PageIntro(stringResource(R.string.slack_intro))
 
         val bound = account
         if (bound == null) {
@@ -173,7 +171,6 @@ fun SlackSettingsScreen(
                     ListRow(
                         icon = MikaIcons.Copy,
                         title = stringResource(R.string.slack_step1_item1_title),
-                        subtitle = stringResource(R.string.slack_step1_item1_sub),
                         first = true,
                         onClick = copyManifest,
                     ) {
@@ -456,7 +453,6 @@ fun SlackSettingsScreen(
                 ListRow(
                     icon = MikaIcons.Message,
                     title = stringResource(R.string.slack_receive_title),
-                    subtitle = stringResource(R.string.slack_receive_subtitle),
                     onClick = {
                         val target = !bound.enabled
                         scope.launch {
@@ -547,21 +543,12 @@ fun SlackSettingsScreen(
             )
         }
 
-        GroupLabel(stringResource(R.string.slack_capabilities_title))
-        GroupCard(note = stringResource(R.string.slack_footer)) {
-            ListRow(null, stringResource(R.string.slack_cap_text), first = true) {
-                CapabilityTag(stringResource(R.string.slack_supported))
-            }
-            ListRow(null, stringResource(R.string.slack_cap_images)) {
-                CapabilityTag(stringResource(R.string.slack_supported))
-            }
-            ListRow(null, stringResource(R.string.slack_cap_long_replies)) {
-                CapabilityTag(stringResource(R.string.slack_supported))
-            }
-            ListRow(null, stringResource(R.string.slack_cap_phone)) {
-                CapabilityTag(stringResource(R.string.slack_supported))
-            }
-        }
+        val supported = stringResource(R.string.slack_supported)
+        ChannelDetails(
+            listOf(stringResource(R.string.slack_footer), stringResource(R.string.slack_group_old_app)),
+            stringResource(R.string.slack_capabilities_title),
+            listOf(R.string.slack_cap_text, R.string.slack_cap_images, R.string.slack_cap_long_replies, R.string.slack_cap_phone).map { stringResource(it) to supported },
+        )
     }
 
     if (confirmUnbind) {

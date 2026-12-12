@@ -43,7 +43,6 @@
     <string name="memory_was">Sebelumnya: %1$s</string>
     <string name="memory_content">Isi</string>
     <string name="memory_keywords">Kata kunci (pisahkan dengan spasi)</string>
-    <string name="memory_sensitive">Saya tidak mengingat informasi semacam ini</string>
     <string name="memory_too_long">Memori harus 1 sampai 200 karakter</string>
     <string name="memory_length">%1$d / %2$d karakter</string>
     <string name="memory_full">Memori penuh; hapus beberapa dulu</string>

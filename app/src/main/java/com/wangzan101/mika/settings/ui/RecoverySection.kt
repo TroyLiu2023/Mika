@@ -228,7 +228,7 @@ fun RecentsExclusionSection(excluded: Boolean, onSet: (Boolean) -> Boolean) {
         ListRow(
             MikaIcons.EyeOff,
             tr(R.string.rec_exclude_recents),
-            tr(R.string.rec_exclude_recents_sub),
+            null,
             first = true,
             modifier = Modifier.focusHighlightTarget(SettingsFocusKey.RECENTS_EXCLUSION),
         ) {

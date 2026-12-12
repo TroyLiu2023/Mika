@@ -43,7 +43,6 @@
     <string name="memory_was">原来:%1$s</string>
     <string name="memory_content">内容</string>
     <string name="memory_keywords">检索词(空格分开)</string>
-    <string name="memory_sensitive">这类信息我不会记</string>
     <string name="memory_too_long">一条记忆要写 1 到 200 个字</string>
     <string name="memory_length">%1$d / %2$d 字</string>
     <string name="memory_full">记忆满了,先删掉几条</string>

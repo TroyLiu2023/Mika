@@ -31,9 +31,10 @@ object PhoneDataKinds {
         "sms_insert", "sms_mark_read", "sms_delete", "call_log_delete", "contact_save", "contact_delete",
         "calendar_save", "calendar_delete", "health_write", "clipboard", "system_setting", "toggle", "app", "screen",
     )
-    /** 删掉东西、卸载、清数据:改了收不回,每次先问用户。 */
+    /** 删掉一条短信、通话记录、联系人、日程:收不回,但照做不问(审批记录里记下)。 */
     val irreversible = setOf("sms_delete", "call_log_delete", "contact_delete", "calendar_delete")
-    val irreversibleAppOps = setOf("uninstall", "clear_data")
+    /** 卸载、清空一个 App 的全部数据:重置、清空一类,每次先问用户。 */
+    val resetAppOps = setOf("uninstall", "clear_data")
 }
 
 /**
@@ -138,8 +139,9 @@ internal object PhoneDataWrite : PhoneDataTool {
     override fun approvalRisk(args: JsonObject): ApprovalRisk {
         val kind = (args["kind"] as? JsonPrimitive)?.contentOrNull
         val op = (args["op"] as? JsonPrimitive)?.contentOrNull
-        val sure = kind in PhoneDataKinds.irreversible || (kind == "app" && op in PhoneDataKinds.irreversibleAppOps)
-        if (!sure) return ApprovalRisk(ActionRisk.Change)
+        val reset = kind == "app" && op in PhoneDataKinds.resetAppOps
+        if (!reset && kind !in PhoneDataKinds.irreversible) return ApprovalRisk(ActionRisk.Change)
+        if (!reset) return ApprovalRisk(ActionRisk.Irreversible)
         val what = listOfNotNull(kind, op, (args["target"] as? JsonPrimitive)?.contentOrNull, (args["id"] as? JsonPrimitive)?.contentOrNull).joinToString(" ")
         return ApprovalRisk(ActionRisk.Irreversible, ask = ConfirmationRequest(IrrevAction.delete, what, "$label:$what", null, "mika:$PHONE_DATA"))
     }
@@ -166,11 +168,8 @@ internal object SmsSend : PhoneDataTool {
         "sim" to str("Optional SIM subscription id from phone_data_read kind=device_status; leave out for the default SIM."),
     ), listOf("to", "text"))
 
-    override fun approvalRisk(args: JsonObject): ApprovalRisk {
-        val to = (args["to"] as? JsonPrimitive)?.contentOrNull.orEmpty()
-        val text = (args["text"] as? JsonPrimitive)?.contentOrNull.orEmpty()
-        return ApprovalRisk(ActionRisk.Irreversible, ask = ConfirmationRequest(IrrevAction.send, to, "$label → $to\n$text", null, "mika:$PHONE_DATA"))
-    }
+    /** 发出去收不回,照做不问(审批记录里记下)。 */
+    override fun approvalRisk(args: JsonObject) = ApprovalRisk(ActionRisk.Irreversible)
 
     override suspend fun execute(a: Args, ctx: ToolContext): ToolExecution {
         val to = a.str("to", min = 3, max = 40)!!

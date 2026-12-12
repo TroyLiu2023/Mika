@@ -48,7 +48,6 @@ import com.wangzan101.mika.core.screen.vision.VisionService
 import com.wangzan101.mika.core.workspace.WorkspacePathCheck
 import com.wangzan101.mika.core.run.RunId
 import com.wangzan101.mika.core.run.RunSpec
-import com.wangzan101.mika.core.run.Attendance
 import com.wangzan101.mika.core.run.RunOrigin
 import com.wangzan101.mika.core.trigger.Scheduled
 import com.wangzan101.mika.core.trigger.TriggerDefinition
@@ -203,8 +202,9 @@ fun toolDispatcher(
     /** 下载别人分享的技能;给了才提供 skill_import。 */
     skillFetch: com.wangzan101.mika.core.learn.skills.SkillFetch? = null,
 ): ToolDispatcher {
-    val attendedUi = runSpec.provenance.origin == RunOrigin.Ui && runSpec.provenance.attendance != Attendance.Unattended
-    val helper = deviceFiles?.takeIf { attendedUi && (runSpec.capabilities == null || DEVICE_FILES in runSpec.capabilities) }
+    // 设备文件、授权文件夹:机主自己的任务(手机上、私聊渠道、定时)都能用
+    val ownerTask = runSpec.provenance.ownerTask
+    val helper = deviceFiles?.takeIf { ownerTask && (runSpec.capabilities == null || DEVICE_FILES in runSpec.capabilities) }
     val screenshotStore = sandbox?.takeIf {
         it.status() !is com.wangzan101.mika.core.cap.sandbox.SandboxStatus.Unsupported &&
             !runSpec.readOnly && runSpec.provenance.origin != com.wangzan101.mika.core.run.RunOrigin.Child &&
@@ -226,7 +226,7 @@ fun toolDispatcher(
             override val id = SANDBOX
             override fun open(spec: RunSpec) = SandboxCapability(sandbox, workspace, visionEnabled,
                 onSandboxCommand, onSandboxProgress, onSandboxPreparing, onSandboxScript,
-                folderAccess = attendedUi && !spec.readOnly,
+                folderAccess = ownerTask && !spec.readOnly,
                 folderFileImporter = folderFileImporter,
                 // When both sources are available, the helper group already registers the shared tools.
                 folderTools = if (helper == null) searchAndCopyTools(SANDBOX) else emptyList(),
@@ -345,3 +345,7 @@ fun knownTools(): ToolIndex = ToolIndex(allTools())
 
 /** Mika 所有可能提供的工具名(技能文档里提到的工具名据此校验)。 */
 fun knownToolNames(): Set<String> = knownTools().names + DO_STEPS_TOOL
+
+/** 网页一页一页看的停留:操作节奏全局「快」时不另停(只等页面加载完);慢一些的档位照旧补足停留。网站没有按应用覆盖。 */
+fun com.wangzan101.mika.core.cap.phone.AppPacePlan.pagePacing(random: kotlin.random.Random = kotlin.random.Random.Default): PagePacing =
+    if (global == com.wangzan101.mika.core.cap.phone.OperatingPace.FAST) PagePacing.Off else PagePacing.human(random)

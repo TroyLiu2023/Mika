@@ -78,6 +78,12 @@ class TaskCenterState(lowRam: Boolean) {
     val _shownTask = MutableStateFlow<Pair<String, TaskState>?>(null)
     val shownTask: StateFlow<Pair<String, TaskState>?> = _shownTask.asStateFlow()
     fun run(conversationId: String): TaskRun? = _runs.value.firstOrNull { it.conversationId == conversationId }
+    /**
+     * 渠道里 [threadId] 这段对话回过来的话交给谁:先找在这段对话里等机主回答的任务(定时任务的提问发到机主私聊,
+     * 和它自己的对话不是一个),没有就按对话找。
+     */
+    fun asking(threadId: String): TaskRun? =
+        _runs.value.firstOrNull { it.askThread == threadId && it.activeAsk != null } ?: run(threadId)
     fun show(conversationId: String) { run(conversationId)?.show() }
 
     /**

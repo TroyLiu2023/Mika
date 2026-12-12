@@ -133,19 +133,20 @@ class MemoryViewModelTest {
         val vm = vm()
         assertEquals("一条记忆要写 1 到 200 个字", vm.save(null, MemoryKind.fact, "字".repeat(201), emptyList()))
         assertEquals("一条记忆要写 1 到 200 个字", vm.save(null, MemoryKind.fact, "   ", emptyList()))
-        assertEquals("这类信息我不会记", vm.save(null, MemoryKind.fact, "我的支付密码是123456", emptyList()))
         assertEquals(null, vm.ui.value.message)
         assertEquals(3, vm.ui.value.rows.size)
         // 改一条:同样把原因返回去,原内容不动
         val id = vm.ui.value.rows.first { it.kind == MemoryKind.fact }.id
-        assertEquals("这类信息我不会记", vm.save(id, MemoryKind.fact, "我的支付密码是123456", emptyList()))
+        assertEquals("一条记忆要写 1 到 200 个字", vm.save(id, MemoryKind.fact, "   ", emptyList()))
         assertEquals("用户住在张江", store.items.value.first { it.id == id }.content)
         assertEquals(null, vm.ui.value.message)
+        // 自己手写的密码也照存:是用户亲手让记的
+        assertEquals(null, vm.save(null, MemoryKind.fact, "我家 Wi-Fi 密码是 P@ssw0rd!", emptyList()))
         // 存得进去返回 null,内容落库
         assertEquals(null, vm.save(null, MemoryKind.fact, "用户的妈妈叫老妈", listOf("妈妈")))
         assertEquals(null, vm.save(id, MemoryKind.fact, "用户住在张江高科", listOf("家")))
         runCurrent()
-        assertEquals(4, vm.ui.value.rows.size)
+        assertEquals(5, vm.ui.value.rows.size)
         assertEquals("你手写的", vm.ui.value.rows.first { it.content == "用户的妈妈叫老妈" }.source)
         assertEquals("用户住在张江高科", vm.ui.value.rows.first { it.id == id }.content)
         assertEquals(null, vm.ui.value.message)
@@ -193,12 +194,9 @@ class MemoryViewModelTest {
         skills.putPending("d1", com.wangzan101.mika.core.learn.skills.PersonalSkill("meeting-notes", skillMd("meeting-notes", "## 步骤\n1. 点搜索"), com.wangzan101.mika.core.learn.skills.SkillStatus.pending, "r1", null, 0, emptyList()))
         val vm = skillsVm(skills)
         assertEquals(listOf("d1"), vm.ui.value.skills.drafts.map { it.id })
-        // 改过的全文同样过校验:缺小节、带敏感信息、提到没有的工具都不收
+        // 改过的全文同样过校验:缺小节、提到没有的工具都不收
         vm.approveSkill("d1", skillMd("meeting-notes", "## 步骤\n1. 点搜索框")); runCurrent()
         assertTrue(vm.ui.value.message!!.contains("五个小节"))
-        vm.dismissMessage()
-        vm.approveSkill("d1", fullMd("meeting-notes", "支付密码是123456")); runCurrent()
-        assertEquals("这类信息我不会记", vm.ui.value.message)
         vm.dismissMessage()
         vm.approveSkill("d1", fullMd("meeting-notes", "用 `missing_tool` 打开")); runCurrent()
         assertEquals("里面提到了 Mika 没有的工具", vm.ui.value.message)

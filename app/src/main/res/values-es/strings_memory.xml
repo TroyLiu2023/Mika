@@ -43,7 +43,6 @@
     <string name="memory_was">Antes: %1$s</string>
     <string name="memory_content">Contenido</string>
     <string name="memory_keywords">Palabras clave (separadas por espacios)</string>
-    <string name="memory_sensitive">No recuerdo este tipo de información</string>
     <string name="memory_too_long">Un recuerdo debe tener entre 1 y 200 caracteres</string>
     <string name="memory_length">%1$d / %2$d caracteres</string>
     <string name="memory_full">La memoria está llena; elimina algunos primero</string>

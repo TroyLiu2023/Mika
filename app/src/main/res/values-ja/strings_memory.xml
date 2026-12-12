@@ -43,7 +43,6 @@
     <string name="memory_was">以前: %1$s</string>
     <string name="memory_content">内容</string>
     <string name="memory_keywords">キーワード(スペースで区切る)</string>
-    <string name="memory_sensitive">この種類の情報は覚えません</string>
     <string name="memory_too_long">メモリは 1～200 文字にしてください</string>
     <string name="memory_length">%1$d / %2$d 文字</string>
     <string name="memory_full">メモリがいっぱいです。先にいくつか削除してください</string>

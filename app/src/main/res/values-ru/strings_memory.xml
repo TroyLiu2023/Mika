@@ -43,7 +43,6 @@
     <string name="memory_was">Было: %1$s</string>
     <string name="memory_content">Содержимое</string>
     <string name="memory_keywords">Ключевые слова (через пробел)</string>
-    <string name="memory_sensitive">Такую информацию я не запоминаю</string>
     <string name="memory_too_long">Запись в памяти должна содержать от 1 до 200 символов</string>
     <string name="memory_length">%1$d / %2$d символов</string>
     <string name="memory_full">Память заполнена; сначала удалите несколько записей</string>

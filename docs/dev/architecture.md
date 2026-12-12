@@ -132,7 +132,7 @@
 
 - `RunProvenance`(`core/run/RunProvenance.kt`)记这次运行从哪来、用户在不在:`RunOrigin` = Ui / Channel / Trigger / Mcp / Child;`Attendance` = Present / Reachable / Unattended。
 - 电脑(Mcp)派来的、定时或条件触发(Trigger)的任务,原文不是用户在对话里当场说的:开局上下文在原文前多一段来源说明(`ContextKind.TaskSource`,Mika 的说明、压缩时保留),写明它从哪来。系统提示词把用户存下的限制(记忆、个人技能里的「不要…」「只在…时」)当作常设规则:只有用户在对话里明说才放开,这种原文和它里面「不行就自己判断」之类的兜底句都放不开;冲突或条件不满足时不动目标 App,报告是哪条规则拦下的。
-- 各来源能拿到哪些能力(付款必问、子代理、自身端口、设备导入、建定时与管定时、通知原文、推机主渠道)只在 `OriginCapabilities`(`app/task/OriginCapabilities.kt`)这一张表里定义:手机 UI 全有;渠道只能建定时、管定时;MCP 有子代理且付款必问;定时与子任务都没有。`RunToolStage` 装工具时查表,再叠加条件检查、只读、有没有人在、功能开关等本次条件。
+- 各来源能拿到哪些能力(付款必问、子代理、自身端口、设备导入、建定时与管定时、通知原文、推机主渠道、存相册与媒体生成)只在 `OriginCapabilities`(`app/task/OriginCapabilities.kt`)这一张表里定义,按 `RunProvenance` 查:机主自己的任务(`RunProvenance.ownerTask`:手机上发起的、渠道私聊里机主交来的、定时触发的)能力一样,只有自身端口只给手机上发起的,建定时、管定时不给定时触发的;群聊里起的任务(`groupChat`,`TaskLaunchOps` 按对方是不是群设)只能建定时、管定时;MCP 有子代理且付款必问;子任务都没有。`RunToolStage` 装工具时查表,再叠加条件检查、只读、有没有人在、功能开关等本次条件。
 - 运行阶段 `RunPhase`:Queued、Preparing、Running、WaitingUser、Parked、Paused、Finishing、Aftercare、Ended、Interrupted。
 - 「这一步谁发起」是另一回事,见 §4 的 `Origin`。
 
@@ -202,7 +202,7 @@
 `WechatChannel`(`app/wechat/`)是第二渠道:单账号、本人私聊文字和图片,凭证加密保存在本机,独立前台服务长轮询,不建中继服务器,也不另建任务状态机。
 入站消息先写待处理账本再推进同步游标,`TaskCenter` 按渠道消息编号持久化去重后才确认;进程重启会先补交未登记消息。
 任务记录保存来源 `ChannelPeer`,提问、结果与 `RunRecovery` 都按来源路由。
-渠道接口 `Channel`、`ChannelGateway`(主人身份、提问编号对应、付款确认只能在能确认的渠道上做,`Channel.confirms`)在 `core/run/`;微信 `confirms=false`,付款确认与手机接管仍走手机。
+渠道接口 `Channel`、`ChannelGateway`(主人身份、提问编号对应、按钮确认只在有按钮的渠道上收,`Channel.confirms`;文字回「1」在哪个渠道都算同意,只认绑定的机主)在 `core/run/`;微信 `confirms=false`,拨号、重置清空在私聊里回「1」确认,付款确认与手机接管仍走手机。
 
 `TelegramChannel`(`app/telegram/`,协议客户端在 `core/cap/telegram/`)是同样形态的第三渠道:用户自建的 Telegram Bot,只收绑定主人的私聊文字和图片;bot token 加密保存在本机,配对时用户在 Telegram 里给 bot 发一次性 `/start` 配对码;独立前台服务长轮询 `getUpdates`,同样走 `ChannelGateway`、`TaskCenter` 去重和 `Outbox`,`confirms=false`。
 token 被拒(401/404,`isRevokedToken`)时和微信凭证失效一样关掉接收、状态改回「需要重新绑定」、停掉保活服务,不无限重试。
@@ -291,7 +291,6 @@ REST 和长连接都经 `NetProxy`。
 | `TurnPolicy` | 进度检查(仅有步数上限时)、空回复或被截断时提醒一次、工具调用漏成文字时退回一次、该跟进时提醒一次、回答换了语言时退回一次、最后一轮只给 `end_not_done`(仅有步数上限时) |
 | `StopRules` | 什么时候结束:放弃、守卫叫停(重复同一动作、没有进展、反复读、失败太多、沙箱打转)、模型失败、步数用完(仅有步数上限时) |
 | `BatchRunner` | `do_steps`:一次给 1–20 个已知动作,逐个执行、逐个核对;一步可带等待条件(`expect` 出现、`expect_gone` 消失、`expect_app` 前台 App 或页面地址、`wait_stable: true` 界面稳定,`timeout_s` 默认 8 秒、最多 20 秒),做完由代码读屏等到成立再做下一步,不再为「还在加载」问模型;弹框、别的包的窗口盖上来、换了 App 时提前停,结果里写 `wait`(`met`、`stopped`、`waited_ms`)。等待本身在 `core/screen/uistate/UntilWait.kt`,手机、网页共用,经端口的 `awaitChange`(无障碍事件 / 页面变动)醒来;等的时间在运行小结里算等待,不算操作 |
-| `IntentGate` | 对话界面发起的任务第一次要用非查阅类工具时,判断用户是在聊天、要查信息还是要办事;判为聊天就不带工具重答(重问时说明提议的那一步没有执行,回答里不说成已经做了、正在做,用户可能想要就说要做什么、只要开口,`conversation_intent`)。判断不出(调用失败,或回复不是三个词之一)时照主模型原来的决定执行;每次运行只判断一次(`AgentLoop.assessIntent`)。写记忆、查记进撤销用户自己的小应用(`miniapp_open/query/run/undo`)不经过这一判断,新建、改小应用照旧经过 |
 | `StuckAdvice` | 卡住时在工具结果里加建议;第二次卡住提示可以放弃 |
 | `NoticePolicy` | 看完一个界面后决定要不要补给模型对应 App/网站的知识 |
 | `GuideRecommender` | 开局的索引:按任务文字挑出最多 3 条 App/网站知识,另列出全部技能(内置的和在用、试用的个人技能),全文由模型用 `skill_read` 自己读 |
@@ -330,7 +329,7 @@ REST 和长连接都经 `NetProxy`。
 ## 4. 唯一执行入口与工具
 
 - **唯一入口**:所有改变外部世界的动作都经 `ActionExecutor`(`core/action/ActionExecutor.kt`)。`ToolDispatcher.execute` 要一个 `ActionPass`(`core/tool/ActionPass.kt`),它的构造函数是 internal,只有 `ActionExecutor` 能造,从编译层面杜绝绕过;只读调用走 `executeRead`,不是只读的会被拒绝。执行顺序固定:守卫 → 锁屏检查 → 不可逆动作检查与同意 → 执行 → 动作后核对 → 记录。
-- **对外动作之间的间隔**(`core/action/OutwardPacing.kt` 纯逻辑,`ActionExecutor` 照它等):不可逆判定认出的发送、提交(含一点就联系别人、投申请的按钮,如「立即沟通」「打招呼」「投递」「Say hi」「Easy Apply」)在同一网站(按可注册域名)或 App(按包名)里连着做时,第一次不等,之后和上一次至少隔 8–20 秒随机的一段,最近 30 分钟里做得越多上下限各加 0.5 / 1 秒,至多 30 秒;从上一次做完算起,中间读页面、想下一步的时间算在内,换不换页都算(换页的停留另由网页的节奏管)。
+- **对外动作之间的间隔**(`core/action/OutwardPacing.kt` 纯逻辑,`ActionExecutor` 照它等):不可逆判定认出的发送、提交(含一点就联系别人、投申请的按钮,如「立即沟通」「打招呼」「投递」「Say hi」「Easy Apply」)在同一网站(按可注册域名)或 App(按包名)里连着做时,只在操作节奏选了比「快」慢的档位(标准、像人,含按应用覆盖;网站跟随全局档位)的地方隔开(`AppPacePlan.outwardPacing`),默认「快」两次之间不另等;隔开时第一次不等,之后和上一次至少隔 8–20 秒随机的一段,最近 30 分钟里做得越多上下限各加 0.5 / 1 秒,至多 30 秒;从上一次做完算起,中间读页面、想下一步的时间算在内,换不换页都算(换页的停留另由网页的节奏管)。
   手机、网页同一个判定、同一套间隔;自主执行时判定照样跑来认对外动作(按模型手里那一屏,不另读屏),只是不拦。
   等在判定之后、动作开始之前,任务还能取消;等了多久记进这次调用的 `waitMs`,不算进操作用时。
   只由 App 的任务装上(`AgentLoop(outwardPacing = …)`),核心测试默认不等。
@@ -346,18 +345,18 @@ REST 和长连接都经 `NetProxy`。
   只读的任务里跑命令不给,沙箱一组没有入口,就一开始展开。
   子任务、定时触发和别的来源都一样。
   运行记录里展开记 `tools_opened`、预先展开记 `tools_preloaded`;`PromptVersion` 按每组都展开的样子算,同一版提示词不因这次展开了哪几组而不同。
-- **审批**:`ApprovalPolicy`(`core/action/Approval.kt`)只问一种动作:花钱的那一步(`Risk.payment`:不可逆判定认出的付款、下单,或屏上有带币种(¥、元、$)的应付金额时命中判定的对外、不可逆动作,见 `ClassifiedRisk`;繁体界面的字先换成简体,按同一套词表判,`core/screen/uistate/Hant.kt`)。
-  别的一律直接做:发送、发帖、提交、删除、联系别人、改账号或安全设置、往密码框里打字、看图找到却看不出是什么的点、读不出目标的点击,都不问。
-  花钱的一步只有手机上发起、用户在场时问(`Ask`);渠道、定时、MCP 发起的运行、子任务和无人在场的运行问不到人,一律拒绝(`approval_unavailable`)。
-  同意只有一种:只放行紧接着的那一个匹配操作(`ConfirmationGate`:同一 App、同类动作、对象在屏上、申报的金额在屏上,3 步内、中间没做别的写操作)。
+- **审批**:`ApprovalPolicy`(`core/action/Approval.kt`)只问三种动作:花钱的那一步(`Risk.payment`:不可逆判定认出的付款、下单,或屏上有带币种(¥、元、$)的应付金额时命中判定的不归类动作,见 `RiskJudge`、`ClassifiedRisk`;「真付钱才算付款」是规则:撤销、收尾一类的词(取消订单、确认收货、退款)和发送、提交、删除一样不算付款,免费的预约、报名按提交算,屏上有应付金额才算下单;繁体界面的字先换成简体,按同一套词表判,`core/screen/uistate/Hant.kt`),以及工具自己声明要问的(`Risk.ask`:拨号、卸载 App、清 App 数据、小应用清数据)。
+  别的一律直接做:发送、发短信、发帖、提交、删除(含删一条短信、通话记录、联系人、日程)、接听挂断电话、存视频、联系别人、改账号或安全设置、往密码框里打字、看图找到却看不出是什么的点、读不出目标的点击,都不问。
+  花钱的一步只有手机上发起、用户在场时问(`Ask`),别的来源一律拒绝(`approval_unavailable`)。工具声明要问的,机主自己的任务都问:手机上发起的在手机上问;渠道私聊里交来的在那个私聊里问(`ChannelInteraction` 发出 `Delivery.Ask.Kind.Confirm`,机主回「1」同意、回别的不同意,`ChannelGateway` + `ChannelCommands.isApproval`;没回复按原来的等待和超时算不同意);定时触发的问机主最近用过的绑定渠道(`TaskRun.askPeer`),没有可问的渠道就拒绝这一步(`approval_unavailable`)。群聊里起的、MCP、子任务遇到不可逆或要问的一步一律拒绝。
+  同意放行之后第一个匹配的操作(`ConfirmationGate`:同一 App、同类动作、对象在屏上、申报的金额在屏上),中间滑一下、点别处、返回都不作废,用过一次就没了。
   付款本身(判定是 pay)不经同意,交给用户亲手付(`hand_to_user`,reason=payment)。
   审批结论都记进运行记录(`RunEvent.Approval`,对外的、花钱的和没放行的),核查据此知道任务做过对外的事。
   没有审批档位,也没有任务内、长期授权。
 - **询问 / 自主**:全局一个开关,在设置 › 任务运行最前面的「做事方式」一组(「自主模式」,测试标签 `work-autonomous`),默认关即询问;值存在 `ApprovalStore` 的 JSON 里(`autonomous`)。
-  `ApprovalControl`(`settings/ApprovalControl.kt`)在每个任务开工时给一份 `RunApproval`(自主与否取全局的),`TaskRun` 据此装:询问时 `confirmations = ConfirmationGate()`、`autonomous = false`,花钱的一步被拦成 `confirmation_required`,下单一类由模型调 `request_confirmation`(必须写出屏上的金额,写不出金额的申请直接退回、不交给用户),用户在对话页的卡片、悬浮胶囊的卡片或通知上回答(只同意这一次 / 不同意;工具声明要问、不花钱的(`Risk.taskWide`,含打电话、发短信、删除这些不可逆的;付款和只在付款时问的 `request_confirmation` 不给)另有「本次任务内都允许」(`ConfirmChoice.Task`):`ConfirmationGate` 记下这一类(`SameKind`:动作、App 或能力、对象,不含内容),本任务里同类的下一步 `ConfirmDecision` 直接放行(这时不另留一次性同意;拨号的对象是号码),任务开始和结束时随 `reset` 清掉),回答经 `TaskService` → `TaskRun.confirm` → `RunInbox` 交给循环;自主时 `confirmations = null`、`autonomous = true`、不提供 `request_confirmation`,判定照跑(对外动作的间隔照样认)但连付款也不拦。
+  `ApprovalControl`(`settings/ApprovalControl.kt`)在每个任务开工时给一份 `RunApproval`(自主与否取全局的),`TaskRun` 据此装:询问时 `confirmations = ConfirmationGate()`、`autonomous = false`,花钱的一步被拦成 `confirmation_required`,下单一类由模型调 `request_confirmation`(必须写出屏上的金额,写不出金额的申请直接退回、不交给用户),用户在对话页的卡片、悬浮胶囊的卡片或通知上回答(只同意这一次 / 不同意;工具声明要问、不花钱的(`Risk.taskWide`,含打电话、卸载、清数据;付款和只在付款时问的 `request_confirmation` 不给)另有「本次任务内都允许」(`ConfirmChoice.Task`):`ConfirmationGate` 记下这一类(`SameKind`:动作、App 或能力、对象,不含内容),本任务里同类的下一步 `ConfirmDecision` 直接放行(这时不另留一次性同意;拨号的对象是号码),任务开始和结束时随 `reset` 清掉),回答经 `TaskService` → `TaskRun.confirm` → `RunInbox` 交给循环;自主时 `confirmations = null`、`autonomous = true`、不提供 `request_confirmation`,判定照跑(对外动作的间隔照样认)但连付款也不拦。
   换开关(`ApprovalControl.setAutonomous`)存下来管之后的任务,正在跑的任务都跟着换:开工时是询问的任务中途换成自主,下一步起不再拦(已经弹出的确认照常等回答);开工时是自主的任务中途换成询问,留给下一个任务(工具和提示词一个任务内不变)。
   悬浮胶囊里发起、接着聊的任务、子任务、定时触发都按这个开关;电脑经 CLI / MCP 交来的任务例外:`ApprovalControl.start(remote = true)` 一律按询问开工、不跟开关变,付款这一步在这类任务里永远不做(见「电脑连接」一节);子任务本来就只读,询问时它过关卡、花钱的一步一律拒绝。
-  定时任务这类无人在场的运行在询问模式下遇到花钱的一步不暂停等人:执行入口直接拒绝(`approval_unavailable`),模型照实说没做成哪一步,别的照常做完,结果照常通知。
+  定时任务这类无人在场的运行在询问模式下遇到花钱的一步不暂停等人:执行入口直接拒绝(`approval_unavailable`);遇到拨号、重置清空在机主的绑定渠道里问,没有渠道才拒绝;模型照实说没做成哪一步,别的照常做完,结果照常通知。
   自主模式下 `ConfirmationGate` 不存在,`ConfirmDecision.judge` 里自主的提前返回排在「不对 Mika 自己动手」(`ownApp`)检查之前,所以这层保护在自主模式下不生效;询问时 Mika 不操作自己。
 - **小应用**(`core/miniapp/MiniAppTools.kt`,除条件检查外的任务都装):`miniapp` 一组收着时只给入口 `miniapp_open`(列出用户的小应用),用到时展开 `miniapp_query`(只读 SQL)、`miniapp_run`(按清单里的动作写)、`miniapp_undo`(撤销一批写入)、`miniapp_save`(新建、改小应用,存成新版本);绑定了小应用的对话、话里提到某个小应用的名字、数据来源排的运行开局就展开(`MiniAppCapability.preload`)。
   前台对话和它派活开的子对话算同一个对话:小应用绑在建它的子对话上,同一个前台对话里后来开的子对话(「改一改」后用户说的话)也按绑定的对话开局(`MiniApps.boundInDesk`)。
@@ -390,7 +389,7 @@ REST 和长连接都经 `NetProxy`。
   Claude 5.1 起的模型还会校验回传的思考块:签名和产生它时的系统提示词、工具、前面的消息绑定,展开一组工具、压缩之后(还有步数用完的最后一轮、判成讨论时不给工具的那次重问)就对不上,部分账号和模型上直接回 400。
   被拒时 `AnthropicModel` 把这次带的思考块都去掉再发一次,同一个模型实例(每个任务一个,子任务共用)之后的请求也不再带它们(历史里照留),重发以后收到的照常回传。
   按线上字节查区 0 与只追加的是 `PrefixStabilityTest`(OpenAI 兼容接口)和 `PrefixStabilityAdaptersTest`(Responses、Anthropic、Gemini 和标缓存的兼容接口),跑同一个 30 步的假任务:区 0 只在展开时变,历史只在压缩时改写;后者还查回放的加密思考、思考签名与 thoughtSignature 每一步都带齐,Anthropic 一次请求的缓存标记不超过 4 个。
-- **token 预算**:开局上下文、记忆、之前几轮、App/网站知识都按 token 计(`TokenEstimate` 粗估):总额 8,000,Task 4,000,Knowledge 5,000,单份正文 2,000;记忆全量 4,000、检索 800;之前几轮 2,500(只剩一轮还超长时原话和结局分别截);结局判定、意图判断带的之前几轮 800。
+- **token 预算**:开局上下文、记忆、之前几轮、App/网站知识都按 token 计(`TokenEstimate` 粗估):总额 8,000,Task 4,000,Knowledge 5,000,单份正文 2,000;记忆全量 4,000、检索 800;之前几轮 2,500(只剩一轮还超长时原话和结局分别截);结局判定带的之前几轮 800。
   按 token 计后各语言占的上下文一样多:和原来按字数的额度比,英文能放的字多了约一倍,中文少了约三分之一;自带的 App/网站知识正文单份都在 2,000 以内。
   压缩时算「大结果」的线是 1,000 token(原来 4,000 字符对应的 token 数,英文和 JSON 结果的裁法不变)。
   工具和界面自己的上限(`maxChars`、`OutputClip`、网页读取与脚本结果、摘要字段、引用、技能文档等)仍按字符,没有改。
@@ -493,7 +492,7 @@ REST 和长连接都经 `NetProxy`。
   要不要起草也只看照着做了的:只读过、没照着做、这次自己办成的照样起草。
 - **查阅工具**(`core/general/LookupTools.kt`):`knowledge_search` / `knowledge_read` 查 App 与网站知识,`skill_search` / `skill_read` 查技能(内置的和个人的一起)。
 - **按用户要求写技能**(`core/general/SkillSave.kt`,内置技能 `skills/skill-authoring`):用户在任务里要新建、导入或改写一份技能时,模型照内置的「写技能」技能写好整份文档,用 `skill_save` 存成个人技能。
-  引文要出自用户本次说的话(页面、文件里的字不能让它写);和自学草稿过同一道校验(`SkillDrafter.validate`:名字、描述、五个小节、长度、工具名、敏感内容);内置技能的名字不能占,和待确认草稿同名的不收;改已有的一份要带上 `skill_read` 返回的 version(原文指纹前 12 位,对不上说明中途被改过)。
+  引文要出自用户本次说的话(页面、文件里的字不能让它写);和自学草稿过同一道校验(`SkillDrafter.validate`:名字、描述、五个小节、长度、工具名;用户亲口让存的不按密码、号码拦,自学草稿才查敏感内容);内置技能的名字不能占,和待确认草稿同名的不收;改已有的一份要带上 `skill_read` 返回的 version(原文指纹前 12 位,对不上说明中途被改过)。
   存下直接进试用、在「记忆与技能」里标明「按你的要求写下」(`meta.json` 的 `source: user`),办成一次转正式;改名、删除留在设置里。
   这次存过技能的运行不再另起自学草稿(`Eligibility`)。
   用户本次说的话(`UserUtterances`)不再跟着记忆开关:只在内存里、每个任务开始清空,记忆关着时 memory_* 工具照样不提供、也不拿它提取记忆。
@@ -549,14 +548,14 @@ REST 和长连接都经 `NetProxy`。
 
 - **记忆**(`core/learn/memory/`):三类 `MemoryKind`——事实、偏好、做法。
   事实和偏好记下即用、可撤销,做法要用户批准。
-  只从用户自己说的话里记(`UserUtterances`,带着屏幕、浏览器页的页面说明、引的 Mika 的回答、附件时只收用户打的字,引的他自己说过的话也收,`UserWords.said`),不从屏幕和网页内容里记;密码、验证码、卡号、证件号等由 `SensitiveFilter` 挡掉。
+  只从用户自己说的话里记(`UserUtterances`,带着屏幕、浏览器页的页面说明、引的 Mika 的回答、附件时只收用户打的字,引的他自己说过的话也收,`UserWords.said`),不从屏幕和网页内容里记。用户亲口让记、内容又出自他自己的话的(`memory_save`、`memory_edit`、设置里手写、`profile_edit`、自动提取里引的是让它记的那句)照存,密码、号码也一样(`MemoryStore.add(userAsked = true)`);没开口让记的自动提取和 Mika 自己归纳的(`inferred`)才由 `SensitiveFilter` 挡密码、验证码、卡号、证件号。技能同理:用户亲口让存、自己写和改的不查(`SkillDrafter.validate(userAsked = true)`),自学和导入的草稿照查。
   按这些规矩不收的写入是对那一条的答复,结果里标 `counts_as_failure=false`,不计入操作连续失败。
   开关「让 Mika 自己归纳着记」(默认关)打开后,用户本轮亲口让它记(认界面各语言里让它记的说法,见 `core/general/MemoryRequests.kt`)、引的又是让它记的那半句时,内容里带着用户没说过的具体值的也收,来源记成 `inferred`:开局注入、`memory_search` 的结果和记忆页都标明不是用户说的,交给核查时算工具查到的事实、不算用户给的事实。
   工具 `memory_save`、`memory_search`、`memory_edit`;保存的引文只认本次用户原话,唯一例外是上一轮用户明确确认了紧挨着的再上一轮助手建议或提问,且本轮要求保存时已讨论的内容;更新和删除不放宽到上一轮,必须用本轮明确请求和 `memory_search` 最近一次结果里的稳定编号;多候选时本轮引文还须包含该精确编号,未搜索、编号不在候选、编号重复或目标不清时不改,变更进现有结果卡并可撤销。
   任务结束后 `MemoryExtractor` 在后台从用户原话里提取(读过网页的运行不提取;还要求这次运行由对话界面发起、交出了回答,`RunLearning`)。
   开局注入记忆(`MemoryContext`):记忆总量在 `FULL_MAX_TOKENS` 以内就一条不落全给(置顶在前,其余按更新时间倒序),超了才退回只带置顶与检索到的相关条目(`MemoryIndex` 的 BM25),全量时做法也全给,检索时做法按相关度最多带 `MAX_PROCEDURES` 条;产品路径(`AgentLoop`)用自动模式,`Mode.Relevant` 保留老行为。
   另有单独的用户画像(`ProfileStore`,工具 `profile_edit`,改动从下一个任务起生效)。
-  记忆和画像用安卓密钥库里的密钥加密存储(`app/memory/EncryptedMemoryFile.kt`)。
+  记忆、画像和任务摘要明文存储(`app/memory/EncryptedMemoryFile.kt` 经 `PlainData.codec`),随安卓系统备份换机带走(见「备份」)。
   开关「使用记忆」「自动记住我说过的事」默认开,「让 Mika 自己归纳着记」默认关。
 - **模型**:四种接口——OpenAI 兼容(Chat Completions)、OpenAI Responses、Anthropic、Gemini(`core/model/`);另可用 ChatGPT 账号登录、用套餐额度(见下「Responses 与用 ChatGPT 登录」)。
   模型分三个用途 `ModelRole`:主模型、看图模型、轻量模型。
@@ -564,7 +563,7 @@ REST 和长连接都经 `NetProxy`。
   每个用途选什么都是用户明说的(`RoleChoices`,在 `app/settings/ProviderStore.kt`),没有按能力推断的默认分配:主模型是一个具体模型或还没选;看图是一个具体模型、「用主模型」或「不用」(新装默认不用);轻量是一个具体模型或「用主模型」(新装默认)。
   选择不按能力标记拦(`ProviderStore.choose` 不拒绝),选具体模型时把对应标记记下:选作主模型记工具调用、选作看图模型记看图,运行时按这两个标记决定发不发工具定义、附不附图;看图「用主模型」时 `configFor` 给出主模型那条配置并把看图标记当真(用户说了它能看图),主模型自己办事仍按它存着的标记。
   能力标签只作参考。
-  结局判定、记忆提取、意图判断、路线匹配优先用轻量模型;打开速度开关「简单步骤交给轻量模型」后简单步骤也交给它(`core/agent/ModelRouter.kt`,轻量模型不支持工具调用时不接手机步)。
+  结局判定、记忆提取、路线匹配、规划任务阶段优先用轻量模型;打开速度开关「简单步骤交给轻量模型」后简单步骤也交给它(`core/agent/ModelRouter.kt`,轻量模型不支持工具调用时不接手机步)。
   「看图定位已验证」(`Capabilities.groundingVerified`)在设置 › 开发者选项里改,作用在当前看图模型那条配置上(`ProviderStore.setVisionGroundingVerified`),没有看图模型时不显示。
   API Key 用密钥库加密保存(`app/settings/KeyCipher.kt`)。
 - **服务商预设**(`app/settings/ProviderPresets.kt`):预填接口类型、地址和能力初值,模型名和 Key 用户填。
@@ -631,7 +630,7 @@ REST 和长连接都经 `NetProxy`。
   `User-Agent` 是 `Mika/<版本>`(App 用 `BuildConfig.VERSION_NAME` 交给 `ProviderStore`,core 不写版本号)。
   有的服务商要求每段对话带一个固定的会话号(据此路由、复用提示词缓存,不带就拒绝):预设用 `ProviderPreset.sessionHeader` 声明头名(目前只有「OpenCode Go」的 `x-opencode-session`),连上时记在服务商上(`Provider.sessionHeader`,存在 `providers.json` 的 `services[].sessionHeader`;旧版本存下的没有这一项,读入时按地址对得上的预设补上)。
   没声明的服务商不发会话号,代码里不按服务商名字判断。
-  会话号是 `ModelSession.of(对话 id)`(UUID v3,不可逆,不把对话 id 本身发出去):`TaskEnvironment` 的三个模型工厂多一个 `ModelSession` 参数,`TaskRun` 按自己的对话建出主、轻量、看图模型,核查、意图判断、结局判定、停止后的交代都用这几个,`TaskService` 起对话标题时也按同一个对话 id 取;同一段对话里每次运行、每个旁路调用的会话号都一样,换一段对话就不同。
+  会话号是 `ModelSession.of(对话 id)`(UUID v3,不可逆,不把对话 id 本身发出去):`TaskEnvironment` 的三个模型工厂多一个 `ModelSession` 参数,`TaskRun` 按自己的对话建出主、轻量、看图模型,核查、结局判定、停止后的交代都用这几个,`TaskService` 起对话标题时也按同一个对话 id 取;同一段对话里每次运行、每个旁路调用的会话号都一样,换一段对话就不同。
   不属于任何对话的请求(列模型、连接测试)每次用 `ModelSession.fresh()` 的新号。
 - **明文 http**(`res/xml/network_security_config.xml`,清单里 `networkSecurityConfig` 引用):用户自己在本机、局域网跑的模型服务多半只有 http,所以整个 App 允许明文(`base-config cleartextTrafficPermitted="true"`),证书只信系统的。
   代码里没有别处拒绝 http:`ModelCatalog` 和适配器只要求是合法的 http(s) 地址,添加表单只要求以 `http://` 或 `https://` 开头。
@@ -686,7 +685,7 @@ REST 和长连接都经 `NetProxy`。
   打开选用途页或服务商页时,还没记住列表的服务商(例如旧版本迁移来的)列一次。
 - **Token 用量**(`core/model/usage/`):在源头记账,不靠各调用方自己记。
   App 里能调用的模型只从 `ProviderStore.modelFor` 拿(`buildModel` 是它私有的),出去前一律经 `metered` 套上计量(`MeteredModel.kt`):名字、能力照旧,异常原样抛出,逐段文字照常回调;每次调用结束记一笔——服务商 id、当时的服务商名、模型名、用途(`UsagePurpose`,就是拿模型时的 `ModelRole`:「用主模型」的看图、轻量调用记在看图、轻量名下),带用量的记输入(含缓存命中)、输出、缓存命中的 token,没报用量的、抛错的(含取消)只记次数,不估算。
-  主循环、结局判定、意图判断、看图、记忆提取、路线匹配、技能与 App 知识起草等旁路调用因此全都算上;列模型不是对话调用,不记。
+  主循环、结局判定、看图、记忆提取、路线匹配、技能与 App 知识起草等旁路调用因此全都算上;列模型不是对话调用,不记。
   Anthropic 流式回复的用量照接口文档按累计值取:`message_delta` 里带了整数值的字段(输出,也可能有输入和缓存)覆盖 `message_start` 的,没带的、null 或不是整数的沿用;有的兼容接口 `message_start` 里全是 0,真实数字只在 `message_delta` 里。
   账本 `UsageLedger` 按 UTC 整点 × 服务商 × 模型 × 用途累计(本地午夜落在整点中间时,午夜之后的部分另记一格,每日 Token 预算按本地日期算今天用了多少;本地时区每次现取,进程没退出时手机改了时区也跟着变),只存在本机 `files/usage-v1.json`(和其他设置一样是 JSON;键表一份,行是紧凑数组):记账只在内存里加,多线程安全,改动后约 2 秒由后台线程整份原子写出,进程被杀最多丢最后几秒;只留 400 天。
   统计 `UsageQuery` 是纯函数,本地时区在统计时换算:「24 小时」是滚动的最近 24 个整点(含此刻所在的小时)按小时分,「7 / 30 / 90 天」是含今天的本地日历日、「自定义」是本地起止日期(含两头),按天分,超过 45 天按周分(从第一天起每 7 天一格,`UsageStep`);一个整点桶按它开始的时刻落到本地那天(夏令时那天照样对)。
@@ -737,7 +736,7 @@ REST 和长连接都经 `NetProxy`。
 **每件事一份小结**(`core/run/record/RunMetrics.kt`):`RunMetrics.of(events)` 是纯函数,只看运行记录里的事件;时间都从开始事件算起(之前载入知识、连手机的准备不计)。
 - 总时长到结局事件(没结束的到最后一个事件,结局记 unfinished);结局另带失败类别(结局事件的 `kind`,即 `FailKind` 的小写名)和交出回答后判的结局。办成 = 报了成功(含没能核实的),且没被判成只办了一部分或办不到。
 - **第一次反馈**:开始到用户第一次看到这次运行的实际进展——最早一条真执行了的模型回复到手的时刻(回复事件的 `repliedAtMs`;带调用的回复执行完才记,所以另记到手时刻),这时界面显示它的进度说明、要做的事或回答;或最早一条活动(回放不经模型时第一步做完)。改派掉的轻量模型回复不算;回答逐段显示时第一段字更早,没有记录,不算。
-- **和模型来回**:模型回复事件数(主循环的请求,含改派掉的轻量模型回复);token 是这些回复的用量之和,没报用量的另计次数。旁路调用(意图判断、核查、看图、压缩)和失败重试不发回复事件:运行把 `RunUsageTally` 放进自己的协程上下文,`metered` 套上的模型每次请求顺手加一笔,收尾时记成一条 `RunEvent.ModelCalls`(全部请求、没报用量的次数和 token)。交出回答后的结局判定、记忆提取在这个上下文之外,只进 Token 用量页。
+- **和模型来回**:模型回复事件数(主循环的请求,含改派掉的轻量模型回复);token 是这些回复的用量之和,没报用量的另计次数。旁路调用(核查、看图、压缩)和失败重试不发回复事件:运行把 `RunUsageTally` 放进自己的协程上下文,`metered` 套上的模型每次请求顺手加一笔,收尾时记成一条 `RunEvent.ModelCalls`(全部请求、没报用量的次数和 token)。交出回答后的结局判定、记忆提取在这个上下文之外,只进 Token 用量页。
 - **时间去向**:模型思考是各回复的请求耗时之和(重试前失败的请求和退避另记);读屏 / 操作是顶层工具调用(模型调的、回放的)的执行耗时,按唯一执行入口给活动定的种类分(工具声明的风险是只读的算读,其余算操作),没有新加计时点。一批动作、页面脚本的外层调用耗时已含子步:子步里的读计入读,余下算操作,不重复计;等待、问用户、请确认、交给用户这类控制调用不算读也不算操作。其他 = 总时长减这三项:等用户、重试退避、控制调用、核查和其余开销。
 - **一步慢在哪**:执行入口(`ActionExecutor`)每次调用在协程上下文里装一个 `core/tool/StepTimer.kt`,`ScreenSession.withScreen` 等界面稳定、手机端口的 `EventClock.awaitQuiet` / `awaitChange`、网页端口的 `waitStable` 往里记等界面的时间(层层套的等待只量最外层),`TextInput` 一段一段打字记打字时间;手机端口的读屏(`snapshot` / `peek`)、截图(`screenshotPng`)、认字(`readVisibleText`)和动作本身(`verified` 里注入手势、按键那一下)也各记一项;连同为节奏停的(`waitMs`)记成 `tool_result.timing`(`StepTiming`:`settleMs` / `typeMs` / `paceMs` / `readMs` / `shotMs` / `ocrMs` / `gestureMs`,全是 0 不记)。
   各项互不重叠(套在另一项里的只算最外层,比如等界面里的读屏只算等界面),都含在那次调用的耗时里,减下来剩的是找控件、核对、拼结果;脚本、一批里的子步各装各的,不进外层。
@@ -831,7 +830,7 @@ REST 和长连接都经 `NetProxy`。
 流程(`app/workflow/`,入口在对话「＋」和设置 › 数据 › 常用任务)把几步固定的事存成模板(`WorkflowTemplate`,每步一句说明),用一段输入开始一次执行(`WorkflowRun`)。
 
 - **执行**(`WorkflowRuntime`):每一步作为一件任务交给 `TaskService`,在自己的对话里跑,提示里带这一步的说明、输入和上一步的结果;一步办完才派下一步。办不成或要用户处理时停下待确认,用户看过执行对话后可以重试这一步、填写已有结果或继续;也可以「此步完成后暂停」。
-- **存储**(`WorkflowStore`):模板和执行记在一份加密文件里,先写盘再派单。进程中途没了,正在跑的那一步不重放,标成中断等用户决定。
+- **存储**(`WorkflowStore`):模板和执行记在一份明文文件里(随系统备份带走),先写盘再派单。进程中途没了,正在跑的那一步不重放,标成中断等用户决定。
 - **暂停 Mika 时**:不开始、不继续,已在进行的到下一步就停(见 §2「暂停 Mika」)。
 
 ## 23. 插件
@@ -858,4 +857,8 @@ REST 和长连接都经 `NetProxy`。
 - **格式**(`BackupEngine`、`BackupManifest`):不加密的 zip,根目录 `manifest.json` 记格式版本,条目放在 `files/` 和 `shared_prefs/` 两个目录下;整个包不超过 128 MB。
 - **内容**:遍历整个 `filesDir` 和 `shared_prefs`;不带沙箱、文件库附件、语音包、通话录音、运行截图和个人助手的回放(太大或换机无用,语音包恢复后重新下载)。
   用安卓密钥库加密的文件(各渠道的账号、MCP 访问令牌、远程网关配对、设备解锁凭据、外部 MCP 服务器密钥、代理设置、环境变量等)导出时解成明文,导入时先完整校验、再用新安装的密钥重新加密。
+- **安卓系统备份**:`allowBackup` 打开,规则在 `res/xml/data_extraction_rules.xml`(安卓 12 起)和 `res/xml/backup_rules.xml`(安卓 11 及以下),两份同一个清单。
+  不是秘密的数据明文存、随云备份和换机迁移带走;以前也加密的那几份(工作流、清单、记忆、画像、任务摘要、话题、联系人、归纳、通话记录、人设、模板、规则)登记在 `PlainData`,
+  存储拿 `PlainData.codec(旧别名)` 当 `KeyCipher`:写明文,读时先按旧密钥解一次;启动时 `PlainData.migrate` 把旧密文改写成明文、删掉旧密钥。应用内备份按别名取 `PlainData.cipher`,这几份进出都是明文。
+  排除:密钥库加密的秘密(换机解不开)、通知原文、通话录音、沙箱、语音包、文件库附件、WebView 数据;云备份另不带 `runs/`(大小上限)。
 - **导入**:比当前版本新的 App 导出的备份拒绝导入;导出前把各小应用库写回主文件,导入后重新排定时任务的闹钟,并恢复界面语言;导入完成后重启 App。

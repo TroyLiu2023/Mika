@@ -10,7 +10,7 @@
 | `phone_data_write` | 写 | sms_insert / sms_mark_read / sms_delete、call_log_delete、contact_save / contact_delete、calendar_save / calendar_delete、health_write、clipboard、system_setting、toggle（wifi、bluetooth、mobile_data、airplane、location、nfc、dnd、auto_rotate）、app（force_stop、clear_data、disable、enable、uninstall、grant、revoke）、screen |
 | `sms_send` | 写 | 用 SmsManager 发短信，会等系统的发送回执，最多等 30 秒 |
 
-- 删除、卸载、清数据、发短信都先问用户，审批档位是 Irreversible。其它写操作的档位是 Change。
+- 删除、卸载、清数据、发短信的审批档位是 Irreversible，其它写操作的档位是 Change。只有卸载、清数据先问用户；发短信、删一条短信／通话记录／联系人／日程直接做（群聊里起的任务、MCP、子任务不做 Irreversible 的）。
 - 写操作的结果都带回读字段：`before` / `after` / `expected`、`changed`、`verified`，以及 `state_change_unconfirmed`，模型据此判断到底改成了没有。
 - 短信验证码：登录等要验证码时，模型点了 App 的「获取验证码」后读 `kind=sms_code`：先看最近 2 分钟收到的，没有就每秒看一次，最多等 `seconds` 秒（默认 60），返回最新一条带验证码短信里的码、发件人和原文，`query` 可以只看某个 App 或服务名的短信；模型自己把码填进去。认码规则在 `VerificationCode`（验证码、校验码、动态码、code、OTP 这类字旁边的 4–8 位数字）。验证码不打码，所有安卓手机通用，不用任何设置；原来那套要先登记 App、控件 ID 的「短信验证码登录」已退役。
 - `from`、`to` 只写日期时按手机时区算：`from` 从当天 0 点起，`to` 到当天结束（`parseTimeEnd`）。`from`、`to` 写同一天，读到的就是这一整天。带时间的值和时间戳照原样（没写时区的仍按手机时区）。

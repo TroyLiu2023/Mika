@@ -29,10 +29,10 @@ import com.wangzan101.mika.backup.BackupFromNewerAppException
 import com.wangzan101.mika.backup.BackupManifest
 import com.wangzan101.mika.backup.BackupTooLargeException
 import com.wangzan101.mika.ui.components.GroupCard
-import com.wangzan101.mika.ui.components.GroupLabel
 import com.wangzan101.mika.ui.components.ListRow
 import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.PageScaffold
+import com.wangzan101.mika.ui.components.RowChevron
 import com.wangzan101.mika.ui.components.StateCard
 import com.wangzan101.mika.ui.components.TileTone
 import com.wangzan101.mika.ui.theme.MikaIcons
@@ -65,6 +65,7 @@ fun BackupScreen(onBack: () -> Unit) {
     var status by remember { mutableStateOf<String?>(null) }
     var pendingImportUri by remember { mutableStateOf<Uri?>(null) }
     var pendingManifest by remember { mutableStateOf<BackupManifest?>(null) }
+    var showContents by remember { mutableStateOf(false) }
 
     suspend fun doImport(uri: Uri, replace: Boolean) {
         try {
@@ -167,11 +168,9 @@ fun BackupScreen(onBack: () -> Unit) {
             TileTone.Warn,
         )
 
-        GroupLabel(stringResource(R.string.backup_included_label))
-        Text(stringResource(R.string.backup_included_body), style = MikaType.Caption, color = MikaTheme.colors.ink2)
-        Spacer(Modifier.height(4.dp))
-        Text(stringResource(R.string.backup_excluded_body), style = MikaType.Caption, color = MikaTheme.colors.ink2)
-        Spacer(Modifier.height(12.dp))
+        GroupCard {
+            ListRow(MikaIcons.Info, stringResource(R.string.backup_included_label), first = true, onClick = { showContents = true }) { RowChevron() }
+        }
 
         GroupCard {
             ListRow(
@@ -201,6 +200,17 @@ fun BackupScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(12.dp))
         StorageSection()
+    }
+
+    if (showContents) {
+        MikaDialog(
+            onDismissRequest = { showContents = false },
+            title = { Text(stringResource(R.string.backup_included_label)) },
+            text = {
+                Text(stringResource(R.string.backup_included_body) + "\n\n" + stringResource(R.string.backup_excluded_body))
+            },
+            confirmButton = { TextButton({ showContents = false }) { Text(stringResource(R.string.ok_got_it)) } },
+        )
     }
 
     // Import over existing data: replace everything, or cancel.

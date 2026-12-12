@@ -145,7 +145,6 @@ object ModelsCopy {
     val CHATGPT_CONTINUE: String get() = tr(R.string.chatgpt_continue)
     val CHATGPT_WAITING: String get() = tr(R.string.chatgpt_waiting)
     val CHATGPT_WELCOME_TITLE: String get() = tr(R.string.chatgpt_welcome_title)
-    val CHATGPT_WELCOME_BODY: String get() = tr(R.string.chatgpt_welcome_body)
     val CHATGPT_GOT_IT: String get() = tr(R.string.chatgpt_got_it)
     val CHATGPT_ACCOUNT: String get() = tr(R.string.chatgpt_account)
     val CHATGPT_SIGNED_IN: String get() = tr(R.string.chatgpt_signed_in)
@@ -153,7 +152,6 @@ object ModelsCopy {
     val CHATGPT_SIGN_OUT: String get() = tr(R.string.chatgpt_sign_out)
     val CHATGPT_MANAGE_USAGE: String get() = tr(R.string.chatgpt_manage_usage)
     val CHATGPT_PLAN_NOTE: String get() = tr(R.string.chatgpt_plan_note)
-    val CHATGPT_SIGNED_OUT_NOTE: String get() = tr(R.string.chatgpt_signed_out_note)
     val CHATGPT_REVOKE_UNCONFIRMED: String get() = tr(R.string.chatgpt_revoke_unconfirmed)
 
     /**
@@ -226,6 +224,7 @@ object ModelsCopy {
     val XAI_CODE_COPY_REOPEN: String get() = tr(R.string.signin_xai_code_copy_reopen)
     val XAI_CODE_WAITING: String get() = tr(R.string.signin_xai_code_waiting)
     val XAI_403_NOTE: String get() = tr(R.string.signin_xai_403_note)
+    val XAI_403_LINK: String get() = tr(R.string.signin_xai_403_link)
     val SET_MAIN: String get() = tr(R.string.signin_set_main)
     val SET_MAIN_NOTE: String get() = tr(R.string.signin_set_main_note)
     val SIGN_OUT_NOTE: String get() = tr(R.string.signin_sign_out_note)

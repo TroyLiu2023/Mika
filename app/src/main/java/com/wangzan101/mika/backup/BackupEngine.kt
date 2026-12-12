@@ -132,7 +132,10 @@ class BackupEngine(
         private const val PROVIDER_KEYS_PATH = "settings/provider-keys.json"
         internal const val PROVIDER_KEYS_ALIAS = "mika-provider-keys"
 
-        /** Files under [filesDir] whose whole content is one [KeyCipher] ciphertext (IV + data). */
+        /**
+         * Files under [filesDir] read through a per-alias [KeyCipher]: real secrets are one Keystore ciphertext (IV + data);
+         * the [PlainData] ones are plain now, their alias maps to [PlainData.codec] (reads a not-yet-migrated ciphertext too).
+         */
         internal val ENCRYPTED_FILES: Map<String, String> = mapOf(
             "settings/net-proxy.bin" to "mika-net-proxy",
             "settings/container-proxy.bin" to "mika-container-proxy",
@@ -170,7 +173,8 @@ class BackupEngine(
             return BackupEngine(
                 filesDir = app.filesDir,
                 sharedPrefsDir = prefsDir,
-                cipherFor = { alias -> com.wangzan101.mika.settings.KeystoreKeyCipher(alias) },
+                // 明文存的那些(见 PlainData)导出、导入都是明文,别的照旧用密钥库的密钥
+                cipherFor = PlainData::cipher,
                 appVersionName = com.wangzan101.mika.BuildConfig.VERSION_NAME,
                 appVersionCode = com.wangzan101.mika.BuildConfig.VERSION_CODE.toLong(),
                 readAppLanguage = { com.wangzan101.mika.i18n.AppLanguage.current(app).tag },

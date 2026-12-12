@@ -5,11 +5,27 @@ on purpose: it is a simple file the user hands to the new install.
 
 ## Why a backup is needed
 
-Secrets are AES-GCM encrypted with AndroidKeyStore keys, and uninstall invalidates
-those keys, so raw files cannot be carried to a differently signed install. Android
-Auto Backup is off for this app, and the private data directory cannot be pulled
-from a non-rooted phone. Export only works while the old install is still installed:
-only it holds the KeyStore keys that can decrypt the data.
+Secrets (API keys, account tokens, proxy passwords, unlock credentials and the like) are
+AES-GCM encrypted with AndroidKeyStore keys, and uninstall invalidates those keys, so raw
+files cannot be carried to a differently signed install. Export only works while the old
+install is still installed: only it holds the KeyStore keys that can decrypt them.
+
+## Android backup and phone transfer
+
+Data that is not secret (conversations, workflows, saved checklists, memories and the user
+profile, task summaries, proactive topics, contacts and digests, call history, call persona,
+templates and rules, skills, settings and so on) is stored in plain files and goes to a new
+phone with Android's system backup and device-to-device transfer (`allowBackup` in
+`AndroidManifest.xml`; rules in `res/xml/data_extraction_rules.xml`, and
+`res/xml/backup_rules.xml` on Android 11 and older). These stores used to be KeyStore
+encrypted too; the first start after the update rewrites them as plain files and deletes
+the old keys (`PlainData`).
+
+System backup leaves out the secrets above (fill them in again on the new phone), raw
+notification text (encrypted, kept at most two days), call recordings, the Linux sandbox,
+offline voice packs, library attachments and WebView data; cloud backup also leaves out run
+records (size limit), device transfer carries them. To carry the secrets too, use the
+export below.
 
 ## What it does
 

@@ -56,7 +56,7 @@ Any app installed on your phone works, with no per-app integration: Mika looks a
 
 Without opening an app, Mika reads and writes SMS (verification codes included), call logs, contacts, calendar, health data, photos and files, notifications, the clipboard, location, screen time and system settings. It can turn Wi-Fi, Bluetooth, mobile data and Do Not Disturb on or off, manage apps (force stop, clear data, disable, uninstall), send SMS, and record the audio the phone is playing.
 
-- Settings › Phone control › Phone data › "Grant all at once" has the built-in helper grant these permissions in one go. Deleting, uninstalling, clearing data and sending SMS always ask you first.
+- Settings › Phone control › Phone data › "Grant all at once" has the built-in helper grant these permissions in one go. Sending SMS and deleting are done directly; uninstalling and clearing data ask you first.
 - A permission that can't be granted doesn't break anything: Mika opens the matching app and works there as before. See [phone data](dev/phone-data.md).
 
 ## Built-in browser
@@ -144,7 +144,7 @@ Open the call record to review, edit, save and copy the draft. It stays encrypte
 
 ## Ask / Autonomous
 
-- The default is **Ask**: only spending money (placing orders, paying) is confirmed with you first; sending messages, submitting and deleting are done directly. You can switch to **Autonomous**, which does not ask even before paying. See [Ask and Autonomous](modes.en.md).
+- The default is **Ask**: only spending money (orders and payments that actually charge you), placing calls, and uninstalling or clearing app data are confirmed with you first; sending messages and SMS, submitting and deleting are done directly. You can switch to **Autonomous**, which does not ask even before paying. See [Ask and Autonomous](modes.en.md).
 
 ## Memory
 

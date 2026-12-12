@@ -35,6 +35,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.wangzan101.mika.R
+import com.wangzan101.mika.channel.ui.ChannelDetails
 import com.wangzan101.mika.channel.ui.ChannelGroupMentionSection
 import com.wangzan101.mika.core.cap.discord.DiscordApi
 import com.wangzan101.mika.core.cap.discord.DiscordAuthException
@@ -45,7 +46,6 @@ import com.wangzan101.mika.discord.DiscordRuntime
 import com.wangzan101.mika.ui.QrCodeImage
 import com.wangzan101.mika.ui.components.ButtonKind
 import com.wangzan101.mika.ui.components.ButtonSize
-import com.wangzan101.mika.ui.components.CapabilityTag
 import com.wangzan101.mika.ui.components.GroupCard
 import com.wangzan101.mika.ui.components.GroupLabel
 import com.wangzan101.mika.ui.components.Hairline
@@ -53,7 +53,6 @@ import com.wangzan101.mika.ui.components.ListRow
 import com.wangzan101.mika.ui.components.MikaButton
 import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.MikaSwitch
-import com.wangzan101.mika.ui.components.PageIntro
 import com.wangzan101.mika.ui.components.PageScaffold
 import com.wangzan101.mika.ui.components.StateCard
 import com.wangzan101.mika.ui.components.TileTone
@@ -149,7 +148,6 @@ fun DiscordSettingsScreen(
             onBack()
         },
     ) {
-        PageIntro(stringResource(R.string.discord_intro))
 
         val bound = account
         if (bound == null) {
@@ -408,7 +406,6 @@ fun DiscordSettingsScreen(
                 ListRow(
                     icon = MikaIcons.Message,
                     title = stringResource(R.string.discord_receive_title),
-                    subtitle = stringResource(R.string.discord_receive_subtitle),
                     onClick = {
                         val target = !bound.enabled
                         scope.launch {
@@ -499,21 +496,12 @@ fun DiscordSettingsScreen(
             )
         }
 
-        GroupLabel(stringResource(R.string.discord_capabilities_title))
-        GroupCard(note = stringResource(R.string.discord_footer)) {
-            ListRow(null, stringResource(R.string.discord_cap_text), first = true) {
-                CapabilityTag(stringResource(R.string.discord_supported))
-            }
-            ListRow(null, stringResource(R.string.discord_cap_images)) {
-                CapabilityTag(stringResource(R.string.discord_supported))
-            }
-            ListRow(null, stringResource(R.string.discord_cap_long_replies)) {
-                CapabilityTag(stringResource(R.string.discord_supported))
-            }
-            ListRow(null, stringResource(R.string.discord_cap_phone)) {
-                CapabilityTag(stringResource(R.string.discord_supported))
-            }
-        }
+        val supported = stringResource(R.string.discord_supported)
+        ChannelDetails(
+            listOf(stringResource(R.string.discord_footer), stringResource(R.string.discord_pair_why)),
+            stringResource(R.string.discord_capabilities_title),
+            listOf(R.string.discord_cap_text, R.string.discord_cap_images, R.string.discord_cap_long_replies, R.string.discord_cap_phone).map { stringResource(it) to supported },
+        )
     }
 
     if (confirmUnbind) {

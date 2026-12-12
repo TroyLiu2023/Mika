@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="proactive_title">プロアクティブ</string>
+    <string name="proactive_title">通知の読み取り</string>
     <string name="proactive_switch">オンにする</string>
     <string name="proactive_listener">リスナー：%1$s</string>
     <string name="proactive_state_connected">接続中</string>

@@ -163,7 +163,6 @@
     <string name="mcp_servers_title">Server MCP</string>
     <string name="mcp_servers_empty">Belum ada server MCP</string>
     <string name="mcp_servers_empty_sub">Tambahkan server MCP eksternal agar Mika dapat memakai alatnya.</string>
-    <string name="mcp_servers_add">Tambah server</string>
     <string name="mcp_servers_name">Nama</string>
     <string name="mcp_servers_url">URL server</string>
     <string name="mcp_servers_token">Token akses (opsional)</string>
@@ -174,7 +173,7 @@
     <string name="mcp_servers_testing">Menguji…</string>
     <string name="mcp_servers_count">%1$d server</string>
     <string name="mcp_servers_help">Tentang</string>
-    <string name="mcp_servers_help_text">Server MCP eksternal terpisah dari «Sambungkan komputer». Alatnya muncul dengan sumber MCP di tugas. Bawaan hanya HTTPS; HTTP lokal perlu dicentang. Token tetap di ponsel ini.</string>
+    <string name="mcp_servers_help_text">Hanya HTTPS secara bawaan; HTTP lokal perlu dicentang. Token hanya disimpan di ponsel ini.</string>
     <string name="mcp_servers_delete">Hapus</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -271,7 +270,8 @@
     <string name="settings_scheduled_quiet_end">Waktu selesai</string>
     <string name="settings_scheduled_quiet_equal">Pilih waktu mulai dan selesai yang berbeda untuk membisukan notifikasi.</string>
     <string name="settings_preferences">Preferensi</string>
-    <string name="settings_connections">Koneksi &amp; izin</string>
+    <string name="settings_capabilities">Kemampuan</string>
+    <string name="settings_remote">Jarak jauh</string>
     <string name="settings_data_privacy">Data &amp; privasi</string>
     <string name="settings_system">Sistem</string>
     <string name="settings_path_sidebar">Bilah samping</string>
@@ -302,6 +302,7 @@
     <string name="settings_search_hint">Cari pengaturan</string>
     <string name="settings_search_empty">Tidak ada pengaturan yang cocok</string>
     <string name="settings_splash_skip">Lewati iklan pembuka</string>
+    <string name="settings_splash_skip_sub">Saat Anda membuka aplikasi, Mika mengetuk «Lewati»</string>
     <string name="settings_pip_operate_sub">Ketuk dan geser di jendela kecil dalam chat</string>
     <string name="settings_work_group_pocket">Di saku</string>
 </resources>

@@ -180,7 +180,6 @@
     <string name="mcp_servers_title">MCP servers</string>
     <string name="mcp_servers_empty">No MCP server added</string>
     <string name="mcp_servers_empty_sub">Add an external MCP server to expose its tools to Mika.</string>
-    <string name="mcp_servers_add">Add server</string>
     <string name="mcp_servers_name">Name</string>
     <string name="mcp_servers_url">Server URL</string>
     <string name="mcp_servers_token">Access token (optional)</string>
@@ -191,7 +190,7 @@
     <string name="mcp_servers_testing">Testing…</string>
     <string name="mcp_servers_count">%1$d servers</string>
     <string name="mcp_servers_help">About</string>
-    <string name="mcp_servers_help_text">External MCP servers are separate from Connect a computer. Their tools appear with an MCP source in tasks. HTTPS only by default; local HTTP needs the checkbox. Tokens stay on this phone.</string>
+    <string name="mcp_servers_help_text">HTTPS only by default; local or LAN HTTP needs the checkbox. Tokens stay on this phone.</string>
     <string name="mcp_servers_delete">Delete</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -289,7 +288,8 @@
     <string name="settings_scheduled_quiet_end">End time</string>
     <string name="settings_scheduled_quiet_equal">Choose different start and end times to silence notifications.</string>
     <string name="settings_preferences">Preferences</string>
-    <string name="settings_connections">Connections &amp; permissions</string>
+    <string name="settings_capabilities">Capabilities</string>
+    <string name="settings_remote">Remote</string>
     <string name="settings_data_privacy">Data &amp; privacy</string>
     <string name="settings_system">System</string>
     <string name="settings_path_sidebar">Sidebar</string>
@@ -324,6 +324,7 @@
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_empty">No matching settings</string>
     <string name="settings_splash_skip">Skip splash ads</string>
+    <string name="settings_splash_skip_sub">When you open an app yourself, Mika taps Skip</string>
     <string name="settings_pip_operate_sub">Tap and swipe in the small window in chat</string>
     <string name="settings_work_group_pocket">In your pocket</string>
 </resources>

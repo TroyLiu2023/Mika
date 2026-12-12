@@ -344,6 +344,7 @@ fun SettingsScreen(
             discord = discord,
             slack = slack,
             onOpenProactive = { page = SettingsPage.Proactive },
+            readNotices = remember { (context.applicationContext as com.wangzan101.mika.MikaApp).proactive.enabled }.collectAsState().value,
             onOpenAppAccess = { page = SettingsPage.AppAccess },
             computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
             mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
@@ -615,13 +616,14 @@ internal fun SettingsContent(
     telegramState: ChannelConnectionState = ChannelConnectionState.NeedsBinding,
     discord: com.wangzan101.mika.discord.DiscordRuntime? = null,
     slack: com.wangzan101.mika.slack.SlackRuntime? = null,
-    /** 「主动能力」的入口,在「连接与授权」里。 */
+    /** 「读取通知」的入口,在「能力」里;[readNotices] 开着没有写在那一行右边。 */
     onOpenProactive: () -> Unit = {},
+    readNotices: Boolean = false,
     onOpenAppAccess: () -> Unit = {},
-    /** 「连接电脑」开着没有,写在那一行右边;为空时不显示这一行。在「连接与授权」里。 */
+    /** 「连接电脑」开着没有,写在那一行右边;为空时不显示这一行。在「远程」里。 */
     computerAccess: Boolean? = null,
     onOpenComputerAccess: () -> Unit = {},
-    /** 加了几个 MCP 服务器;为空时不显示这一行。在「连接与授权」里。 */
+    /** 加了几个 MCP 服务器;为空时不显示这一行。在「能力」里。 */
     mcpServersCount: Int? = null,
     onOpenMcpServers: () -> Unit = {},
     onOpenDuringWork: () -> Unit = {},
@@ -683,27 +685,34 @@ internal fun SettingsContent(
         }
 
         // 设置只放改一次就不管的配置;用户自己的东西(定时任务、小应用、文件、常用任务、记忆……)在侧栏的功能列表里,见 docs/dev/ui.md「东西放哪」
-        GroupLabel(stringResource(R.string.settings_connections))
+        // 能力:Mika 能做什么——操作手机、能碰哪些 App、能读通知、能用 MCP 服务器的工具
+        GroupLabel(stringResource(R.string.settings_capabilities))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
                 PhoneOpsPill(status)
                 RowChevron()
             }
             ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
-            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
-            ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), onClick = onOpenMessagingChannels) {
-                MessagingChannelsSummary(wechatState, telegramState, discord, slack)
-                RowChevron()
-            }
-            // 连接电脑和 MCP 服务器也是让 Mika 和外面连起来,和消息渠道一类
-            computerAccess?.let { on ->
-                ListRow(MikaIcons.Desktop, stringResource(R.string.mcp_title), onClick = onOpenComputerAccess) {
-                    RowValue(stringResource(if (on) R.string.state_on else R.string.state_off)); RowChevron()
-                }
+            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) {
+                RowValue(stringResource(if (readNotices) R.string.state_on else R.string.state_off)); RowChevron()
             }
             mcpServersCount?.let { count ->
                 ListRow(MikaIcons.Link, stringResource(R.string.mcp_servers_title), onClick = onOpenMcpServers) {
                     RowValue(stringResource(R.string.mcp_servers_count, count)); RowChevron()
+                }
+            }
+        }
+
+        // 远程:在手机外面找 Mika——聊天软件里发任务、电脑上的 AI 把事交给手机
+        GroupLabel(stringResource(R.string.settings_remote))
+        GroupCard {
+            ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), first = true, onClick = onOpenMessagingChannels) {
+                MessagingChannelsSummary(wechatState, telegramState, discord, slack)
+                RowChevron()
+            }
+            computerAccess?.let { on ->
+                ListRow(MikaIcons.Desktop, stringResource(R.string.mcp_title), onClick = onOpenComputerAccess) {
+                    RowValue(stringResource(if (on) R.string.state_on else R.string.state_off)); RowChevron()
                 }
             }
         }

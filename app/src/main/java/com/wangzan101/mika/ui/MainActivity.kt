@@ -1,5 +1,7 @@
 package com.wangzan101.mika.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -29,14 +31,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -644,7 +644,6 @@ private fun MikaRoot(
     val readyUpdate by app.automaticUpdates.ready.collectAsState()
     val mirrorEnabled by app.updateMirrors.enabled.collectAsState()
     val mirrors by app.updateMirrors.mirrors.collectAsState()
-    val mirrorScope = rememberCoroutineScope()
     LaunchedEffect(requestedConversation) {
         if (requestedConversation != null) {
             app.chat.openConversation(requestedConversation)
@@ -934,12 +933,6 @@ private fun MikaRoot(
             onAutoUpdate = app.automaticUpdates::setEnabled,
             mirrorEnabled = mirrorEnabled,
             mirrorCount = mirrors.size,
-            onMirrorEnabled = { on ->
-                mirrorScope.launch {
-                    val error = withContext(Dispatchers.IO) { app.updateMirrors.setEnabled(on) }
-                    if (error != null) Toast.makeText(context, R.string.about_mirrors_save_failed, Toast.LENGTH_SHORT).show()
-                }
-            },
             onOpenMirrors = { nav.push(Route.UpdateMirrors) },
             onOpenUrl = { openInBrowser(context, it) },
             onSaveQr = { QrImage.saveToPictures(context) },

@@ -178,7 +178,6 @@
     <string name="mcp_servers_title">سرورهای MCP</string>
     <string name="mcp_servers_empty">سرور MCP اضافه نشده است</string>
     <string name="mcp_servers_empty_sub">یک سرور MCP خارجی اضافه کنید تا ابزارهای آن در اختیار میکا قرار گیرند.</string>
-    <string name="mcp_servers_add">افزودن سرور</string>
     <string name="mcp_servers_name">نام</string>
     <string name="mcp_servers_url">نشانی سرور</string>
     <string name="mcp_servers_token">توکن دسترسی (اختیاری)</string>
@@ -189,7 +188,7 @@
     <string name="mcp_servers_testing">در حال آزمون…</string>
     <string name="mcp_servers_count">%1$d سرور</string>
     <string name="mcp_servers_help">درباره</string>
-    <string name="mcp_servers_help_text">سرورهای MCP خارجی از بخش «اتصال رایانه» جدا هستند. ابزارهای آن‌ها با منبع MCP در کارها نمایش داده می‌شوند. به‌طور پیش‌فرض فقط HTTPS مجاز است؛ HTTP محلی به انتخاب گزینه نیاز دارد. توکن‌ها در این گوشی می‌مانند.</string>
+    <string name="mcp_servers_help_text">به‌طور پیش‌فرض فقط HTTPS؛ HTTP محلی نیاز به تیک دارد. توکن‌ها فقط روی همین گوشی می‌مانند.</string>
     <string name="mcp_servers_delete">حذف</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -287,7 +286,8 @@
     <string name="settings_scheduled_quiet_equal">برای بی‌صدا کردن اعلان‌ها، زمان شروع و پایان متفاوتی انتخاب کنید.</string>
     <string name="settings_show_task_cost">نمایش هزینه کار</string>
     <string name="settings_preferences">ترجیحات</string>
-    <string name="settings_connections">اتصال‌ها و مجوزها</string>
+    <string name="settings_capabilities">توانایی‌ها</string>
+    <string name="settings_remote">از راه دور</string>
     <string name="settings_data_privacy">داده‌ها و حریم خصوصی</string>
     <string name="settings_system">سیستم</string>
     <string name="settings_path_sidebar">نوار کناری</string>
@@ -322,6 +322,7 @@
     <string name="settings_search_hint">جستجو در تنظیمات</string>
     <string name="settings_search_empty">تنظیمات مطابقی یافت نشد</string>
     <string name="settings_splash_skip">رد کردن تبلیغ شروع</string>
+    <string name="settings_splash_skip_sub">وقتی خودتان برنامه‌ای را باز می‌کنید، Mika «رد کردن» را می‌زند</string>
     <string name="settings_pip_operate_sub">در پنجرهٔ کوچک گفتگو بزنید و بکشید</string>
     <string name="settings_work_group_pocket">در جیب</string>
 </resources>

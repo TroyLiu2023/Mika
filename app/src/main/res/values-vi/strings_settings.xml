@@ -163,7 +163,6 @@
     <string name="mcp_servers_title">Máy chủ MCP</string>
     <string name="mcp_servers_empty">Chưa thêm máy chủ MCP</string>
     <string name="mcp_servers_empty_sub">Thêm máy chủ MCP bên ngoài để cung cấp công cụ của nó cho Mika.</string>
-    <string name="mcp_servers_add">Thêm máy chủ</string>
     <string name="mcp_servers_name">Tên</string>
     <string name="mcp_servers_url">URL máy chủ</string>
     <string name="mcp_servers_token">Token truy cập (tùy chọn)</string>
@@ -174,7 +173,7 @@
     <string name="mcp_servers_testing">Đang kiểm tra…</string>
     <string name="mcp_servers_count">%1$d máy chủ</string>
     <string name="mcp_servers_help">Giới thiệu</string>
-    <string name="mcp_servers_help_text">Máy chủ MCP bên ngoài tách biệt với Kết nối máy tính. Công cụ của chúng xuất hiện với nguồn MCP trong các tác vụ. Mặc định chỉ HTTPS; HTTP cục bộ cần hộp kiểm. Token ở lại trên điện thoại này.</string>
+    <string name="mcp_servers_help_text">Mặc định chỉ cho phép HTTPS; HTTP nội bộ cần đánh dấu. Token chỉ lưu trên điện thoại này.</string>
     <string name="mcp_servers_delete">Xóa</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -271,7 +270,8 @@
     <string name="settings_scheduled_quiet_end">Thời gian kết thúc</string>
     <string name="settings_scheduled_quiet_equal">Chọn thời gian bắt đầu và kết thúc khác nhau để tắt tiếng thông báo.</string>
     <string name="settings_preferences">Tùy chọn</string>
-    <string name="settings_connections">Kết nối và quyền</string>
+    <string name="settings_capabilities">Khả năng</string>
+    <string name="settings_remote">Từ xa</string>
     <string name="settings_data_privacy">Dữ liệu và quyền riêng tư</string>
     <string name="settings_system">Hệ thống</string>
     <string name="settings_path_sidebar">Thanh bên</string>
@@ -301,6 +301,7 @@
     <string name="settings_search_hint">Tìm trong cài đặt</string>
     <string name="settings_search_empty">Không có cài đặt nào khớp</string>
     <string name="settings_splash_skip">Bỏ qua quảng cáo khởi động</string>
+    <string name="settings_splash_skip_sub">Khi bạn tự mở ứng dụng, Mika bấm «Bỏ qua»</string>
     <string name="settings_pip_operate_sub">Chạm và vuốt trên cửa sổ nhỏ trong trò chuyện</string>
     <string name="settings_work_group_pocket">Trong túi</string>
 </resources>

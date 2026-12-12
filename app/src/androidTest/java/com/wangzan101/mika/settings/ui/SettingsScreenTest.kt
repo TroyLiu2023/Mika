@@ -89,7 +89,7 @@ class SettingsScreenTest {
     fun homeShowsGroupsStatusAndValues() {
         home()
         compose.onNodeWithText("一切就绪").assertIsDisplayed()
-        for (g in listOf("模型", "连接与授权", "偏好", "数据与隐私", "系统")) {
+        for (g in listOf("模型", "能力", "远程", "偏好", "数据与隐私", "系统")) {
             compose.onAllNodesWithText(g).onFirst().performScrollTo().assertIsDisplayed()
         }
         // 首页只显示模型、手机操作、通知和版本等常用状态。
@@ -140,12 +140,12 @@ class SettingsScreenTest {
     fun homeRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
         home(opened = opened)
-        // 首页只放配置:连接与授权、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
-        // 连接电脑、MCP 服务器也在「连接与授权」里,接在消息渠道后面
-        for (t in listOf("模型", "手机操作", "应用访问", "主动能力", "消息渠道", "连接电脑", "MCP 服务器", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
+        // 首页只放配置:能力、远程、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
+        // MCP 服务器在「能力」末尾,连接电脑在「远程」里接在消息渠道后面
+        for (t in listOf("模型", "手机操作", "应用访问", "读取通知", "MCP 服务器", "消息渠道", "连接电脑", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
             homeRow(t).performClick()
         }
-        assertEquals(listOf("models", "phone", "access", "proactive", "messaging", "computer", "mcp", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
+        assertEquals(listOf("models", "phone", "access", "proactive", "mcp", "messaging", "computer", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
         for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
     }
 

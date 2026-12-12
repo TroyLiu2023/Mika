@@ -175,7 +175,6 @@
     <string name="mcp_servers_title">MCP-серверы</string>
     <string name="mcp_servers_empty">MCP-серверов пока нет</string>
     <string name="mcp_servers_empty_sub">Добавьте внешний MCP-сервер, чтобы Mika могла использовать его инструменты.</string>
-    <string name="mcp_servers_add">Добавить сервер</string>
     <string name="mcp_servers_name">Имя</string>
     <string name="mcp_servers_url">URL сервера</string>
     <string name="mcp_servers_token">Токен доступа (необязательно)</string>
@@ -186,7 +185,7 @@
     <string name="mcp_servers_testing">Проверка…</string>
     <string name="mcp_servers_count">%1$d серверов</string>
     <string name="mcp_servers_help">О функции</string>
-    <string name="mcp_servers_help_text">Внешние MCP-серверы не связаны с «Подключить компьютер». Их инструменты появляются в задачах с источником MCP. По умолчанию только HTTPS; для локального HTTP нужна галочка. Токены остаются на этом телефоне.</string>
+    <string name="mcp_servers_help_text">По умолчанию только HTTPS; для локального HTTP нужно поставить галочку. Токены хранятся только на этом телефоне.</string>
     <string name="mcp_servers_delete">Удалить</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -286,7 +285,8 @@
     <string name="settings_scheduled_quiet_end">Время окончания</string>
     <string name="settings_scheduled_quiet_equal">Чтобы отключить звук уведомлений, выберите разное время начала и окончания.</string>
     <string name="settings_preferences">Настройки</string>
-    <string name="settings_connections">Подключения и разрешения</string>
+    <string name="settings_capabilities">Возможности</string>
+    <string name="settings_remote">Удалённо</string>
     <string name="settings_data_privacy">Данные и конфиденциальность</string>
     <string name="settings_system">Система</string>
     <string name="settings_path_sidebar">Боковая панель</string>
@@ -329,6 +329,7 @@
     <string name="settings_search_hint">Поиск в настройках</string>
     <string name="settings_search_empty">Подходящие настройки не найдены</string>
     <string name="settings_splash_skip">Пропускать рекламу при запуске</string>
+    <string name="settings_splash_skip_sub">Когда вы сами открываете приложение, Mika нажимает «Пропустить»</string>
     <string name="settings_pip_operate_sub">Нажимайте и листайте в маленьком окне чата</string>
     <string name="settings_work_group_pocket">В кармане</string>
 </resources>

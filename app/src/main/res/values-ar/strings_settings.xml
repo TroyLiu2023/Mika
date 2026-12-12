@@ -183,7 +183,6 @@
     <string name="mcp_servers_title">خوادم MCP</string>
     <string name="mcp_servers_empty">لم يُضف أي خادم MCP</string>
     <string name="mcp_servers_empty_sub">أضف خادم MCP خارجيًا لإتاحة أدواته لـ Mika.</string>
-    <string name="mcp_servers_add">إضافة خادم</string>
     <string name="mcp_servers_name">الاسم</string>
     <string name="mcp_servers_url">عنوان URL للخادم</string>
     <string name="mcp_servers_token">رمز الوصول (اختياري)</string>
@@ -194,7 +193,7 @@
     <string name="mcp_servers_testing">جارٍ الاختبار…</string>
     <string name="mcp_servers_count">%1$d خوادم</string>
     <string name="mcp_servers_help">حول</string>
-    <string name="mcp_servers_help_text">خوادم MCP الخارجية منفصلة عن «توصيل كمبيوتر». تظهر أدواتها بمصدر MCP في المهام. يُسمح بـ HTTPS فقط افتراضيًا؛ ويتطلب HTTP المحلي تحديد خانة الاختيار. تبقى الرموز على هذا الهاتف.</string>
+    <string name="mcp_servers_help_text">HTTPS فقط افتراضيًا؛ يحتاج HTTP المحلي إلى تحديد الخانة. تبقى الرموز على هذا الهاتف فقط.</string>
     <string name="mcp_servers_delete">حذف</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -296,7 +295,8 @@
     <string name="settings_scheduled_quiet_end">وقت الانتهاء</string>
     <string name="settings_scheduled_quiet_equal">اختر وقتَي بدء وانتهاء مختلفين لكتم الإشعارات.</string>
     <string name="settings_preferences">التفضيلات</string>
-    <string name="settings_connections">الاتصالات والأذونات</string>
+    <string name="settings_capabilities">القدرات</string>
+    <string name="settings_remote">عن بُعد</string>
     <string name="settings_data_privacy">البيانات والخصوصية</string>
     <string name="settings_system">النظام</string>
     <string name="settings_path_sidebar">الشريط الجانبي</string>
@@ -347,6 +347,7 @@
     <string name="settings_search_hint">ابحث في الإعدادات</string>
     <string name="settings_search_empty">لا توجد إعدادات مطابقة</string>
     <string name="settings_splash_skip">تخطي إعلانات البدء</string>
+    <string name="settings_splash_skip_sub">عندما تفتح تطبيقًا بنفسك، يضغط Mika «تخطٍّ»</string>
     <string name="settings_pip_operate_sub">المس واسحب في النافذة الصغيرة داخل المحادثة</string>
     <string name="settings_work_group_pocket">في الجيب</string>
 </resources>

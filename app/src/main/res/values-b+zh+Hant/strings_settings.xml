@@ -163,7 +163,6 @@
     <string name="mcp_servers_title">MCP 伺服器</string>
     <string name="mcp_servers_empty">還沒有 MCP 伺服器</string>
     <string name="mcp_servers_empty_sub">新增外部 MCP 伺服器，把它的工具交給 Mika。</string>
-    <string name="mcp_servers_add">新增伺服器</string>
     <string name="mcp_servers_name">名稱</string>
     <string name="mcp_servers_url">伺服器位址</string>
     <string name="mcp_servers_token">存取權杖（選填）</string>
@@ -174,7 +173,7 @@
     <string name="mcp_servers_testing">正在測試…</string>
     <string name="mcp_servers_count">共 %1$d 個</string>
     <string name="mcp_servers_help">說明</string>
-    <string name="mcp_servers_help_text">外部 MCP 伺服器和「連接電腦」是兩回事。它提供的工具會以 MCP 來源出現在任務裡。預設只允許 HTTPS；本機/區域網路 HTTP 要勾選。權杖只保存在本機。</string>
+    <string name="mcp_servers_help_text">預設只允許 HTTPS；本機、區域網路的 HTTP 要勾選。權杖只存在本機。</string>
     <string name="mcp_servers_delete">刪除</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -271,7 +270,8 @@
     <string name="settings_scheduled_quiet_end">結束時間</string>
     <string name="settings_scheduled_quiet_equal">請設定不同的開始與結束時間，通知才會靜音。</string>
     <string name="settings_preferences">偏好</string>
-    <string name="settings_connections">連線與授權</string>
+    <string name="settings_capabilities">能力</string>
+    <string name="settings_remote">遠端</string>
     <string name="settings_data_privacy">資料與隱私</string>
     <string name="settings_system">系統</string>
     <string name="settings_path_sidebar">側欄</string>
@@ -302,6 +302,7 @@
     <string name="settings_search_hint">搜尋設定</string>
     <string name="settings_search_empty">沒有符合的設定項目</string>
     <string name="settings_splash_skip">自動跳過開屏廣告</string>
+    <string name="settings_splash_skip_sub">你自己開 App 時替你點「跳過」</string>
     <string name="settings_pip_operate_sub">在對話裡的小窗上點、滑</string>
     <string name="settings_work_group_pocket">放在口袋裡</string>
 </resources>

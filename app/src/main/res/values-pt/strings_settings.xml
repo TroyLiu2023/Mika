@@ -171,7 +171,6 @@
     <string name="mcp_servers_title">Servidores MCP</string>
     <string name="mcp_servers_empty">Ainda não há servidores MCP</string>
     <string name="mcp_servers_empty_sub">Adicione um servidor MCP externo para que o Mika use as ferramentas dele.</string>
-    <string name="mcp_servers_add">Adicionar servidor</string>
     <string name="mcp_servers_name">Nome</string>
     <string name="mcp_servers_url">URL do servidor</string>
     <string name="mcp_servers_token">Token de acesso (opcional)</string>
@@ -182,7 +181,7 @@
     <string name="mcp_servers_testing">Testando…</string>
     <string name="mcp_servers_count">%1$d servidores</string>
     <string name="mcp_servers_help">Sobre</string>
-    <string name="mcp_servers_help_text">Servidores MCP externos são separados de «Conectar um computador». As ferramentas aparecem como MCP nas tarefas. Apenas HTTPS por padrão; HTTP local exige a caixa. Os tokens ficam neste telefone.</string>
+    <string name="mcp_servers_help_text">Só HTTPS por padrão; HTTP local ou de rede local exige marcar a opção. Os tokens ficam neste telefone.</string>
     <string name="mcp_servers_delete">Remover</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -281,7 +280,8 @@
     <string name="settings_scheduled_quiet_end">Hora de término</string>
     <string name="settings_scheduled_quiet_equal">Escolha horários de início e término diferentes para silenciar as notificações.</string>
     <string name="settings_preferences">Preferências</string>
-    <string name="settings_connections">Conexões e permissões</string>
+    <string name="settings_capabilities">Recursos</string>
+    <string name="settings_remote">Remoto</string>
     <string name="settings_data_privacy">Dados e privacidade</string>
     <string name="settings_system">Sistema</string>
     <string name="settings_path_sidebar">Barra lateral</string>
@@ -320,6 +320,7 @@
     <string name="settings_search_hint">Pesquisar configurações</string>
     <string name="settings_search_empty">Nenhuma configuração encontrada</string>
     <string name="settings_splash_skip">Pular anúncios de abertura</string>
+    <string name="settings_splash_skip_sub">Quando você abre um app, o Mika toca em «Pular»</string>
     <string name="settings_pip_operate_sub">Toque e deslize na janela pequena do chat</string>
     <string name="settings_work_group_pocket">No bolso</string>
 </resources>

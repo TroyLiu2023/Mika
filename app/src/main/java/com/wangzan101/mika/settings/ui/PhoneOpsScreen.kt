@@ -62,7 +62,7 @@ fun PhoneOpsScreen(
     /** 内置助手页:状态、无线调试、其他启动方式、解除配对都在那页。 */
     onOpenHelper: () -> Unit = {},
     onRefreshShizuku: () -> Unit = {},
-    /** 「自动跳过开屏广告」:Mika 替你操作手机时的行为,所以放在这一页;为空时不显示。 */
+    /** 「自动跳过开屏广告」:你自己打开 App 时 Mika 经无障碍替你点跳过,放在「平时」一组;为空时不显示。 */
     splashSkip: Boolean = true,
     onSplashSkip: ((Boolean) -> Unit)? = null,
     /** Mika 能读的文件夹(名字);为空时不显示这一行。 */
@@ -74,7 +74,7 @@ fun PhoneOpsScreen(
 ) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onRefreshShizuku() }
     val check = Prerequisites.check(status, hasMainModel = true)
-    // 从上往下:能不能用(状态)→ 能多做什么(手机数据)→ 做事时怎么做(操作时);怎么连上的在内置助手页
+    // 从上往下:能不能用(状态)→ 能多做什么(手机数据)→ 怎么保持在线 → 平时顺手做的(跳过开屏广告);怎么连上的在内置助手页
     PageScaffold(stringResource(R.string.settings_phone_ops), onBack, scrollState = scrollState) {
         val modern = status.sdkInt >= Prerequisites.MIN_SDK
         // 一组说清 Mika 经什么操作这台手机:无障碍(界面)、内置助手(shell)、手机数据(直接读写)
@@ -134,7 +134,8 @@ fun PhoneOpsScreen(
                 GroupCard {
                     val label = stringResource(R.string.settings_splash_skip)
                     ListRow(
-                        MikaIcons.Phone, label, first = true,
+                        MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub), first = true,
+                        onClick = { change(!splashSkip) },
                         modifier = Modifier.focusHighlightTarget(SettingsFocusKey.SPLASH_SKIP),
                     ) {
                         MikaSwitch(splashSkip, change, Modifier.semantics { contentDescription = label })

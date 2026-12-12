@@ -171,7 +171,6 @@
     <string name="mcp_servers_title">Servidores MCP</string>
     <string name="mcp_servers_empty">Aún no hay servidores MCP</string>
     <string name="mcp_servers_empty_sub">Añade un servidor MCP externo para que Mika use sus herramientas.</string>
-    <string name="mcp_servers_add">Añadir servidor</string>
     <string name="mcp_servers_name">Nombre</string>
     <string name="mcp_servers_url">URL del servidor</string>
     <string name="mcp_servers_token">Token de acceso (opcional)</string>
@@ -182,7 +181,7 @@
     <string name="mcp_servers_testing">Probando…</string>
     <string name="mcp_servers_count">%1$d servidores</string>
     <string name="mcp_servers_help">Acerca de</string>
-    <string name="mcp_servers_help_text">Los servidores MCP externos son independientes de «Conectar un ordenador». Sus herramientas aparecen como MCP en las tareas. Solo HTTPS por defecto; HTTP local requiere la casilla. Los tokens se quedan en este teléfono.</string>
+    <string name="mcp_servers_help_text">Solo HTTPS por defecto; el HTTP local o de red local requiere marcar la casilla. Los tokens se quedan en este teléfono.</string>
     <string name="mcp_servers_delete">Eliminar</string>
     <string name="mcp_servers_transport_http">HTTP</string>
     <string name="mcp_servers_transport_sse">SSE</string>
@@ -281,7 +280,8 @@
     <string name="settings_scheduled_quiet_end">Hora de fin</string>
     <string name="settings_scheduled_quiet_equal">Elige horas de inicio y fin distintas para silenciar las notificaciones.</string>
     <string name="settings_preferences">Preferencias</string>
-    <string name="settings_connections">Conexiones y permisos</string>
+    <string name="settings_capabilities">Capacidades</string>
+    <string name="settings_remote">Remoto</string>
     <string name="settings_data_privacy">Datos y privacidad</string>
     <string name="settings_system">Sistema</string>
     <string name="settings_path_sidebar">Barra lateral</string>
@@ -320,6 +320,7 @@
     <string name="settings_search_hint">Buscar ajustes</string>
     <string name="settings_search_empty">No hay ajustes coincidentes</string>
     <string name="settings_splash_skip">Omitir anuncios de inicio</string>
+    <string name="settings_splash_skip_sub">Al abrir tú una app, Mika pulsa «Omitir»</string>
     <string name="settings_pip_operate_sub">Toca y desliza en la ventana pequeña del chat</string>
     <string name="settings_work_group_pocket">En el bolsillo</string>
 </resources>

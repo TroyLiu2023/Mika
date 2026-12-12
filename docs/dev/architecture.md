@@ -94,7 +94,7 @@
 | `calls/`、`voicecall/` | AI 接打电话;应用内语音通话(§19) |
 | `voice/` | 语音:语音目录、识别与朗读、按住说话;`voice/ondevice/` 是本机离线识别(§16) |
 | `channel/` | 远程渠道登记表 `RemoteChannels`、渠道运行时接口 `ChannelRuntime`,以及各渠道共用的保活服务、任务路由、收件规则、网络切换(§2「送达」) |
-| `wechat/`、`telegram/`、`discord/`、`slack/` | 微信渠道、Telegram Bot 私聊渠道、Discord Bot 私信渠道、Slack 应用私信渠道(§2「送达」) |
+| `wechat/`、`telegram/`、`discord/`、`slack/` | 微信渠道,以及 Telegram Bot、Discord Bot、Slack 应用渠道(默认只收私聊,群聊开关打开后也收 @ 它的消息)(§2「送达」「群聊 @」) |
 | `workflow/` | 流程(§22) |
 | `proactive/` | 通知主动学习的监听、判定与归纳(§21) |
 | `personal/` | 个人助手的运行时与页面 |

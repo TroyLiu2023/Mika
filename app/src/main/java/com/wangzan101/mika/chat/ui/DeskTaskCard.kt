@@ -150,7 +150,7 @@ private fun DeskTaskCard(view: DeskTaskView, key: String, reduceMotion: Boolean,
             Text(
                 stringResource(R.string.desk_card_detail),
                 Modifier.clip(MikaShapes.Pill).clickable(role = Role.Button) { onDetail(view.taskId) }.padding(vertical = 9.dp),
-                style = TrayText, fontWeight = FontWeight.Medium, color = c.accent,
+                style = TrayText, fontWeight = FontWeight.Medium, color = c.ink2,
             )
         }
     }
@@ -179,6 +179,6 @@ private fun DeskTaskDone(view: DeskTaskView, key: String, onDetail: () -> Unit) 
             Icon(if (ok) MikaIcons.Check else MikaIcons.Close, null, Modifier.size(11.dp), tint = style.fg)
         }
         Text(facts, Modifier.weight(1f), style = TrayText, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(stringResource(R.string.desk_card_detail), style = TrayText, color = c.accent, maxLines = 1)
+        Text(stringResource(R.string.desk_card_detail), style = TrayText, color = c.ink2, maxLines = 1)
     }
 }

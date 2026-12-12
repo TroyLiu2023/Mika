@@ -228,6 +228,26 @@ class DiscordStoreAndChannelTest {
         assertEquals(2, h.notices.size)
     }
 
+    /**
+     * 能不能起任务只看这条消息自己带没带图:回复一条带图的消息、自己只发了一个文件,整条只回提示,
+     * 不拿引用里的图起任务(那样文件被丢、任务做的不是用户要的);只发文字时引用里的图照旧带进任务。
+     */
+    @Test fun quotedImagesDoNotExcuseAnUnsupportedFileButStillJoinATextReply() = runTest {
+        val h = harness(save = everyImageSaved())
+        val quotedPhoto = DiscordAttachment("q1", "old.png", 10L, "https://cdn.example/old.png", contentType = "image/png")
+        val quote = DiscordReferencedMessage("q", "", attachments = listOf(quotedPhoto))
+        val pdf = DiscordAttachment("f1", "report.pdf", 10L, "https://cdn.example/report.pdf", contentType = "application/pdf")
+
+        h.channel.handleIncoming(dm("m1", "summarize this file").copy(attachments = listOf(pdf), referencedMessage = quote))
+        assertTrue(h.received.isEmpty())
+        assertEquals("这类消息暂不支持，请发文字或图片。", h.notices.single().text)
+
+        h.channel.handleIncoming(dm("m2", "what is in it").copy(referencedMessage = quote))
+        val task = h.received.single() as ChannelInput.Text
+        assertEquals("what is in it\n附件:/workspace/inbox/discord_m2_0.png(10 B)", task.text)
+        assertEquals(1, h.notices.size)
+    }
+
     @Test fun unacknowledgedMessagesAreReplayedAfterReconnect() = runTest {
         val h = harness()
         h.channel.handleIncoming(dm("m1", "first"))

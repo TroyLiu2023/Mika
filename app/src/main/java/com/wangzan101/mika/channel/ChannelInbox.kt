@@ -57,7 +57,8 @@ class ChannelInbox(
 
     /**
      * Mika 收不了的消息:带了文件、语音、视频这类不是图片的附件,或者既没字也没图(贴纸、位置……)。
-     * [text] 是渠道拼好的提示词正文(含引用);[hasImages] 带不带图片;[otherAttachments] 带不带别的附件。
+     * [text] 是渠道拼好的提示词正文(含引用);[hasImages] 带不带图片(引用里的图也算,只用来判断有没有内容);
+     * [otherAttachments] 带不带别的附件。
      */
     fun isUnsupported(text: String, hasImages: Boolean, otherAttachments: Boolean): Boolean =
         otherAttachments || (text.isBlank() && !hasImages)
@@ -69,10 +70,13 @@ class ChannelInbox(
      * 一条消息能带多个附件的渠道(Discord、Slack)怎么收这一条:[unsupported] 为真时整条只回提示、不起任务;
      * 否则 [alsoNotice] 是交出任务之前要另回的那句:图片和别的附件混在一条里时,不让收不了的那几个把图片一起拖下水,
      * 图片照常起任务(同 Telegram 相册里混着视频)。
+     *
+     * 能放过收不了的附件的只有这条消息自己带的图([ownImages]);引用里的图([quotedImages])只在这条消息本来就能起任务时
+     * 作为上下文带进去:回复一条带图的消息、自己只发了个文件,整条仍只回提示,不拿引用里的图起一个用户没要的任务。
      */
-    fun verdict(text: String, hasImages: Boolean, otherAttachments: Boolean): Pair<Boolean, String?> =
-        if (hasImages) false to if (otherAttachments) unsupportedText() else null
-        else isUnsupported(text, hasImages = false, otherAttachments) to null
+    fun verdict(text: String, ownImages: Boolean, otherAttachments: Boolean, quotedImages: Boolean = false): Pair<Boolean, String?> =
+        if (ownImages) false to if (otherAttachments) unsupportedText() else null
+        else isUnsupported(text, hasImages = quotedImages, otherAttachments) to null
 
     suspend fun dispatch(
         pending: PendingChannelMessage,

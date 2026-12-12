@@ -178,22 +178,48 @@ class DiscordApi(
         json.decodeFromString(DiscordChannelInfo.serializer(), body)
     }
 
-    /** 私信 [channelId] 里 [afterId] 之后的消息,按时间从旧到新。离线期间漏掉的消息靠它补。 */
+    /**
+     * 私信 [channelId] 里 [afterId] 之后的消息,按时间从旧到新。离线期间漏掉的消息靠它补。
+     * 接口一次最多给 [limit] 条、从新到旧;积压超过一页时接着往前翻(`after` 和 `before` 不能一起传,后面各页用 `before`),
+     * 翻到 [afterId] 之前或者翻到这个私信的开头为止。先取完再按从旧到新交给调用方,任务照用户发的先后起。
+     */
     suspend fun messagesAfter(rawToken: String, channelId: String, afterId: String, limit: Int = 100): List<DiscordMessage> =
         withContext(Dispatchers.IO) {
             val token = sanitizeToken(rawToken)
-            val body = executeJsonWithRateLimit(
+            val collected = mutableListOf<DiscordMessage>()
+            var before: String? = null
+            while (true) {
+                val page = channelMessages(token, channelId, before?.let { "before=$it" } ?: "after=$afterId", limit)
+                val fresh = page.filter { snowflakeAfter(it.id, afterId) }
+                collected += fresh
+                val oldest = page.minWithOrNull(SNOWFLAKE_ORDER)?.id
+                // 这一页没给满就是翻到了头;翻到 [afterId] 之前的也不再往前(编号跟着时间涨,更早的也在它之前)
+                if (page.size < limit || fresh.size < page.size || oldest == null) break
+                val previous = before
+                before = oldest
+                // 边界得往前走;没往前走就停,别让循环停不下来
+                if (previous != null && !snowflakeAfter(previous, oldest)) break
+            }
+            collected.sortedWith(SNOWFLAKE_ORDER)
+        }
+
+    /** 私信历史的一页,接口按从新到旧给。[query] 是 `after=` 或 `before=`。 */
+    private suspend fun channelMessages(token: String, channelId: String, query: String, limit: Int): List<DiscordMessage> =
+        json.decodeFromString(
+            ListSerializer(DiscordMessage.serializer()),
+            executeJsonWithRateLimit(
                 Request.Builder()
-                    .url("$baseUrl/channels/$channelId/messages?after=$afterId&limit=$limit")
+                    .url("$baseUrl/channels/$channelId/messages?$query&limit=$limit")
                     .header("Authorization", "Bot $token")
                     .header("User-Agent", USER_AGENT)
                     .get()
                     .build(),
-            )
-            json.decodeFromString(ListSerializer(DiscordMessage.serializer()), body)
-                .filter { (it.id.length to it.id).let { (l, id) -> l > afterId.length || (l == afterId.length && id > afterId) } }
-                .sortedWith(SNOWFLAKE_ORDER)
-        }
+            ),
+        )
+
+    /** 雪花编号 [id] 是不是在 [after] 之后:位数多的更新,同位数按字典序。 */
+    private fun snowflakeAfter(id: String, after: String): Boolean =
+        id.length > after.length || (id.length == after.length && id > after)
 
     suspend fun sendTyping(rawToken: String, channelId: String) = withContext(Dispatchers.IO) {
         val token = sanitizeToken(rawToken)

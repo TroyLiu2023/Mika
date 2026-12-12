@@ -156,7 +156,7 @@ Open the call record to review, edit, save and copy the draft. It stays encrypte
 
 ## Pause Mika
 
-- When you want Mika fully stopped for a while, tap "Pause Mika" on the Settings home page. Pausing stops every running and queued task, skips plans that come due, and turns away new tasks from chat, computers and message channels. It also turns off Mika's accessibility service and wireless debugging and stops the phone helper. Nothing is uninstalled or deleted and the wireless-debugging pairing stays saved; "Resume Mika" reconnects with it.
+- When you want Mika fully stopped for a while, tap "Pause Mika" on the Settings home page, then "Pause". Pausing stops every running and queued task, skips plans that come due, and turns away new tasks from chat, computers and message channels. It also turns off Mika's accessibility service and wireless debugging and stops the phone helper. Nothing is uninstalled or deleted and the wireless-debugging pairing stays saved; tapping "Resume" on the same page reconnects with it.
 
 ## Use it from WeChat, Telegram, Discord or Slack
 

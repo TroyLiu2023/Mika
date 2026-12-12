@@ -758,14 +758,11 @@ internal fun SettingsContent(
             ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
             // 暂停是少用的总闸,放在高级和关于之间
             onOpenPause?.let {
-                ListRow(
-                    MikaIcons.Power, stringResource(R.string.pause_title),
-                    stringResource(if (mikaPaused) R.string.pause_row_sub_paused else R.string.pause_row_sub_active),
-                    onClick = it,
-                ) {
+                ListRow(MikaIcons.Pause, stringResource(R.string.pause_title), onClick = it) {
+                    // 暂停着才上色:那时 Mika 什么都不做,要让人看见
                     RowValue(
                         stringResource(if (mikaPaused) R.string.pause_helper_paused else R.string.pause_state_active),
-                        if (mikaPaused) ValueTone.Plain else ValueTone.Ok,
+                        if (mikaPaused) ValueTone.Warn else ValueTone.Plain,
                     )
                     RowChevron()
                 }

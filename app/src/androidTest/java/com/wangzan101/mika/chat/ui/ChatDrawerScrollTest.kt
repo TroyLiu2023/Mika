@@ -42,6 +42,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -71,6 +72,11 @@ class ChatDrawerScrollTest {
         override fun answer(text: String) {}
         override fun approve(key: Int) {}
         override fun decline(key: Int) {}
+    }
+
+    // 侧栏功能列表的展开与否、顺序存在本机;别的测试展开过「全部功能」会把对话挤到下面,这里从默认状态开始
+    @Before fun resetDrawerNav() {
+        context.getSharedPreferences("drawer_nav", android.content.Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     @After

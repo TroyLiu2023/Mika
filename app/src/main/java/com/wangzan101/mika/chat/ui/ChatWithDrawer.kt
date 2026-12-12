@@ -521,7 +521,7 @@ fun ChatWithDrawer(
                         selecting = false
                         selected = emptySet()
                     },
-                    showProjectsSection = true,
+                    showProjectsSection = projects.isNotEmpty(),
                     collapsedProjects = collapsedProjects,
                     onToggleProject = vm::toggleProjectCollapsed,
                     onNewProject = { creatingProject = true },
@@ -644,6 +644,8 @@ fun ChatWithDrawer(
             title = stringResource(R.string.drawer_project_new_title),
             initial = "",
             confirmTag = "confirm-create-project",
+            description = stringResource(R.string.drawer_project_new_desc),
+            placeholder = stringResource(R.string.drawer_project_name_example),
             onSave = { name ->
                 creatingProject = false
                 vm.createProject(name)?.getOrNull()?.let { p ->

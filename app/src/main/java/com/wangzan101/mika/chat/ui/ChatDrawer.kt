@@ -172,6 +172,8 @@ fun ChatDrawer(
             DrawerEntry("mini", MikaIcons.Cube, stringResource(R.string.miniapp_flag_title), "drawer-miniapps", onMiniApps),
             DrawerEntry("calls", MikaIcons.Handset, stringResource(R.string.drawer_calls), "drawer-calls", onCalls),
             DrawerEntry("teach", MikaIcons.Hand, stringResource(R.string.teach_title), "drawer-teach", onTeach),
+            // 项目是进阶用法:新建入口和别的功能一样排在这里(默认收在「全部功能」里),建了项目以后下面才有「项目」段
+            DrawerEntry("project", MikaIcons.Chats, stringResource(R.string.drawer_new_project), "drawer-new-project", onNewProject),
         )
         // 搜索时搜索框下面按归档状态筛;归档视图里没有搜索,自然也没有这一行
         if (searchActive) SearchArchiveFilterRow(searchFilter, onSearchFilterChange)

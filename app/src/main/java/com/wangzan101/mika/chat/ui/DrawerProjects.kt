@@ -19,6 +19,7 @@ import com.wangzan101.mika.chat.ProjectStore
 import com.wangzan101.mika.i18n.trPlural
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -57,7 +58,7 @@ import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
 
-/** 侧栏「项目」段头与「新建项目」入口。 */
+/** 侧栏「项目」段头(有项目时才出现)和它右边的「新建」。 */
 @Composable
 internal fun ProjectsHeader(onNewProject: () -> Unit) {
     val c = MikaTheme.colors
@@ -65,12 +66,12 @@ internal fun ProjectsHeader(onNewProject: () -> Unit) {
         Box(Modifier.weight(1f)) { SectionLabel(stringResource(R.string.drawer_projects)) }
         Row(
             Modifier.clip(NavShape).clickable(role = Role.Button, onClick = onNewProject)
-                .padding(start = 10.dp, end = 6.dp, top = 8.dp, bottom = 4.dp).testTag("drawer-new-project"),
+                .padding(start = 10.dp, end = 6.dp, top = 8.dp, bottom = 4.dp).testTag("drawer-projects-new"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Icon(MikaIcons.Plus, null, Modifier.size(13.dp), tint = c.ink3)
-            Text(stringResource(R.string.drawer_new_project), style = MikaType.Hint, color = c.ink2)
+            Text(stringResource(R.string.drawer_project_new_short), style = MikaType.Hint, color = c.ink2)
         }
     }
 }
@@ -130,6 +131,9 @@ internal fun ProjectNameDialog(
     confirmTag: String,
     onSave: (String) -> Unit,
     onDismiss: () -> Unit,
+    /** 新建时在输入框上面说一句项目是干什么的;改名时不用。 */
+    description: String? = null,
+    placeholder: String = stringResource(R.string.drawer_project_name_hint),
 ) {
     var value by remember(initial) { mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length))) }
     val focus = remember { FocusRequester() }
@@ -143,16 +147,19 @@ internal fun ProjectNameDialog(
         title = { Text(title) },
         text = {
             KeyboardDismissArea {
+                Column {
+                description?.let { Text(it, Modifier.padding(bottom = 14.dp), style = MikaType.Body, color = MikaTheme.colors.ink2) }
                 MikaTextField(
                     value, { value = it },
                     Modifier.fillMaxWidth().focusRequester(focus).keepsKeyboard().testTag("project-name-field"),
-                    placeholder = { Text(stringResource(R.string.drawer_project_name_hint)) },
+                    placeholder = { Text(placeholder) },
                     singleLine = true,
                     isError = tooLong,
                     supportingText = if (tooLong) ({ Text(stringResource(R.string.drawer_project_name_too_long, ProjectStore.MAX_NAME)) }) else null,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (ok) onSave(value.text.trim()) }),
                 )
+                }
             }
         },
         confirmButton = {

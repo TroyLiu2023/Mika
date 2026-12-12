@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -77,11 +79,16 @@ class SettingsScreenTest {
         compose.waitForIdle()
     }
 
+    /** 首页的行:组名和行名可能同字(「模型」),行总在组名下面,取最后一个。 */
+    private fun homeRow(text: String) = compose.onAllNodesWithText(text).onLast().performScrollTo()
+
     @Test
     fun homeShowsGroupsStatusAndValues() {
         home()
         compose.onNodeWithText("一切就绪").assertIsDisplayed()
-        compose.onNodeWithText("常用").assertIsDisplayed()
+        for (g in listOf("模型", "连接与授权", "偏好", "数据与隐私", "系统")) {
+            compose.onAllNodesWithText(g).onFirst().performScrollTo().assertIsDisplayed()
+        }
         // 首页只显示模型、手机操作、通知和版本等常用状态。
         for (v in listOf("DeepSeek", "可用", "正常", "0.1.0")) {
             scrollTo(v)
@@ -133,8 +140,7 @@ class SettingsScreenTest {
         // 首页只放配置:连接与授权、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
         // 连接电脑、MCP 服务器也在「连接与授权」里,接在消息渠道后面
         for (t in listOf("模型", "手机操作", "应用访问", "主动能力", "消息渠道", "连接电脑", "MCP 服务器", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
-            scrollTo(t)
-            compose.onNodeWithText(t).performClick()
+            homeRow(t).performClick()
         }
         assertEquals(listOf("models", "phone", "access", "proactive", "messaging", "computer", "mcp", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
         for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
@@ -281,7 +287,7 @@ class SettingsScreenTest {
                 onParallelMax = {}, onBack = {},
             )
         }
-        compose.onNodeWithText("同时操作手机的任务").assertIsDisplayed()
+        compose.onNodeWithText("同时操作手机").assertIsDisplayed()
         compose.onNodeWithText("同时操作手机需要安卓 14 或更新的系统").assertIsDisplayed()
         compose.onNodeWithText("1 个").assertIsDisplayed()
         compose.onNodeWithText("+").assertDoesNotExist()
@@ -330,11 +336,12 @@ class SettingsScreenTest {
         compose.setContent {
             DuringWorkScreen(true, {}, true, {}, parallel = seats, onParallelMax = {}, onBack = {}, onOperatingPace = { picked += it })
         }
-        compose.onNodeWithText("操作节奏").assertIsDisplayed()
-        compose.onNodeWithText("快（默认）").assertIsDisplayed()
-        compose.onNodeWithText("标准").assertIsDisplayed()
-        compose.onNodeWithText("像人").performClick()
-        compose.onNodeWithText("快（默认）").performClick()
+        // 操作节奏在口袋一组下面,先滚进视口
+        compose.onNodeWithText("操作节奏").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("快（默认）").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("标准").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("像人").performScrollTo().performClick()
+        compose.onNodeWithText("快（默认）").performScrollTo().performClick()
         assertEquals(listOf(OperatingPace.HUMAN, OperatingPace.FAST), picked)
     }
 
@@ -443,8 +450,6 @@ class SettingsScreenTest {
         scrollTo("照着上次的做法做")
         compose.onNodeWithText("照着上次的做法做").performClick()
         assertEquals(listOf(SpeedFlags(replay = true)), changed)
-        scrollTo("长任务的摘要分条写")
-        compose.onNodeWithText("长任务的摘要分条写").assertIsDisplayed()
         compose.onAllNodesWithText("不同对话同时进行").assertCountEquals(0)
     }
 
@@ -619,7 +624,7 @@ class SettingsScreenTest {
                 onOpenRoot = {}, onBack = {},
             )
         }
-        compose.onNodeWithText("Not installed", substring = true).assertExists()
+        compose.onNodeWithText("未安装", substring = true).assertExists()
         compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
         assertEquals(1, guides)
         // 没装:不出开关;root 一行照样在,写这台手机没有
@@ -635,7 +640,7 @@ class SettingsScreenTest {
         compose.onAllNodesWithTag("helper-start-only").assertCountEquals(0)
 
         statusState = statusState.copy(shizuku = ShizukuPlatformState(installed = true, running = true, permissionGranted = false))
-        compose.onNodeWithText("Running · Permission needed", substring = true).assertExists()
+        compose.onNodeWithText("运行中 · 待授权", substring = true).assertExists()
         compose.onNodeWithTag("phone-shizuku-status").performScrollTo().performClick()
         assertEquals(1, grants)
         assertTrue(refreshes >= 1)

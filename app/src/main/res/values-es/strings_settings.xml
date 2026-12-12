@@ -51,18 +51,17 @@
     <string name="settings_live_task_updates_detail">Elige si quieres mostrar las tareas en curso en la barra de estado</string>
     <string name="settings_keep_on">Mantener la pantalla encendida</string>
     <string name="settings_mute">Silenciar la app en uso</string>
-    <string name="settings_animations_off">Desactivar animaciones mientras trabaja</string>
-    <string name="settings_animations_off_summary">Cambia de pantalla más rápido, pero las animaciones se apagan en todo el teléfono mientras trabaja, también en las apps que usas; tu configuración se restaura al terminar</string>
+    <string name="settings_animations_off">Desactivar animaciones del sistema</string>
+    <string name="settings_animations_off_summary">Sin animaciones en todo el teléfono; se restaura al terminar</string>
     <string name="settings_pace">Ritmo de manejo</string>
     <string name="settings_pace_fast">Rápido (predeterminado)</string>
-    <string name="settings_pace_fast_detail">Sin pausas entre pasos; el texto se rellena de golpe</string>
+    <string name="settings_pace_fast_detail">Sin pausa entre pasos</string>
     <string name="settings_pace_standard">Estándar</string>
-    <string name="settings_pace_standard_detail">Escribe como una persona y hace pausas breves entre pasos; más lento en apps que bloquean el uso rápido</string>
+    <string name="settings_pace_standard_detail">Escribe como una persona, con pausas breves</string>
     <string name="settings_pace_human">Como una persona</string>
-    <string name="settings_pace_human_detail">Lento en todas las apps, leyendo cada pantalla antes de seguir</string>
-    <string name="settings_pace_foot">Algunas apps cierran la sesión o piden verificación si se usan demasiado rápido. Cuanto más lento es el ritmo, más tarda una tarea.</string>
+    <string name="settings_pace_human_detail">Mira cada pantalla un momento antes de tocar</string>
     <string name="settings_pace_per_app">Ritmo por aplicación</string>
-    <string name="settings_pace_per_app_sub">Frena las apps con controles antirrobots o acelera las pacientes; el resto sigue el ritmo global</string>
+    <string name="settings_pace_per_app_sub">Más lento en apps que piden verificar si vas rápido</string>
     <string name="settings_pace_per_app_intro">Las apps de esta lista usan su propio ritmo; todo lo demás sigue el ritmo global (ahora %1$s).</string>
     <string name="settings_pace_per_app_empty">Aún no hay apps con ritmo propio.</string>
     <string name="settings_pace_per_app_add">Añadir una app</string>
@@ -71,7 +70,6 @@
     <string name="settings_pace_per_app_pick">Elegir</string>
     <string name="settings_pace_per_app_remove">Quitar (seguir el ritmo global)</string>
     <string name="settings_parallel">Tareas con el teléfono a la vez</string>
-    <string name="settings_parallel_sub">Las tareas que manejan apps usan cada una una pantalla virtual; las de solo chat o web no cuentan</string>
     <plurals name="settings_count_tasks">
         <item quantity="one">%1$d</item>
         <item quantity="many">%1$d</item>
@@ -328,4 +326,6 @@
     <string name="settings_search_hint">Buscar ajustes</string>
     <string name="settings_search_empty">No hay ajustes coincidentes</string>
     <string name="settings_splash_skip">Omitir anuncios de inicio</string>
+    <string name="settings_pip_operate_sub">Toca y desliza en la ventana pequeña del chat</string>
+    <string name="settings_work_group_pocket">En el bolsillo</string>
 </resources>

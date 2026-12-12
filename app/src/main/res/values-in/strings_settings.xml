@@ -47,18 +47,17 @@
     <string name="settings_live_task_updates_detail">Pilih apakah tugas yang sedang berjalan ditampilkan di bilah status</string>
     <string name="settings_keep_on">Biarkan layar menyala</string>
     <string name="settings_mute">Bisukan aplikasi yang dipakai</string>
-    <string name="settings_animations_off">Matikan animasi sistem saat bekerja</string>
-    <string name="settings_animations_off_summary">Layar berpindah lebih cepat, tetapi animasi mati di seluruh ponsel selama tugas berjalan, termasuk di aplikasi yang Anda pakai; pengaturan dipulihkan saat tugas selesai</string>
+    <string name="settings_animations_off">Matikan animasi sistem</string>
+    <string name="settings_animations_off_summary">Tanpa animasi di seluruh ponsel; dipulihkan setelah tugas selesai</string>
     <string name="settings_pace">Kecepatan pengoperasian</string>
     <string name="settings_pace_fast">Cepat (default)</string>
-    <string name="settings_pace_fast_detail">Tanpa jeda antarlangkah; teks langsung diisi sekaligus</string>
+    <string name="settings_pace_fast_detail">Tanpa jeda antar langkah</string>
     <string name="settings_pace_standard">Standar</string>
-    <string name="settings_pace_standard_detail">Mengetik seperti manusia dan jeda singkat antarlangkah; lebih lambat di aplikasi yang memblokir pemakaian cepat</string>
+    <string name="settings_pace_standard_detail">Mengetik seperti orang, jeda singkat</string>
     <string name="settings_pace_human">Seperti manusia</string>
-    <string name="settings_pace_human_detail">Lambat di semua aplikasi, membaca tiap layar sebelum lanjut</string>
-    <string name="settings_pace_foot">Beberapa aplikasi mengeluarkan Anda atau meminta verifikasi jika dipakai terlalu cepat. Semakin lambat kecepatannya, semakin lama tugas selesai.</string>
+    <string name="settings_pace_human_detail">Melihat tiap layar sebentar sebelum mengetuk</string>
     <string name="settings_pace_per_app">Pace per aplikasi</string>
-    <string name="settings_pace_per_app_sub">Perlambat aplikasi dengan pemeriksaan bot ketat, atau percepat yang santai; sisanya mengikuti pace global</string>
+    <string name="settings_pace_per_app_sub">Perlambat aplikasi yang minta verifikasi bila terlalu cepat</string>
     <string name="settings_pace_per_app_intro">Aplikasi dalam daftar ini memakai pace sendiri; sisanya mengikuti pace global (sekarang %1$s).</string>
     <string name="settings_pace_per_app_empty">Belum ada aplikasi yang diatur per aplikasi.</string>
     <string name="settings_pace_per_app_add">Tambah aplikasi</string>
@@ -67,7 +66,6 @@
     <string name="settings_pace_per_app_pick">Pilih</string>
     <string name="settings_pace_per_app_remove">Hapus (ikuti pace global)</string>
     <string name="settings_parallel">Tugas yang memakai ponsel sekaligus</string>
-    <string name="settings_parallel_sub">Tugas yang mengoperasikan aplikasi masing-masing memakai satu layar virtual; tugas obrolan dan web saja tidak dihitung</string>
     <plurals name="settings_count_tasks">
         <item quantity="other">%1$d</item>
     </plurals>
@@ -310,4 +308,6 @@
     <string name="settings_search_hint">Cari pengaturan</string>
     <string name="settings_search_empty">Tidak ada pengaturan yang cocok</string>
     <string name="settings_splash_skip">Lewati iklan pembuka</string>
+    <string name="settings_pip_operate_sub">Ketuk dan geser di jendela kecil dalam chat</string>
+    <string name="settings_work_group_pocket">Di saku</string>
 </resources>

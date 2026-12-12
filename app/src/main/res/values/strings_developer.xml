@@ -14,7 +14,7 @@
     <string name="dev_replay_sub">Replays saved routes for things done before; hands back to the model if they don’t match</string>
     <string name="dev_group">How Mika works</string>
     <string name="dev_autonomy">Autonomous mode</string>
-    <string name="dev_autonomy_sub">When on, Mika doesn’t ask even before paying and just finishes; when off, it asks only before paying</string>
+    <string name="dev_autonomy_sub">When on, Mika doesn\'t ask before paying either</string>
     <string name="dev_note">These switches affect how and how fast Mika works. Usually leave them at the defaults.</string>
     <string name="dev_grounding">Vision grounding verified</string>
     <string name="dev_grounding_sub">Turn on once vision model %1$s has been tested to locate things accurately; when off, the positions it marks need other evidence before Mika taps them.</string>

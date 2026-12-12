@@ -62,18 +62,17 @@
     <string name="settings_live_task_updates_detail">Choose whether to show your running tasks in the status bar</string>
     <string name="settings_keep_on">Keep screen on</string>
     <string name="settings_mute">Mute the app being used</string>
-    <string name="settings_animations_off">Turn off animations while working</string>
-    <string name="settings_animations_off_summary">Faster page switching, but animations stop on the whole phone while tasks run, including the apps you are using; restored when tasks end</string>
+    <string name="settings_animations_off">Turn off system animations</string>
+    <string name="settings_animations_off_summary">No animations on the whole phone; restored when the task ends</string>
     <string name="settings_pace">Operating pace</string>
     <string name="settings_pace_fast">Fast (default)</string>
-    <string name="settings_pace_fast_detail">No pauses between steps; text is filled in at once</string>
+    <string name="settings_pace_fast_detail">No pause between steps</string>
     <string name="settings_pace_standard">Standard</string>
-    <string name="settings_pace_standard_detail">Types like a person and pauses briefly between steps; slower in apps that block fast use</string>
+    <string name="settings_pace_standard_detail">Types like a person, short pauses</string>
     <string name="settings_pace_human">Human-like</string>
-    <string name="settings_pace_human_detail">Slow in every app, reading each screen before going on</string>
-    <string name="settings_pace_foot">Some apps log you out or ask for verification when they are used too fast. The slower the pace, the longer a task takes.</string>
+    <string name="settings_pace_human_detail">Looks at each screen a moment before tapping</string>
     <string name="settings_pace_per_app">Per-app pace</string>
-    <string name="settings_pace_per_app_sub">Slow down apps with strict bot checks, or speed up the patient ones; the rest follow the global pace</string>
+    <string name="settings_pace_per_app_sub">Slow down apps that ask to verify when it\'s too fast</string>
     <string name="settings_pace_per_app_intro">Apps in this list use their own pace; everything else follows the global pace (now %1$s).</string>
     <string name="settings_pace_per_app_empty">No apps are set per-app yet.</string>
     <string name="settings_pace_per_app_add">Add an app</string>
@@ -82,7 +81,6 @@
     <string name="settings_pace_per_app_pick">Pick</string>
     <string name="settings_pace_per_app_remove">Remove (follow the global pace)</string>
     <string name="settings_parallel">Phone tasks at once</string>
-    <string name="settings_parallel_sub">Tasks that operate apps each use a virtual screen; chat and web-only tasks don\'t count</string>
     <plurals name="settings_count_tasks">
         <item quantity="one">%1$d</item>
         <item quantity="other">%1$d</item>
@@ -332,4 +330,6 @@
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_empty">No matching settings</string>
     <string name="settings_splash_skip">Skip splash ads</string>
+    <string name="settings_pip_operate_sub">Tap and swipe in the small window in chat</string>
+    <string name="settings_work_group_pocket">In your pocket</string>
 </resources>

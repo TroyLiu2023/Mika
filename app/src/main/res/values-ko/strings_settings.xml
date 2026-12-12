@@ -47,18 +47,17 @@
     <string name="settings_live_task_updates_detail">진행 중인 작업을 상태 표시줄에 표시할지 선택하세요</string>
     <string name="settings_keep_on">화면 켜 두기</string>
     <string name="settings_mute">사용 중인 앱 음소거</string>
-    <string name="settings_animations_off">작업 중 시스템 애니메이션 끄기</string>
-    <string name="settings_animations_off_summary">화면 전환이 빨라지지만, 작업 중에는 사용 중인 앱을 포함해 휴대폰 전체의 애니메이션이 꺼집니다. 작업이 끝나면 원래 설정으로 되돌립니다</string>
+    <string name="settings_animations_off">시스템 애니메이션 끄기</string>
+    <string name="settings_animations_off_summary">휴대폰 전체에 애니메이션이 없고, 작업이 끝나면 되돌립니다</string>
     <string name="settings_pace">조작 속도</string>
     <string name="settings_pace_fast">빠르게 (기본값)</string>
-    <string name="settings_pace_fast_detail">단계 사이에 쉬지 않고 텍스트를 한 번에 입력해요</string>
+    <string name="settings_pace_fast_detail">단계 사이에 멈추지 않음</string>
     <string name="settings_pace_standard">보통</string>
-    <string name="settings_pace_standard_detail">사람처럼 입력하고 단계 사이에 잠깐 쉬어요. 빠른 사용을 막는 앱에서는 더 느려요</string>
+    <string name="settings_pace_standard_detail">사람처럼 입력하고 잠깐씩 멈춤</string>
     <string name="settings_pace_human">사람처럼</string>
-    <string name="settings_pace_human_detail">모든 앱에서 느리게, 화면을 읽고 나서 다음으로 넘어가요</string>
-    <string name="settings_pace_foot">너무 빠르게 쓰면 로그아웃되거나 인증을 요구하는 앱이 있어요. 속도가 느릴수록 작업에 시간이 더 걸려요.</string>
+    <string name="settings_pace_human_detail">화면마다 잠깐 본 뒤 탭</string>
     <string name="settings_pace_per_app">앱별 속도</string>
-    <string name="settings_pace_per_app_sub">봇 검사가 엄격한 앱만 느리게, 여유 있는 앱만 빠르게; 나머지는 전역 속도를 따릅니다</string>
+    <string name="settings_pace_per_app_sub">너무 빠르면 인증을 요구하는 앱만 느리게</string>
     <string name="settings_pace_per_app_intro">이 목록의 앱은 각자의 속도로 동작하고, 나머지는 전역 속도(현재 %1$s)를 따릅니다.</string>
     <string name="settings_pace_per_app_empty">아직 앱별로 설정된 앱이 없습니다.</string>
     <string name="settings_pace_per_app_add">앱 추가</string>
@@ -67,7 +66,6 @@
     <string name="settings_pace_per_app_pick">선택</string>
     <string name="settings_pace_per_app_remove">삭제(전역 속도 따르기)</string>
     <string name="settings_parallel">휴대전화를 동시에 조작하는 작업</string>
-    <string name="settings_parallel_sub">앱을 조작하는 작업은 각각 가상 화면을 하나씩 써요. 채팅이나 웹 검색만 하는 작업은 포함되지 않아요</string>
     <plurals name="settings_count_tasks">
         <item quantity="other">%1$d</item>
     </plurals>
@@ -310,4 +308,6 @@
     <string name="settings_search_hint">설정 검색</string>
     <string name="settings_search_empty">일치하는 설정이 없습니다</string>
     <string name="settings_splash_skip">시작 광고 자동 건너뛰기</string>
+    <string name="settings_pip_operate_sub">대화 속 작은 창에서 탭·스와이프</string>
+    <string name="settings_work_group_pocket">주머니 속</string>
 </resources>

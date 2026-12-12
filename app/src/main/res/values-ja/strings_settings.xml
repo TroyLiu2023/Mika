@@ -47,18 +47,17 @@
     <string name="settings_live_task_updates_detail">実行中のタスクをステータスバーに表示するか選べます</string>
     <string name="settings_keep_on">画面をオンのままにする</string>
     <string name="settings_mute">使用中のアプリをミュート</string>
-    <string name="settings_animations_off">作業中はシステムのアニメーションをオフにする</string>
-    <string name="settings_animations_off_summary">画面切り替えが速くなりますが、タスク中はスマホ全体（使用中のアプリも含む）でアニメーションが止まります。タスク終了後に元の設定へ戻します</string>
+    <string name="settings_animations_off">システムのアニメーションをオフ</string>
+    <string name="settings_animations_off_summary">スマホ全体でアニメーションなし。タスク後に元に戻します</string>
     <string name="settings_pace">操作のペース</string>
     <string name="settings_pace_fast">速い(デフォルト)</string>
-    <string name="settings_pace_fast_detail">ステップの間に間を置かず、テキストは一度に入力します</string>
+    <string name="settings_pace_fast_detail">ステップ間で止まりません</string>
     <string name="settings_pace_standard">標準</string>
-    <string name="settings_pace_standard_detail">人のように入力し、ステップの間に少し間を置きます。速い操作を受け付けないアプリでは、さらにゆっくりになります</string>
+    <string name="settings_pace_standard_detail">人のように入力し、少し間を置きます</string>
     <string name="settings_pace_human">人に近いペース</string>
-    <string name="settings_pace_human_detail">どのアプリでもゆっくり進み、各画面を読み取ってから次に進みます</string>
-    <string name="settings_pace_foot">速すぎる操作をすると、ログアウトされたり、認証を求められたりするアプリがあります。ペースがゆっくりなほど、タスクにかかる時間は長くなります。</string>
+    <string name="settings_pace_human_detail">画面ごとに少し見てからタップ</string>
     <string name="settings_pace_per_app">アプリごとのペース</string>
-    <string name="settings_pace_per_app_sub">bot 対策が厳しいアプリだけ遅く、待つ必要のないアプリだけ速く。未設定は全体設定に従います</string>
+    <string name="settings_pace_per_app_sub">速すぎると確認を求めるアプリだけ遅くする</string>
     <string name="settings_pace_per_app_intro">このリストのアプリは各自のペースで動き、それ以外は全体設定（現在 %1$s）に従います。</string>
     <string name="settings_pace_per_app_empty">アプリごとの設定はまだありません。</string>
     <string name="settings_pace_per_app_add">アプリを追加</string>
@@ -67,7 +66,6 @@
     <string name="settings_pace_per_app_pick">選択</string>
     <string name="settings_pace_per_app_remove">削除（全体設定に従う）</string>
     <string name="settings_parallel">同時にスマホを操作するタスク</string>
-    <string name="settings_parallel_sub">アプリを操作するタスクはそれぞれ仮想画面を 1 つ使います。チャットやウェブ検索だけのタスクは数えません</string>
     <plurals name="settings_count_tasks">
         <item quantity="other">%1$d</item>
     </plurals>
@@ -310,4 +308,6 @@
     <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_empty">一致する設定はありません</string>
     <string name="settings_splash_skip">起動広告を自動スキップ</string>
+    <string name="settings_pip_operate_sub">チャットの小さな画面でタップ・スワイプ</string>
+    <string name="settings_work_group_pocket">ポケットの中</string>
 </resources>

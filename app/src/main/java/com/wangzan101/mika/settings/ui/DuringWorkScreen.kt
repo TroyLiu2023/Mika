@@ -1,5 +1,11 @@
 package com.wangzan101.mika.settings.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
 import com.wangzan101.mika.i18n.trPlural
 import com.wangzan101.mika.R
 import androidx.compose.foundation.ScrollState
@@ -59,9 +65,9 @@ fun DuringWorkScreen(
     val context = LocalContext.current
     PageScaffold(stringResource(R.string.settings_during_work), onBack, scrollState = scrollState) {
         GroupLabel(AutonomyCopy.GROUP)
-        GroupCard(note = AutonomyCopy.SUBTITLE) {
+        GroupCard {
             ListRow(
-                null, AutonomyCopy.TITLE, first = true,
+                MikaIcons.Route, AutonomyCopy.TITLE, AutonomyCopy.SUBTITLE, first = true,
                 onClick = { onAutonomous(!autonomous) },
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.AUTONOMOUS),
             ) {
@@ -77,14 +83,6 @@ fun DuringWorkScreen(
             ) {
                 MikaSwitch(keepScreenOn, onKeepScreenOn, Modifier.testTag("work-keep-screen-on"))
             }
-            // 在对话里的小窗直接操作虚拟屏(点/滑/返回);默认开
-            ListRow(
-                MikaIcons.TouchControl, stringResource(R.string.settings_pip_operate),
-                onClick = { onPipOperate(!pipOperate) },
-                modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PIP_OPERATE),
-            ) {
-                MikaSwitch(pipOperate, onPipOperate, Modifier.testTag("work-pip-operate"))
-            }
             ListRow(
                 MikaIcons.Mute, stringResource(R.string.settings_mute),
                 onClick = { onMuteTarget(!muteTarget) },
@@ -94,17 +92,31 @@ fun DuringWorkScreen(
             }
             ListRow(
                 MikaIcons.Spark, stringResource(R.string.settings_animations_off),
-                note = stringResource(R.string.settings_animations_off_summary),
+                stringResource(R.string.settings_animations_off_summary),
                 onClick = { onAnimationsOff(!animationsOff) },
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.ANIMATIONS_OFF),
             ) {
                 MikaSwitch(animationsOff, onAnimationsOff, Modifier.testTag("work-animations-off"))
             }
+            // 在对话里的小窗直接操作虚拟屏(点/滑/返回);默认开
+            ListRow(
+                MikaIcons.TouchControl, stringResource(R.string.settings_pip_operate),
+                stringResource(R.string.settings_pip_operate_sub),
+                onClick = { onPipOperate(!pipOperate) },
+                modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PIP_OPERATE),
+            ) {
+                MikaSwitch(pipOperate, onPipOperate, Modifier.testTag("work-pip-operate"))
+            }
             ParallelRow(parallel, onParallelMax, Modifier.focusHighlightTarget(SettingsFocusKey.PARALLEL_TASKS))
+        }
+        // 放在口袋里:防误触和做完锁屏都靠距离、光线传感器
+        GroupLabel(stringResource(R.string.settings_work_group_pocket))
+        GroupCard {
             val pocketAvailable = remember { com.wangzan101.mika.pocket.PocketGuardManager.sensorsAvailable(context) }
             ListRow(
                 MikaIcons.Shield, stringResource(R.string.pocket_guard_title),
-                note = stringResource(if (pocketAvailable) R.string.pocket_guard_summary else R.string.pocket_guard_unavailable),
+                stringResource(if (pocketAvailable) R.string.pocket_guard_summary else R.string.pocket_guard_unavailable),
+                first = true,
                 onClick = { if (pocketAvailable || pocketGuard) onPocketGuard(!pocketGuard) },
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.POCKET_GUARD),
             ) {
@@ -112,7 +124,7 @@ fun DuringWorkScreen(
             }
             ListRow(
                 MikaIcons.Lock, stringResource(R.string.pocket_completion_lock_title),
-                note = stringResource(if (pocketAvailable) R.string.pocket_completion_lock_summary else R.string.pocket_guard_unavailable),
+                stringResource(if (pocketAvailable) R.string.pocket_completion_lock_summary else R.string.pocket_guard_unavailable),
                 onClick = { if (pocketAvailable || pocketCompletionLock) onPocketCompletionLock(!pocketCompletionLock) },
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.POCKET_COMPLETION_LOCK),
             ) {
@@ -120,17 +132,17 @@ fun DuringWorkScreen(
             }
         }
         GroupLabel(stringResource(R.string.settings_pace))
-        GroupCard(note = stringResource(R.string.settings_pace_foot)) {
+        GroupCard {
             Column(Modifier.fillMaxWidth().focusHighlightTarget(SettingsFocusKey.OPERATING_PACE)) {
                 OperatingPace.entries.forEachIndexed { i, p ->
-                    RadioRow(paceLabel(p), selected = p == operatingPace, onClick = { onOperatingPace(p) }, note = paceDetail(p), first = i == 0)
+                    RadioRow(paceLabel(p), selected = p == operatingPace, onClick = { onOperatingPace(p) }, subtitle = paceDetail(p), first = i == 0)
                 }
             }
             // 按应用覆盖:单个 App 单独设快慢,没设的跟着上面选的全局档
             ListRow(
-                null, stringResource(R.string.settings_pace_per_app), note = stringResource(R.string.settings_pace_per_app_sub),
+                null, stringResource(R.string.settings_pace_per_app), stringResource(R.string.settings_pace_per_app_sub),
                 onClick = onOpenAppPace,
-            )
+            ) { RowChevron() }
         }
         // 锁屏时:运行本机任务的独立开关 + 共用的锁屏凭据编辑区(脚注说清与远程开关互不影响)
         deviceAccess?.let { DeviceAccessSection(it, localTasks = true) }
@@ -145,7 +157,7 @@ fun DuringWorkScreen(
             // 允许外部脚本经广播建定时任务;默认关,开着时仍受每分钟限流并标记来源
             ListRow(
                 MikaIcons.Code, stringResource(R.string.settings_external_schedule),
-                note = stringResource(R.string.settings_external_schedule_sub),
+                stringResource(R.string.settings_external_schedule_sub),
                 onClick = { onExternalSchedule(!externalSchedule) },
                 modifier = Modifier.focusHighlightTarget(SettingsFocusKey.EXTERNAL_SCHEDULE),
             ) {
@@ -178,8 +190,7 @@ private fun paceDetail(p: OperatingPace): String = stringResource(
 private fun ParallelRow(p: ParallelSetting, onMax: (Int) -> Unit, modifier: Modifier = Modifier) {
     val supported = p.limit.reason == null
     ListRow(
-        MikaIcons.Phone, stringResource(R.string.settings_parallel),
-        note = p.limit.reason ?: stringResource(R.string.settings_parallel_sub),
+        MikaIcons.Phone, stringResource(R.string.settings_parallel), p.limit.reason,
         titleColor = if (supported) MikaTheme.colors.ink else MikaTheme.colors.ink3,
         modifier = modifier,
     ) {
@@ -187,15 +198,25 @@ private fun ParallelRow(p: ParallelSetting, onMax: (Int) -> Unit, modifier: Modi
             RowValue(trPlural(R.plurals.settings_count_tasks, 1))
             return@ListRow
         }
+        StepButton("−", enabled = p.max > 1, tag = "work-parallel-minus") { onMax(p.max - 1) }
         Text(
-            "−", Modifier.clickable(enabled = p.max > 1) { onMax(p.max - 1) }.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MikaType.Title, color = if (p.max > 1) MikaTheme.colors.accent else MikaTheme.colors.ink3,
+            trPlural(R.plurals.settings_count_tasks, p.max), Modifier.padding(horizontal = 4.dp),
+            style = MikaType.Value, color = MikaTheme.colors.ink,
         )
-        RowValue(trPlural(R.plurals.settings_count_tasks, p.max))
-        Text(
-            "+", Modifier.clickable(enabled = p.max < 3) { onMax(p.max + 1) }.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MikaType.Title, color = if (p.max < 3) MikaTheme.colors.accent else MikaTheme.colors.ink3,
-        )
+        StepButton("+", enabled = p.max < 3, tag = "work-parallel-plus") { onMax(p.max + 1) }
+    }
+}
+
+/** 加减一格的灰底圆按钮;到头时图形变淡。 */
+@Composable
+private fun StepButton(sign: String, enabled: Boolean, tag: String, onClick: () -> Unit) {
+    val c = MikaTheme.colors
+    Box(
+        Modifier.size(28.dp).clip(CircleShape).background(c.neutralSoft)
+            .clickable(enabled = enabled, onClick = onClick).testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(sign, style = MikaType.Title, color = if (enabled) c.ink else c.ink3)
     }
 }
 

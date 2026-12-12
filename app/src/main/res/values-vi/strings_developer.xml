@@ -14,7 +14,7 @@
     <string name="dev_replay_sub">Phát lại các tuyến đường đã lưu cho những việc đã làm trước đây; trả lại cho mô hình nếu không khớp</string>
     <string name="dev_group">Cách Mika hoạt động</string>
     <string name="dev_autonomy">Chế độ tự chủ</string>
-    <string name="dev_autonomy_sub">Khi bật, Mika không hỏi ngay cả trước khi thanh toán và cứ hoàn thành; khi tắt, chỉ hỏi trước khi thanh toán</string>
+    <string name="dev_autonomy_sub">Khi bật, Mika không hỏi cả trước khi thanh toán</string>
     <string name="dev_note">Các công tắc này ảnh hưởng cách Mika hoạt động và tốc độ của Mika. Thường nên để ở mặc định.</string>
     <string name="dev_grounding">Đã xác minh định vị bằng thị giác</string>
     <string name="dev_grounding_sub">Bật khi mô hình thị giác %1$s đã được kiểm tra là xác định vị trí chính xác; khi tắt, các vị trí nó đánh dấu cần bằng chứng khác trước khi Mika nhấn vào.</string>

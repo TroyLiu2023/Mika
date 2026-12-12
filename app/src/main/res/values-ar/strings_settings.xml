@@ -309,7 +309,7 @@
     <string name="settings_path_sidebar">الشريط الجانبي</string>
     <string name="settings_keep_run_screens">الاحتفاظ بلقطات شاشة التشغيل</string>
     <string name="settings_keep_run_screens_sub">تحتفظ سجلات التشغيل بالشاشات التي قرأها Mika لتتمكن من مراجعة المهمة لاحقًا. أوقفه لإيقاف حفظها وحذف ما حُفظ منها.</string>
-    <string name="settings_extensions">الإضافات والاتصالات</string>
+    <string name="settings_extensions">الإضافات</string>
     <string name="settings_network">الشبكة</string>
     <string name="settings_runtime">بيئة التشغيل</string>
     <string name="settings_trigger_run_limit">الحد الزمني للمهام المجدولة</string>

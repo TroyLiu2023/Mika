@@ -289,7 +289,7 @@
     <string name="settings_path_sidebar">Kenar çubuğu</string>
     <string name="settings_keep_run_screens">Çalışma ekran görüntülerini sakla</string>
     <string name="settings_keep_run_screens_sub">Çalışma kayıtları, görevi sonra inceleyebilmeniz için Mika\'nın okuduğu ekranları saklar. Kapatırsanız artık kaydedilmez ve kayıtlı olanlar silinir.</string>
-    <string name="settings_extensions">Uzantılar ve bağlantılar</string>
+    <string name="settings_extensions">Uzantılar</string>
     <string name="settings_network">Ağ</string>
     <string name="settings_runtime">Çalışma zamanı</string>
     <string name="settings_trigger_run_limit">Zamanlanmış görevler için süre sınırı</string>

@@ -51,8 +51,11 @@ class SettingsNavigationTest {
 
         for (page in listOf(
             SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.EnvVars, SettingsPage.Recovery,
-            SettingsPage.ComputerAccess, SettingsPage.McpServers, SettingsPage.Root, SettingsPage.Developer,
-        )) assertEquals("$page 应返回高级与其他", SettingsPage.Advanced, page.parent())
+            SettingsPage.Root, SettingsPage.Developer,
+        )) assertEquals("$page 应返回高级", SettingsPage.Advanced, page.parent())
+        // 连接电脑、MCP 服务器在首页「连接与授权」里,返回设置首页
+        assertEquals(SettingsPage.Home, SettingsPage.ComputerAccess.parent())
+        assertEquals(SettingsPage.Home, SettingsPage.McpServers.parent())
 
         assertEquals(SettingsPage.Recovery, SettingsPage.SelfCheck.parent())
         assertEquals(SettingsPage.Advanced, SettingsPage.DeviceDirectories.parent())

@@ -302,7 +302,7 @@
     <string name="settings_path_sidebar">Sidebar</string>
     <string name="settings_keep_run_screens">Keep run screenshots</string>
     <string name="settings_keep_run_screens_sub">Run records keep the screens Mika read so you can review a task later. Turn off to stop saving them and delete the ones already saved.</string>
-    <string name="settings_extensions">Extensions &amp; connections</string>
+    <string name="settings_extensions">Extensions</string>
     <string name="settings_network">Network</string>
     <string name="settings_runtime">Runtime</string>
     <string name="settings_trigger_run_limit">Time limit for scheduled tasks</string>

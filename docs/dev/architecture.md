@@ -835,7 +835,7 @@ REST 和长连接都经 `NetProxy`。
 
 ## 23. 插件
 
-插件是一个本地 zip 包,在设置 › 高级 ›「扩展与连接」里的「插件」页用系统文件选择器选取安装(`app/plugin/`,页面 `plugin/ui/PluginsScreen.kt`);没有在线市场或网址安装。
+插件是一个本地 zip 包,在设置 › 高级 ›「扩展」里的「插件」页用系统文件选择器选取安装(`app/plugin/`,页面 `plugin/ui/PluginsScreen.kt`);没有在线市场或网址安装。
 
 - **安装**(`PluginInstaller`):解到 `files/plugins/<id>/`;防 zip-slip、绝对路径和超量解压,先解到 `.staging` 校验完再原子换入,升级失败可回滚。
   安装信息与启停开关存在 `files/plugins/registry.json`(`PluginRegistry`),装好默认启用,同 id 升级保留原来的开关。

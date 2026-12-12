@@ -48,7 +48,7 @@ Interpreter: `py -3` on Windows, `python3` elsewhere. With only the Skill, `mika
 
 ## 4. Connect
 
-Use the connection method the user picked on the phone (Settings › Advanced › Connect a computer). The agent cannot see the phone: if the user has not said which one, ask once; do not guess.
+Use the connection method the user picked on the phone (Settings › Connect a computer). The agent cannot see the phone: if the user has not said which one, ask once; do not guess.
 
 1. USB: use authorized ADB.
    ```sh

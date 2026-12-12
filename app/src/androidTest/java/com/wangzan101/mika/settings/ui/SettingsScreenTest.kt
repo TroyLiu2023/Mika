@@ -63,6 +63,8 @@ class SettingsScreenTest {
                 onOpenMessagingChannels = { opened += "messaging" }, onOpenProactive = { opened += "proactive" },
                 capsuleMode = CapsuleMode.DuringTasks, onOpenCapsule = { opened += "capsule" }, onOpenNotifications = { opened += "notifications" },
                 onOpenLanguage = { opened += "language" }, onOpenAppAccess = { opened += "access" },
+                computerAccess = false, onOpenComputerAccess = { opened += "computer" },
+                mcpServersCount = 0, onOpenMcpServers = { opened += "mcp" },
                 onOpenAdvanced = { opened += "advanced" },
                 versionName = "0.1.0", onOpenAbout = { opened += "about" },
             )
@@ -129,15 +131,16 @@ class SettingsScreenTest {
         val opened = mutableListOf<String>()
         home(opened = opened)
         // 首页只放配置:连接与授权、偏好、数据与隐私、系统;定时任务、记忆这些在侧栏
-        for (t in listOf("模型", "手机操作", "应用访问", "主动能力", "消息渠道", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
+        // 连接电脑、MCP 服务器也在「连接与授权」里,接在消息渠道后面
+        for (t in listOf("模型", "手机操作", "应用访问", "主动能力", "消息渠道", "连接电脑", "MCP 服务器", "任务运行", "悬浮胶囊", "语言与外观", "通知", "高级", "关于 Mika")) {
             scrollTo(t)
             compose.onNodeWithText(t).performClick()
         }
-        assertEquals(listOf("models", "phone", "access", "proactive", "messaging", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
+        assertEquals(listOf("models", "phone", "access", "proactive", "messaging", "computer", "mcp", "work", "capsule", "language", "notifications", "advanced", "about"), opened)
         for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
     }
 
-    /** 高级与其他集中放连接、维护和工程入口,各行仍打开原来的子页。 */
+    /** 高级集中放扩展、维护和工程入口,各行仍打开原来的子页;连接电脑和 MCP 服务器已挪到设置首页。 */
     @Test
     fun advancedRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
@@ -146,20 +149,20 @@ class SettingsScreenTest {
                 onBack = {}, proxy = "", onOpenProxy = { opened += "proxy" },
                 sandbox = SandboxStatus.Ready(network = false), onOpenSandbox = { opened += "sandbox" },
                 onOpenRecovery = { opened += "recovery" },
-                computerAccess = false, onOpenComputerAccess = { opened += "computer" },
-                mcpServersCount = 0, onOpenMcpServers = { opened += "mcp" },
+                pluginsCount = 0, onOpenPlugins = { opened += "plugins" },
                 showDeveloper = true, onOpenDeveloper = { opened += "dev" },
                 onQuit = { opened += "quit" },
             )
         }
-        for (t in listOf("网络代理", "文件与计算环境", "连接电脑", "MCP 服务器", "恢复与修复")) {
+        compose.onAllNodesWithText("连接电脑").assertCountEquals(0)
+        for (t in listOf("插件", "网络代理", "文件与计算环境", "恢复与修复")) {
             scrollTo(t)
             compose.onNodeWithText(t).performClick()
         }
         compose.onNodeWithText("开发者选项").performScrollTo().performClick()
         scrollTo("完全退出 Mika")
         compose.onNodeWithText("完全退出 Mika").performClick()
-        assertEquals(listOf("proxy", "sandbox", "computer", "mcp", "recovery", "dev", "quit"), opened)
+        assertEquals(listOf("plugins", "proxy", "sandbox", "recovery", "dev", "quit"), opened)
     }
 
     /** 发布版的高级与其他里没有开发者选项。 */

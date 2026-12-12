@@ -343,6 +343,8 @@ fun SettingsScreen(
             slack = slack,
             onOpenProactive = { page = SettingsPage.Proactive },
             onOpenAppAccess = { page = SettingsPage.AppAccess },
+            computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
+            mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
             onOpenDuringWork = { page = SettingsPage.DuringWork },
             capsuleMode = capsuleMode, onOpenCapsule = { page = SettingsPage.Capsule },
             onOpenNotifications = { page = SettingsPage.Notifications },
@@ -367,8 +369,6 @@ fun SettingsScreen(
             pluginsCount = pluginRecords.size, onOpenPlugins = { page = SettingsPage.Plugins },
             onOpenEnvVars = { page = SettingsPage.EnvVars },
             showRecovery = status.sdkInt >= Prerequisites.MIN_SDK, onOpenRecovery = { page = SettingsPage.Recovery },
-            computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
-            mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
             showRoot = rootState.suPresent, rootCommands = rootState.commands, onOpenRoot = { page = SettingsPage.Root },
             showDeveloper = showDeveloper, onOpenDeveloper = { page = SettingsPage.Developer },
             onBack = back,
@@ -616,6 +616,12 @@ internal fun SettingsContent(
     /** 「主动能力」的入口,在「连接与授权」里。 */
     onOpenProactive: () -> Unit = {},
     onOpenAppAccess: () -> Unit = {},
+    /** 「连接电脑」开着没有,写在那一行右边;为空时不显示这一行。在「连接与授权」里。 */
+    computerAccess: Boolean? = null,
+    onOpenComputerAccess: () -> Unit = {},
+    /** 加了几个 MCP 服务器;为空时不显示这一行。在「连接与授权」里。 */
+    mcpServersCount: Int? = null,
+    onOpenMcpServers: () -> Unit = {},
     onOpenDuringWork: () -> Unit = {},
     /** 悬浮胶囊此刻的选择,写在「悬浮胶囊」一行的右边。 */
     capsuleMode: CapsuleMode = CapsuleMode.DEFAULT,
@@ -677,6 +683,17 @@ internal fun SettingsContent(
             ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), onClick = onOpenMessagingChannels) {
                 MessagingChannelsSummary(wechatState, telegramState, discord, slack)
                 RowChevron()
+            }
+            // 连接电脑和 MCP 服务器也是让 Mika 和外面连起来,和消息渠道一类
+            computerAccess?.let { on ->
+                ListRow(MikaIcons.Desktop, stringResource(R.string.mcp_title), onClick = onOpenComputerAccess) {
+                    RowValue(stringResource(if (on) R.string.state_on else R.string.state_off)); RowChevron()
+                }
+            }
+            mcpServersCount?.let { count ->
+                ListRow(MikaIcons.Link, stringResource(R.string.mcp_servers_title), onClick = onOpenMcpServers) {
+                    RowValue(stringResource(R.string.mcp_servers_count, count)); RowChevron()
+                }
             }
         }
 
@@ -761,7 +778,7 @@ internal fun SettingsContent(
     }
 }
 
-/** 高级与其他:网络与连接、维护、开发者三组;各能力仍使用原来的完整子页。 */
+/** 高级:扩展(插件、root)、环境变量、网络、运行环境、维护、开发者;各能力仍使用原来的完整子页。 */
 @Composable
 fun AdvancedSettingsContent(
     onBack: () -> Unit,
@@ -778,10 +795,6 @@ fun AdvancedSettingsContent(
     onOpenEnvVars: () -> Unit = {},
     showRecovery: Boolean = true,
     onOpenRecovery: () -> Unit = {},
-    computerAccess: Boolean? = null,
-    onOpenComputerAccess: () -> Unit = {},
-    mcpServersCount: Int? = null,
-    onOpenMcpServers: () -> Unit = {},
     showRoot: Boolean = false,
     rootCommands: Boolean = false,
     onOpenRoot: () -> Unit = {},
@@ -792,21 +805,11 @@ fun AdvancedSettingsContent(
 ) {
     PageScaffold(stringResource(R.string.settings_advanced), onBack, scrollState = scrollState) {
         val sandboxRow = sandbox?.takeIf { it !is SandboxStatus.Unsupported }
-        if (computerAccess != null || mcpServersCount != null || pluginsCount != null || showRoot) {
+        if (pluginsCount != null || showRoot) {
             GroupLabel(stringResource(R.string.settings_extensions))
             GroupCard {
                 var first = true
                 fun take(): Boolean = first.also { first = false }
-                computerAccess?.let { on ->
-                    ListRow(MikaIcons.Desktop, stringResource(R.string.mcp_title), first = take(), onClick = onOpenComputerAccess) {
-                        RowValue(stringResource(if (on) R.string.state_on else R.string.state_off)); RowChevron()
-                    }
-                }
-                mcpServersCount?.let { count ->
-                    ListRow(MikaIcons.Link, stringResource(R.string.mcp_servers_title), first = take(), onClick = onOpenMcpServers) {
-                        RowValue(stringResource(R.string.mcp_servers_count, count)); RowChevron()
-                    }
-                }
                 pluginsCount?.let {
                     ListRow(MikaIcons.Spark, stringResource(R.string.plugins_title), first = take(), onClick = onOpenPlugins) {
                         RowValue(trPlural(R.plurals.plugins_count, it)); RowChevron()

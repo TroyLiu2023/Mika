@@ -284,7 +284,7 @@
     <string name="settings_path_sidebar">侧栏</string>
     <string name="settings_keep_run_screens">保留运行截图</string>
     <string name="settings_keep_run_screens_sub">运行记录会留下 Mika 读到的屏幕画面，方便事后查看。关掉后不再保存，已存的也会删掉。</string>
-    <string name="settings_extensions">扩展与连接</string>
+    <string name="settings_extensions">扩展</string>
     <string name="settings_network">网络</string>
     <string name="settings_runtime">运行环境</string>
     <string name="settings_trigger_run_limit">定时任务最长运行时间</string>

@@ -54,7 +54,6 @@ import com.wangzan101.mika.chat.ConversationSearch
 import com.wangzan101.mika.settings.Prerequisites
 import androidx.compose.ui.geometry.Rect
 import com.wangzan101.mika.ui.components.MikaLogo
-import com.wangzan101.mika.ui.components.lazyListScrollbar
 import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
@@ -209,7 +208,7 @@ fun ChatDrawer(
                     }
                 }
                 LazyColumn(
-                    Modifier.fillMaxSize().hazeSource(haze).lazyListScrollbar(list), state = list,
+                    Modifier.fillMaxSize().hazeSource(haze), state = list,
                     // 底下留出玻璃底栏的高度,最后一条也能滚上来露出
                     contentPadding = PaddingValues(bottom = if (barShown) 84.dp else 12.dp),
                 ) {

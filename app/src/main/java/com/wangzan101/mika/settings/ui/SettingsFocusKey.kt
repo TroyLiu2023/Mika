@@ -9,6 +9,7 @@ object SettingsFocusKey {
 
     // 任务运行
     const val AUTONOMOUS = "autonomous"
+    const val DEVICE_FILES = "device_files"
     const val KEEP_SCREEN_ON = "keep_screen_on"
     const val POCKET_GUARD = "pocket_guard"
     const val POCKET_COMPLETION_LOCK = "pocket_completion_lock"
@@ -76,6 +77,7 @@ object SettingsFocusKey {
     /** 全部页内定位标识,供单测核对索引没有漏标或拼错。 */
     val ALL: Set<String> = setOf(
         AUTONOMOUS,
+        DEVICE_FILES,
         KEEP_SCREEN_ON,
         POCKET_GUARD,
         POCKET_COMPLETION_LOCK,

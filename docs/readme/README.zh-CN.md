@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 98e56b8523dc -->
+<!-- translated-from: README.md @ bcedc50c5944 -->
 
 <div align="center">
 
@@ -150,7 +150,7 @@
 
 ## 能在哪些手机上用
 
-安卓 10 起能聊天、上网、处理文件；操作 App 要安卓 12，**推荐安卓 14+**。不确定自己的手机行不行？设置 › 高级 › 恢复与修复 › **兼容性自检**，一分钟左右跑完，结果可以一键[反馈给我们](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml)。
+安卓 10 起能聊天、上网、处理文件；操作 App 要安卓 12，**推荐安卓 14+**。不确定自己的手机行不行？设置 › 高级 › **兼容性自检**，一分钟左右跑完，结果可以一键[反馈给我们](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml)。
 
 <details>
 <summary>详细要求</summary>

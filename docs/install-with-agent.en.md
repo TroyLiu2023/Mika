@@ -357,7 +357,7 @@ Tell the user:
 | The phone is not in `adb devices` | Use a cable that carries data; check that USB debugging is on; set the USB mode to "File transfer"; unplug and plug in again. |
 | State is `unauthorized` | Ask the user to tap "Allow" on the phone's "Allow USB debugging?" prompt. No prompt: unplug and replug, or tap "Revoke USB debugging authorizations" in Developer options and plug in again. |
 | The install is blocked | Ask the user to check the phone for a confirmation prompt, and to turn on a switch like "Install via USB" in Developer options if there is one. For the different-signature error see step 3; uninstalling is the user's call. |
-| Accessibility turns itself off again | Redo step 5. Once wireless debugging is paired, Mika turns it back on by itself (on by default in Settings › Advanced › Recovery & repair). |
+| Accessibility turns itself off again | Redo step 5. Once wireless debugging is paired, Mika turns it back on by itself (on by default in Settings › Phone control › Stay connected). |
 | The phone helper is not running after a restart | With A: connect to Wi-Fi and wait a moment; Mika recovers by itself. If not, open Settings › Phone control › Built-in helper and tap "Wireless debugging" to pair again. With only B: run the command from step 7 B again from the computer, or set up A. |
 | GitHub cannot be reached | Ask the user to open [Releases](https://github.com/wangzan101/Mika/releases/latest) in a browser and download the APK by hand, then run `adb install -r <path to the APK>`. |
 | Wireless debugging won't turn on | The phone must be on Wi-Fi, and the user must allow wireless debugging on this network in the prompt. If it still won't, use B. |

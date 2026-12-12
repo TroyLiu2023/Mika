@@ -1,7 +1,7 @@
 package com.wangzan101.mika.settings.ui
 
-/** 设置里能进入的子页面;[Home] 是设置首页,[Advanced] 集中放置扩展、维护和工程能力。 */
-enum class SettingsPage { Home, Advanced, AppAccess, PhoneOps, Helper, Calls, MessagingChannels, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, UsageLimits, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause }
+/** 设置里能进入的子页面;[Home] 是设置首页,[Advanced] 只放扩展和排查、调试用的入口。 */
+enum class SettingsPage { Home, Advanced, AppAccess, PhoneOps, Helper, Calls, MessagingChannels, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, UsageLimits, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause, WebSearch }
 
 /**
  * 子页的上一层。顶栏返回按钮和系统返回键都按这张表走,不要在各子页各记一遍——
@@ -12,17 +12,16 @@ internal fun SettingsPage.parent(): SettingsPage = when (this) {
     SettingsPage.Advanced, SettingsPage.AppAccess, SettingsPage.PhoneOps,
     SettingsPage.Calls, SettingsPage.MessagingChannels, SettingsPage.DuringWork, SettingsPage.Capsule,
     SettingsPage.Language, SettingsPage.Notifications, SettingsPage.Recommendations,
-    SettingsPage.Proactive, SettingsPage.Backup, SettingsPage.Pause,
+    SettingsPage.Proactive, SettingsPage.Backup, SettingsPage.Pause, SettingsPage.WebSearch,
     SettingsPage.ComputerAccess, SettingsPage.McpServers -> SettingsPage.Home
     SettingsPage.Wechat, SettingsPage.Telegram, SettingsPage.Discord, SettingsPage.Slack -> SettingsPage.MessagingChannels
     SettingsPage.AppPace, SettingsPage.UsageLimits -> SettingsPage.DuringWork
     SettingsPage.CapsuleEntries -> SettingsPage.Capsule
     SettingsPage.Checklists, SettingsPage.Workflows -> SettingsPage.Recommendations
-    SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.EnvVars, SettingsPage.Recovery,
-    SettingsPage.Root, SettingsPage.Developer,
-    SettingsPage.DeviceDirectories -> SettingsPage.Advanced
-    SettingsPage.SelfCheck -> SettingsPage.Recovery
-    SettingsPage.Helper -> SettingsPage.PhoneOps
+    SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.SelfCheck,
+    SettingsPage.Root, SettingsPage.Developer -> SettingsPage.Advanced
+    SettingsPage.EnvVars -> SettingsPage.Plugins
+    SettingsPage.Helper, SettingsPage.DeviceDirectories -> SettingsPage.PhoneOps
     SettingsPage.RunStats -> SettingsPage.Developer
 }
 

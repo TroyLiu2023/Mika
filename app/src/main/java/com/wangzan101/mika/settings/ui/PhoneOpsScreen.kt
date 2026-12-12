@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.contentDescription
 import com.wangzan101.mika.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -46,7 +48,10 @@ import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.memory.ui.Link
 
-/** 设置 › 手机操作:无障碍和内置助手的状态、手机数据授权、操作时的行为。内置助手怎么连的在 [HelperScreen]。 */
+/**
+ * 设置 › 手机操作:Mika 经什么操作这台手机(无障碍、内置助手、手机数据、文件夹)、怎么保持在线、操作时的行为。
+ * 内置助手怎么连的在 [HelperScreen]。
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PhoneOpsScreen(
@@ -60,11 +65,17 @@ fun PhoneOpsScreen(
     /** 「自动跳过开屏广告」:Mika 替你操作手机时的行为,所以放在这一页;为空时不显示。 */
     splashSkip: Boolean = true,
     onSplashSkip: ((Boolean) -> Unit)? = null,
+    /** Mika 能读的文件夹(名字);为空时不显示这一行。 */
+    folders: List<String>? = null,
+    onOpenFolders: () -> Unit = {},
+    /** 「保持在线」一组;安卓 12 以上才有,由设置页给进来(要接真实的手机服务)。 */
+    keepOnline: (@Composable () -> Unit)? = null,
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onRefreshShizuku() }
     val check = Prerequisites.check(status, hasMainModel = true)
     // 从上往下:能不能用(状态)→ 能多做什么(手机数据)→ 做事时怎么做(操作时);怎么连上的在内置助手页
-    PageScaffold(stringResource(R.string.settings_phone_ops), onBack) {
+    PageScaffold(stringResource(R.string.settings_phone_ops), onBack, scrollState = scrollState) {
         val modern = status.sdkInt >= Prerequisites.MIN_SDK
         // 一组说清 Mika 经什么操作这台手机:无障碍(界面)、内置助手(shell)、手机数据(直接读写)
         GroupLabel(stringResource(R.string.phone_ops_group_how))
@@ -95,6 +106,13 @@ fun PhoneOpsScreen(
                 }
                 PhoneDataRow(helperReady = helper == BuiltinShellStatus.Running, onOpenHelper = onOpenHelper)
             }
+            folders?.let { names ->
+                ListRow(
+                    MikaIcons.Folder, stringResource(R.string.device_dirs_entry),
+                    names.joinToString(stringResource(R.string.phone_data_list_separator)).ifEmpty { null },
+                    onClick = onOpenFolders, modifier = Modifier.testTag("phone-folders"),
+                ) { RowChevron() }
+            }
             // 系统版本只在有话要说时出现:太旧用不了,或切 App 时可能抢焦点
             val tooOld = !modern
             val focusWarning = Problem.FocusMayLeak in check.problems
@@ -109,6 +127,7 @@ fun PhoneOpsScreen(
                 }
             }
         }
+        if (modern) keepOnline?.invoke()
         if (modern) {
             onSplashSkip?.let { change ->
                 GroupLabel(stringResource(R.string.phone_ops_group_during))

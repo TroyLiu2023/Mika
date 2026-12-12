@@ -20,15 +20,12 @@
         <item quantity="other">%1$d site</item>
     </plurals>
     <string name="settings_advanced">Gelişmiş</string>
-    <string name="settings_maintenance">Bakım</string>
     <string name="settings_sandbox">Dosyalar ve bilgi işlem ortamı</string>
     <string name="settings_routes">Kayıtlı rotalar</string>
     <plurals name="settings_count_routes">
         <item quantity="one">%1$d rota</item>
         <item quantity="other">%1$d rota</item>
     </plurals>
-    <string name="settings_recovery">Kurtarma ve onarım</string>
-    <string name="settings_developer_group">Geliştirici</string>
     <string name="settings_developer">Geliştirici seçenekleri</string>
     <string name="settings_about">Mika hakkında</string>
     <string name="pill_unsupported">Desteklenmiyor</string>
@@ -106,7 +103,6 @@
     <string name="routes_delete_body">“%1$s” silinir. Diğer rotalar kalır; Mika bir dahaki sefere bunu yeniden adım adım çözer.</string>
     <string name="clear">Temizle</string>
     <string name="net_proxy">Ağ proxy\'si</string>
-    <string name="net_proxy_row_sub">Model istekleri, güncellemeler, uygulama içi tarayıcı ve komutlar için</string>
     <string name="net_proxy_hint">Mika\'nın model istekleri (sohbet, model listeleri, hesap oturumu), uygulama içi güncelleme indirmeleri, uygulama içi tarayıcı ve ağ erişimi açıkken Dosyalar ve bilgi işlem ortamındaki komutlar için kullanılır. Bu telefondaki veya yerel ağınızdaki adresler (localhost, 192.168.x.x, 10.x.x.x, .local ile biten adlar) her zaman doğrudan bağlanır, böylece yerel modeller çalışmaya devam eder. user:password@ içerebilir ve bu telefonda şifrelenmiş saklanır. Doğrudan bağlantı için boş bırakın.</string>
     <string name="net_proxy_summary">Model istekleri, güncellemeler, uygulama içi tarayıcı ve dosya ortamı komutları bu proxy üzerinden geçer.</string>
     <string name="details">Ayrıntılar</string>
@@ -117,19 +113,17 @@
     <string name="net_proxy_unreachable">Ağ proxy\'sine ulaşılamadı veya isteği iletmedi. Proxy\'nin çalıştığını ve Ayarlar › Gelişmiş › Ağ proxy\'sindeki adresin doğru olduğunu kontrol edin.</string>
     <string name="net_proxy_auth_failed">Ağ proxy\'si kullanıcı adını veya parolayı reddetti. Bunları Ayarlar › Gelişmiş › Ağ proxy\'sinde kontrol edin.</string>
     <string name="sandbox_usage">Kullanılan alan</string>
-    <string name="sandbox_usage_total">Toplam</string>
+    <string name="sandbox_usage_total_value">Toplam %1$s</string>
     <string name="sandbox_usage_runtime">Çalışma zamanı</string>
     <string name="sandbox_usage_skills">Beceriler</string>
     <string name="sandbox_usage_workspaces">Sohbet çalışma alanları</string>
     <string name="sandbox_usage_deleted_chat">Silinen sohbet</string>
     <string name="sandbox_usage_busy">Bu sohbette bir görev çalışıyor; şimdi temizlenemez</string>
     <string name="sandbox_usage_clear">Temizle</string>
-    <string name="sandbox_usage_clear_title">Bu sohbetin çalışma alanı temizlensin mi?</string>
     <string name="sandbox_usage_clear_body">\“%1$s\” çalışma alanındaki dosyalar silinecek: gönderdiğiniz ekler, paylaştığınız ekranlar ve görevlerin yazdığı dosyalar. Sohbetin kendisi kalır, ancak içindeki bu dosyalar artık açılmaz.</string>
     <string name="sandbox_usage_clear_all">Tüm çalışma alanlarını temizle</string>
     <string name="sandbox_usage_clear_all_title">Her sohbetin çalışma alanı temizlensin mi?</string>
     <string name="sandbox_usage_clear_all_body">Her sohbetin çalışma alanındaki dosyalar silinecek: ekler, paylaşılan ekranlar ve görevlerin yazdığı dosyalar. Sohbetler kalır. Çalışan görevi olan sohbetler atlanır.</string>
-    <string name="sandbox_usage_note">Çalışma zamanı ve beceriler uygulamayla gelir ve burada temizlenmez; baştan başlamak için yukarıdaki \“Ortamı sıfırla\”yı kullanın.</string>
     <string name="appearance_title">Dil ve görünüm</string>
     <string name="appearance_group">Görünüm</string>
     <string name="appearance_system">Sistemi takip et</string>
@@ -261,7 +255,8 @@
     <string name="mcp_custom_budget">Görev başına maliyet bütçesi</string>
     <string name="settings_show_task_cost">Görev maliyetini göster</string>
     <string name="quit_title">Mika\'yı tamamen kapat</string>
-    <string name="quit_row_sub">Arka plan görevlerini durdurur ve yüzen kapsülü gizler</string>
+    <string name="quit_row_sub">Görevleri durdurur ve kapsülü gizler; Mika\'yı açınca geri gelir</string>
+    <string name="pause_quit_label">Şimdilik çık</string>
     <string name="quit_confirm_body">Çalışan görevler durur, yüzen kapsül ve bildirimler kaybolur. Mika\'yı tekrar açınca her şey geri gelir.</string>
     <string name="quit_confirm_action">Kapat</string>
     <string name="settings_task_token_budget">Görev başına token bütçesi</string>
@@ -287,8 +282,7 @@
     <string name="settings_path_sidebar">Kenar çubuğu</string>
     <string name="settings_keep_run_screens">Adım ekran görüntülerini kaydet</string>
     <string name="settings_extensions">Uzantılar</string>
-    <string name="settings_network">Ağ</string>
-    <string name="settings_runtime">Çalışma zamanı</string>
+    <string name="settings_advanced_other">Diğer</string>
     <string name="settings_trigger_run_limit">Zamanlanmış görevler için süre sınırı</string>
     <string name="settings_trigger_run_limit_sub">Zamanlanmış görevler siz uzaktayken çalışır. Kapalı, sınırsız demektir; süre dolduğunda görev durur ve süresinin bittiğini söyler.</string>
     <plurals name="settings_trigger_run_minutes_n">

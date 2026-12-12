@@ -68,9 +68,9 @@ class GrantedFolderFilesDeviceTest {
         val preferences = context.getSharedPreferences("folder-device-test", 0)
         preferences.edit().clear().commit()
         val store = DeviceDirectoryStore(preferences)
-        compose.setContent { DeviceDirectoriesScreen(store, PhoneServices.of(context).hub) {} }
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("添加目录") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("添加目录").performClick()
+        compose.setContent { DeviceDirectoriesScreen(store, PhoneServices.of(context).hub, onBack = {}) }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("添加文件夹") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("添加文件夹").performClick()
         // The system picker grants the real target application's UID; shell appops are not used.
         val deadline = System.currentTimeMillis() + 120_000
         while (folders.grants().none { it.name == testName } && System.currentTimeMillis() < deadline) android.os.SystemClock.sleep(250)

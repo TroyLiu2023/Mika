@@ -16,6 +16,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performTextInput
+import com.wangzan101.mika.core.search.WebSearchProvider
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -146,7 +149,7 @@ class SettingsScreenTest {
         for (t in listOf("定时任务", "文件", "小应用", "记忆与技能", "常用任务")) compose.onAllNodesWithText(t).assertCountEquals(0)
     }
 
-    /** 高级集中放扩展、维护和工程入口,各行仍打开原来的子页;连接电脑和 MCP 服务器已挪到设置首页。 */
+    /** 高级只留两组:扩展(插件、文件与计算环境)和其他(网络代理、兼容性自检、开发者选项),各行打开原来的子页。 */
     @Test
     fun advancedRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
@@ -154,21 +157,17 @@ class SettingsScreenTest {
             AdvancedSettingsContent(
                 onBack = {}, proxy = "", onOpenProxy = { opened += "proxy" },
                 sandbox = SandboxStatus.Ready(network = false), onOpenSandbox = { opened += "sandbox" },
-                onOpenRecovery = { opened += "recovery" },
+                onOpenSelfCheck = { opened += "selfcheck" },
                 pluginsCount = 0, onOpenPlugins = { opened += "plugins" },
                 showDeveloper = true, onOpenDeveloper = { opened += "dev" },
-                onQuit = { opened += "quit" },
             )
         }
-        compose.onAllNodesWithText("连接电脑").assertCountEquals(0)
-        for (t in listOf("插件", "网络代理", "文件与计算环境", "恢复与修复")) {
+        for (t in listOf("恢复与修复", "环境变量", "网页搜索", "完全退出 Mika", "手机目录")) compose.onAllNodesWithText(t).assertCountEquals(0)
+        for (t in listOf("插件", "文件与计算环境", "网络代理", "兼容性自检", "开发者选项")) {
             scrollTo(t)
             compose.onNodeWithText(t).performClick()
         }
-        compose.onNodeWithText("开发者选项").performScrollTo().performClick()
-        scrollTo("完全退出 Mika")
-        compose.onNodeWithText("完全退出 Mika").performClick()
-        assertEquals(listOf("plugins", "proxy", "sandbox", "recovery", "dev", "quit"), opened)
+        assertEquals(listOf("plugins", "sandbox", "proxy", "selfcheck", "dev"), opened)
     }
 
     /** 发布版的高级与其他里没有开发者选项。 */
@@ -453,20 +452,23 @@ class SettingsScreenTest {
         compose.onAllNodesWithText("不同对话同时进行").assertCountEquals(0)
     }
 
+    /** 「导入手机文件」在 手机操作 › 文件夹 顶上:点开关或整行都切换。 */
     @Test
-    fun deviceFilesExperimentalSwitchToggles() {
+    fun deviceFilesSwitchSitsOnFoldersPage() {
         val toggled = mutableListOf<Boolean>()
-        var enabled by mutableStateOf(false)
+        var enabled by mutableStateOf(true)
+        val context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
         compose.setContent {
-            DeveloperOptionsScreen(SpeedFlags.OFF, onSpeed = {}, onBack = {}, deviceFiles = enabled,
-                onDeviceFiles = { enabled = it; toggled += it })
+            com.wangzan101.mika.files.ui.DeviceDirectoriesScreen(
+                com.wangzan101.mika.settings.DeviceDirectoryStore.get(context),
+                com.wangzan101.mika.cap.phone.PhoneServices.of(context).hub,
+                onBack = {}, deviceFiles = enabled, onDeviceFiles = { enabled = it; toggled += it },
+            )
         }
-        scrollTo("导入手机文件")
-        compose.onNodeWithTag("dev-device-files").assertIsOff().performClick()
-        compose.onNodeWithTag("dev-device-files").assertIsOn()
+        compose.onNodeWithTag("device-files").assertIsOn().performClick()
+        compose.onNodeWithTag("device-files").assertIsOff()
         compose.onNodeWithText("导入手机文件").performClick()
-        compose.onNodeWithTag("dev-device-files").assertIsOff()
-        assertEquals(listOf(true, false), toggled)
+        assertEquals(listOf(false, true), toggled)
     }
 
     /** 「自主模式」在任务运行最前面,默认关;点开关或整行都切换。 */
@@ -550,7 +552,7 @@ class SettingsScreenTest {
     @Test
     fun isolationIssueShown() {
         advanced(SandboxStatus.Ready(network = true), network = true, isolationIssue = true)
-        compose.onNodeWithText(SandboxCopy.NETWORK_EXPLAIN).assertIsDisplayed()
+        compose.onNodeWithText(SandboxCopy.NETWORK_SUBTITLE).assertIsDisplayed()
         compose.onNodeWithText(SandboxCopy.ISOLATION_UNAVAILABLE).assertIsDisplayed()
     }
 
@@ -561,7 +563,7 @@ class SettingsScreenTest {
         assertTrue(c.network == listOf(true))
     }
 
-    /** 已用空间:每个对话的工作区一行;有任务在跑的写明不能清、点不动;清理先确认,确认后才回调。 */
+    /** 已用空间:每个对话的工作区一行,点了弹出能做的事;有任务在跑的写明不能清、没有清理;清理先确认,确认后才回调。 */
     @Test
     fun usageClearsAWorkspaceOnlyAfterConfirming() {
         val usage = com.wangzan101.mika.cap.sandbox.SandboxUsage(
@@ -587,9 +589,10 @@ class SettingsScreenTest {
         compose.onNodeWithText("已删除的对话").assertExists()
         compose.onNodeWithText("这个对话有任务在跑，暂时不能清理").assertExists()
         compose.onNodeWithText("查快递").performScrollTo().performClick()
-        compose.onAllNodesWithText(SandboxCopy.CLEAR_TITLE).assertCountEquals(0)
+        compose.onAllNodesWithText(SandboxCopy.CLEAR).assertCountEquals(0)
+        compose.onNodeWithText("取消").performClick()
         compose.onNodeWithText("整理表格").performScrollTo().performClick()
-        compose.onNodeWithText(SandboxCopy.CLEAR_TITLE).assertIsDisplayed()
+        compose.onNodeWithText(SandboxCopy.clearBody(usage.workspaces[1])).assertIsDisplayed()
         assertEquals(emptyList<String>(), cleared)
         compose.onNodeWithText(SandboxCopy.CLEAR).performClick()
         assertEquals(listOf("c-b"), cleared)
@@ -724,12 +727,37 @@ class SettingsScreenTest {
         compose.onNodeWithText("有任务时显示").assertIsDisplayed()
     }
 
-    /** 高级:网页搜索的目录说明删掉(行尾值仍显示)。 */
+    /** 网页搜索在首页模型组里,右边写开没开,点了进子页。 */
     @Test
-    fun advancedOmitsWebSearchSubtitle() {
-        compose.setContent { AdvancedSettingsContent(onBack = {}, webSearch = WebSearchConfig(), onOpenWebSearch = {}) }
-        compose.onAllNodesWithText("可选搜索服务", substring = true).assertCountEquals(0)
-        compose.onNodeWithText("网页搜索").assertExists()
+    fun webSearchRowSitsUnderModel() {
+        var opened = false
+        compose.setContent {
+            SettingsContent(
+                status = ready, androidRelease = "14", mainModel = "DeepSeek", onBack = {}, onProblem = {}, onOpenModels = {},
+                webSearch = WebSearchConfig(), onOpenWebSearch = { opened = true },
+            )
+        }
+        compose.onNode(hasText("网页搜索") and hasText("已关闭")).assertIsDisplayed().performClick()
+        assertTrue(opened)
+    }
+
+    /** 网页搜索子页:关着只有开关;开了列出服务商。缺必填的密钥时写明、不存,填上就存。 */
+    @Test
+    fun webSearchPageSavesOnlyWhatIsComplete() {
+        val saved = mutableListOf<WebSearchConfig>()
+        compose.setContent { WebSearchScreen(WebSearchConfig(), onSave = { saved += it }, onBack = {}) }
+        compose.onAllNodesWithText("Jina").assertCountEquals(0)
+        compose.onNodeWithTag("web-search-enabled").performClick()
+        compose.waitForIdle()
+        assertEquals(true, saved.last().enabled)
+        compose.onNodeWithTag("web-search-provider-jina").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Jina 需要 API 密钥才能使用。").performScrollTo().assertIsDisplayed()
+        assertEquals(WebSearchProvider.You, saved.last().provider)
+        compose.onNodeWithTag("web-search-key").performScrollTo().performTextInput("k1")
+        compose.waitForIdle()
+        assertEquals(WebSearchProvider.Jina, saved.last().provider)
+        assertEquals("k1", saved.last().current.apiKey)
     }
 }
 

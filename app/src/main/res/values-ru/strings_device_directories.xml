@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="device_dirs_title">Папки устройства</string>
+    <string name="device_files_sub">Выбор файлов из памяти телефона в чатах и задачах</string>
+    <string name="device_dirs_group">Папки, которые Mika может читать</string>
     <string name="device_dirs_entry">Папки устройства</string>
     <string name="device_dirs_add">Добавить папку</string>
     <string name="device_dirs_recursive">Включая вложенные папки</string>
@@ -12,6 +14,6 @@
     <string name="device_dirs_path_invalid">Укажите папку в общем хранилище, например /sdcard/Download</string>
     <string name="device_dirs_save">Сохранить</string>
     <string name="device_dirs_cancel">Отмена</string>
-    <string name="device_dirs_footer">«Добавить папку» открывает системный выбор папки; после выбора Mika может читать и импортировать файлы из неё, а если папка позволяет — сохранять в неё текст.</string>
+    <string name="device_dirs_footer">Mika читает выбранные папки и может сохранять текст в те, где разрешена запись.</string>
     <string name="device_dirs_write_failed">Не удалось сохранить настройки папок. Перезапустите приложение и повторите попытку.</string>
 </resources>

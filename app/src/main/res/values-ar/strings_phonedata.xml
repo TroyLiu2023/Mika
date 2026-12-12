@@ -14,6 +14,7 @@
     <string name="phone_data_access_health">الصحة</string>
     <string name="phone_data_list_separator">"، "</string>
     <string name="phone_ops_group_how">كيف يشغّل Mika هاتفك</string>
+    <string name="phone_ops_group_online">البقاء متصلاً</string>
     <string name="phone_data_summary">%1$s وغيرها · %2$d أنواع</string>
     <string name="phone_data_ready">قراءة مباشرة</string>
     <string name="phone_data_needs_helper">صِل المساعد المدمج أولًا للقراءة مباشرة</string>

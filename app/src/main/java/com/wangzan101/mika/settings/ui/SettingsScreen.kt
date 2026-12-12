@@ -248,8 +248,11 @@ fun SettingsScreen(
     }
     val searchSettings = remember { WebSearchSettings.get(context) }
     var webSearch by remember { mutableStateOf<WebSearchConfig?>(null) }
-    var editingSearch by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { webSearch = withContext(Dispatchers.IO) { searchSettings.get() } }
+    // 网页搜索页改了就存:一次一条按先后写,打字时后一次不会被前一次盖掉
+    val searchWrites = remember { Dispatchers.IO.limitedParallelism(1) }
+    val deviceDirectories = remember { com.wangzan101.mika.settings.DeviceDirectoryStore.get(context) }
+    val envVars = remember { com.wangzan101.mika.settings.EnvVarStore.get(context) }
     val mcp = remember { (context.applicationContext as com.wangzan101.mika.MikaApp).mcp }
     val mcpServerList = mcpServers?.servers?.collectAsState()?.value
     val mcpNetworkOn by mcp.settings.enabled.collectAsState()
@@ -315,14 +318,13 @@ fun SettingsScreen(
             SettingsDestination.Memory -> onOpenMemory?.invoke()
             SettingsDestination.AutoArchive -> editingAutoArchive = true
             SettingsDestination.Proxy -> editingProxy = true
-            SettingsDestination.WebSearch -> editingSearch = true
             SettingsDestination.Quit -> confirmingQuit = true
             SettingsDestination.About -> onOpenAbout()
         }
     }
 
     val visiblePage = when {
-        !showDeveloper && (page == SettingsPage.Developer || page == SettingsPage.DeviceDirectories || page == SettingsPage.RunStats) -> SettingsPage.Home
+        !showDeveloper && (page == SettingsPage.Developer || page == SettingsPage.RunStats) -> SettingsPage.Home
         page == SettingsPage.Root && !rootState.suPresent -> SettingsPage.Advanced
         else -> page
     }
@@ -356,6 +358,7 @@ fun SettingsScreen(
             mikaPaused = mikaPaused,
             onOpenPersonas = onOpenPersonas,
             onOpenAdvanced = { page = SettingsPage.Advanced },
+            webSearch = webSearch, onOpenWebSearch = { page = SettingsPage.WebSearch },
             versionName = BuildConfig.VERSION_NAME, updateVersion = updateVersion, onOpenAbout = onOpenAbout,
             searchQuery = searchQuery, onSearchQuery = { searchQuery = it },
             searchAvailable = searchAvailable, onOpenSearchResult = openSearchResult,
@@ -363,16 +366,12 @@ fun SettingsScreen(
         )
         SettingsPage.Advanced -> AdvancedSettingsContent(
             proxy = proxy, proxyNote = proxy?.let { NetProxyCopy.subtitle(it, browserProxy) }, onOpenProxy = { editingProxy = true },
-            webSearch = webSearch, onOpenWebSearch = { editingSearch = true },
             sandbox = sandboxStatus, onOpenSandbox = { page = SettingsPage.Sandbox },
-            onOpenDeviceDirectories = { page = SettingsPage.DeviceDirectories },
             pluginsCount = pluginRecords.size, onOpenPlugins = { page = SettingsPage.Plugins },
-            onOpenEnvVars = { page = SettingsPage.EnvVars },
-            showRecovery = status.sdkInt >= Prerequisites.MIN_SDK, onOpenRecovery = { page = SettingsPage.Recovery },
+            showSelfCheck = status.sdkInt >= Prerequisites.MIN_SDK, onOpenSelfCheck = { page = SettingsPage.SelfCheck },
             showRoot = rootState.suPresent, rootCommands = rootState.commands, onOpenRoot = { page = SettingsPage.Root },
             showDeveloper = showDeveloper, onOpenDeveloper = { page = SettingsPage.Developer },
             onBack = back,
-            onQuit = { confirmingQuit = true },
             scrollState = pageScrolls.of(SettingsPage.Advanced),
         )
         SettingsPage.AppAccess -> AppAccessScreen(onBack = back)
@@ -400,6 +399,10 @@ fun SettingsScreen(
             onRefreshShizuku = { shellManager.refreshShizukuAsync() },
             splashSkip = splashSkip,
             onSplashSkip = { flags.setSplashSkip(it); splashSkip = it },
+            folders = remember { deviceDirectories.directories().map { it.name } },
+            onOpenFolders = { page = SettingsPage.DeviceDirectories },
+            keepOnline = { KeepOnlineSection() },
+            scrollState = pageScrolls.of(SettingsPage.PhoneOps),
         )
         SettingsPage.Helper -> {
             // 打开这一页时把「用电脑启动」的脚本备好(助手不在时带新口令),和设置向导一样
@@ -474,19 +477,29 @@ fun SettingsScreen(
             onOpenEntries = { page = SettingsPage.CapsuleEntries },
         )
         SettingsPage.CapsuleEntries -> CapsuleEntriesScreen(onBack = back)
-        SettingsPage.Plugins -> PluginsScreen(pluginRegistry, onBack = back)
-        SettingsPage.EnvVars -> EnvVarSettingsScreen(remember { com.wangzan101.mika.settings.EnvVarStore.get(context) }, onBack = back)
-        SettingsPage.Sandbox -> SandboxScreen(onBack = back)
-        SettingsPage.Recovery -> RecoveryScreen(
-            onBack = back, onOpenSelfCheck = { page = SettingsPage.SelfCheck }, scrollState = pageScrolls.of(SettingsPage.Recovery),
+        SettingsPage.Plugins -> PluginsScreen(
+            pluginRegistry, onBack = back,
+            envVarCount = envVars.changes.collectAsState(envVars.all()).value.size,
+            onOpenEnvVars = { page = SettingsPage.EnvVars },
         )
+        SettingsPage.EnvVars -> EnvVarSettingsScreen(envVars, onBack = back)
+        SettingsPage.WebSearch -> webSearch?.let { initial ->
+            WebSearchScreen(
+                initial,
+                onSave = { config ->
+                    webSearch = config
+                    scope.launch(searchWrites) { searchSettings.set(config) }
+                },
+                onBack = back,
+            )
+        }
+        SettingsPage.Sandbox -> SandboxScreen(onBack = back)
         SettingsPage.SelfCheck -> SelfCheckScreen(status, onBack = back)
         SettingsPage.ComputerAccess -> McpScreen(mcp, onBack = back, onOpenRun = onOpenRun)
         SettingsPage.McpServers -> mcpServers?.let { McpServersScreen(it, onBack = back) }
         SettingsPage.Root -> RootScreen(helperRow = status.sdkInt >= Prerequisites.MIN_SDK, onBack = back)
         SettingsPage.Developer -> DeveloperOptionsScreen(
             speed, onSpeed = { flags.setSpeed(it); speed = it }, onBack = back,
-            deviceFiles = deviceFiles, onDeviceFiles = { flags.setDeviceFiles(it); deviceFiles = it },
             grounding = visionConfig?.let { GroundingSetting(it.model, it.capabilities.groundingVerified) },
             onGrounding = { verified -> scope.launch { withContext(Dispatchers.IO) { store.setVisionGroundingVerified(verified) } } },
             onOpenRunStats = { page = SettingsPage.RunStats },
@@ -504,14 +517,15 @@ fun SettingsScreen(
             scrollState = pageScrolls.of(SettingsPage.Developer),
         )
         SettingsPage.DeviceDirectories -> DeviceDirectoriesScreen(
-            remember { com.wangzan101.mika.settings.DeviceDirectoryStore.get(context) },
+            deviceDirectories,
             remember { com.wangzan101.mika.cap.phone.PhoneServices.of(context).hub },
             onBack = back,
+            deviceFiles = deviceFiles, onDeviceFiles = { flags.setDeviceFiles(it); deviceFiles = it },
         )
         SettingsPage.RunStats -> RunStatsScreen(remember { RunStore(context).metrics }, onBack = back)
         SettingsPage.Proactive -> com.wangzan101.mika.proactive.ProactiveScreen(onBack = back)
         SettingsPage.Backup -> BackupScreen(onBack = back)
-        SettingsPage.Pause -> PauseScreen(onBack = back, onFix = ::fix)
+        SettingsPage.Pause -> PauseScreen(onBack = back, onFix = ::fix, onQuit = { confirmingQuit = true })
     }
     }
     }
@@ -524,18 +538,6 @@ fun SettingsScreen(
                 withContext(Dispatchers.IO) { proxies.set(v) }
                 proxy = v.trim()
                 editingProxy = false
-            }
-        },
-    )
-
-    if (editingSearch) WebSearchDialog(
-        initial = webSearch ?: WebSearchConfig(),
-        onDismiss = { editingSearch = false },
-        onSave = { config ->
-            scope.launch {
-                withContext(Dispatchers.IO) { searchSettings.set(config) }
-                webSearch = searchSettings.get()
-                editingSearch = false
             }
         },
     )
@@ -636,6 +638,9 @@ internal fun SettingsContent(
     mikaPaused: Boolean = false,
     onOpenPersonas: (() -> Unit)? = null,
     onOpenAdvanced: () -> Unit = {},
+    /** 网页搜索此刻的设置,写在「模型」组那一行右边;为空(还没读出来)时不显示这一行。 */
+    webSearch: WebSearchConfig? = null,
+    onOpenWebSearch: () -> Unit = {},
     versionName: String = "",
     updateVersion: String? = null,
     onOpenAbout: () -> Unit = {},
@@ -668,6 +673,12 @@ internal fun SettingsContent(
             ListRow(MikaIcons.Spark, stringResource(R.string.settings_model), first = true, onClick = onOpenModels) {
                 RowValue(mainModel ?: stringResource(R.string.settings_not_set))
                 RowChevron()
+            }
+            // 网页搜索和模型一样是选一家服务、填密钥,也是 Mika 的一项能力:放在模型下面,一眼看到开没开
+            webSearch?.let { config ->
+                ListRow(MikaIcons.Globe, stringResource(R.string.web_search_title), onClick = onOpenWebSearch) {
+                    RowValue(WebSearchCopy.value(config)); RowChevron()
+                }
             }
         }
 
@@ -775,34 +786,32 @@ internal fun SettingsContent(
     }
 }
 
-/** 高级:扩展(插件、root)、环境变量、网络、运行环境、维护、开发者;各能力仍使用原来的完整子页。 */
+/**
+ * 高级:只留真正高级的。扩展(插件、文件与计算环境、root)和其他(网络代理、兼容性自检、开发者选项)。
+ * 用户平时会找的都放回它该在的页:网页搜索在首页模型组,保持在线的开关和文件夹在手机操作,环境变量在插件,完全退出在暂停 Mika。
+ */
 @Composable
 fun AdvancedSettingsContent(
     onBack: () -> Unit,
     proxy: String? = null,
     proxyNote: String? = null,
     onOpenProxy: () -> Unit = {},
-    webSearch: WebSearchConfig? = null,
-    onOpenWebSearch: () -> Unit = {},
     sandbox: SandboxStatus? = null,
     onOpenSandbox: () -> Unit = {},
-    onOpenDeviceDirectories: () -> Unit = {},
     pluginsCount: Int? = null,
     onOpenPlugins: () -> Unit = {},
-    onOpenEnvVars: () -> Unit = {},
-    showRecovery: Boolean = true,
-    onOpenRecovery: () -> Unit = {},
+    showSelfCheck: Boolean = true,
+    onOpenSelfCheck: () -> Unit = {},
     showRoot: Boolean = false,
     rootCommands: Boolean = false,
     onOpenRoot: () -> Unit = {},
     showDeveloper: Boolean = false,
     onOpenDeveloper: () -> Unit = {},
-    onQuit: () -> Unit = {},
     scrollState: ScrollState = rememberScrollState(),
 ) {
     PageScaffold(stringResource(R.string.settings_advanced), onBack, scrollState = scrollState) {
         val sandboxRow = sandbox?.takeIf { it !is SandboxStatus.Unsupported }
-        if (pluginsCount != null || showRoot) {
+        if (pluginsCount != null || sandboxRow != null || showRoot) {
             GroupLabel(stringResource(R.string.settings_extensions))
             GroupCard {
                 var first = true
@@ -812,6 +821,11 @@ fun AdvancedSettingsContent(
                         RowValue(trPlural(R.plurals.plugins_count, it)); RowChevron()
                     }
                 }
+                if (sandboxRow != null) {
+                    ListRow(MikaIcons.Terminal, stringResource(R.string.settings_sandbox), first = take(), onClick = onOpenSandbox) {
+                        RowValue(sandboxValue(sandboxRow)); RowChevron()
+                    }
+                }
                 if (showRoot) {
                     ListRow(MikaIcons.Key, PhoneSetupCopy.ROOT_GROUP, PhoneSetupCopy.rootEntryLine(rootCommands), first = take(), onClick = onOpenRoot) {
                         RowChevron()
@@ -819,57 +833,21 @@ fun AdvancedSettingsContent(
                 }
             }
         }
+        GroupLabel(stringResource(R.string.settings_advanced_other))
         GroupCard {
-            ListRow(MikaIcons.Code, stringResource(R.string.env_vars_title), first = true, onClick = onOpenEnvVars) { RowChevron() }
-        }
-        if (proxy != null || webSearch != null) {
-            GroupLabel(stringResource(R.string.settings_network))
-            GroupCard {
-                var first = true
-                fun take(): Boolean = first.also { first = false }
-                proxy?.let {
-                    ListRow(MikaIcons.Link, NetProxyCopy.TITLE, proxyNote, first = take(), onClick = onOpenProxy) {
-                        RowValue(NetProxyCopy.value(it))
-                        RowChevron()
-                    }
-                }
-                webSearch?.let { config ->
-                    ListRow(MikaIcons.Globe, stringResource(R.string.web_search_title), first = take(), onClick = onOpenWebSearch) {
-                        RowValue(WebSearchCopy.value(config)); RowChevron()
-                    }
+            var first = true
+            fun take(): Boolean = first.also { first = false }
+            proxy?.let {
+                ListRow(MikaIcons.Link, NetProxyCopy.TITLE, proxyNote, first = take(), onClick = onOpenProxy) {
+                    RowValue(NetProxyCopy.value(it)); RowChevron()
                 }
             }
-        }
-        GroupLabel(stringResource(R.string.settings_runtime))
-        GroupCard {
-            if (sandboxRow != null) {
-                ListRow(MikaIcons.Terminal, stringResource(R.string.settings_sandbox), first = true, onClick = onOpenSandbox) {
-                    RowValue(sandboxValue(sandboxRow)); RowChevron()
-                }
+            if (showSelfCheck) {
+                ListRow(MikaIcons.Bug, stringResource(R.string.selfcheck_title), first = take(), onClick = onOpenSelfCheck) { RowChevron() }
             }
-            ListRow(MikaIcons.Folder, stringResource(R.string.device_dirs_entry), first = sandboxRow == null, onClick = onOpenDeviceDirectories) {
-                RowChevron()
+            if (showDeveloper) {
+                ListRow(MikaIcons.Code, stringResource(R.string.settings_developer), first = take(), onClick = onOpenDeveloper) { RowChevron() }
             }
-        }
-        if (showRecovery) {
-            GroupLabel(stringResource(R.string.settings_maintenance))
-            GroupCard {
-                ListRow(MikaIcons.Wrench, stringResource(R.string.settings_recovery), first = true, onClick = onOpenRecovery) { RowChevron() }
-            }
-        }
-        if (showDeveloper) {
-            GroupLabel(stringResource(R.string.settings_developer_group))
-            GroupCard {
-                ListRow(MikaIcons.Code, stringResource(R.string.settings_developer), first = true, onClick = onOpenDeveloper) { RowChevron() }
-            }
-        }
-
-        // 完全退出:和无障碍服务不同,它只是让 Mika 安静下来;下次打开 App 就回来
-        GroupCard {
-            ListRow(
-                MikaIcons.Power, stringResource(R.string.quit_title), note = stringResource(R.string.quit_row_sub),
-                first = true, titleColor = MikaTheme.colors.bad, onClick = onQuit,
-            ) { RowChevron() }
         }
     }
 }

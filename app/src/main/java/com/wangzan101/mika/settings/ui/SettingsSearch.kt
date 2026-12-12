@@ -18,7 +18,6 @@ internal sealed interface SettingsDestination {
     data object Memory : SettingsDestination
     data object AutoArchive : SettingsDestination
     data object Proxy : SettingsDestination
-    data object WebSearch : SettingsDestination
     data object Quit : SettingsDestination
     data object About : SettingsDestination
 }

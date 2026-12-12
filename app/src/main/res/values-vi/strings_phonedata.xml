@@ -14,6 +14,7 @@
     <string name="phone_data_access_health">Sức khỏe</string>
     <string name="phone_data_list_separator">", "</string>
     <string name="phone_ops_group_how">Mika thao tác điện thoại thế nào</string>
+    <string name="phone_ops_group_online">Luôn kết nối</string>
     <string name="phone_data_summary">%1$s và hơn nữa · %2$d loại</string>
     <string name="phone_data_ready">Đọc trực tiếp được</string>
     <string name="phone_data_needs_helper">Kết nối trợ lý tích hợp trước để đọc trực tiếp</string>

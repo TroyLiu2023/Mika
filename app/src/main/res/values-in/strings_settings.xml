@@ -19,14 +19,11 @@
         <item quantity="other">%1$d situs</item>
     </plurals>
     <string name="settings_advanced">Lanjutan</string>
-    <string name="settings_maintenance">Pemeliharaan</string>
     <string name="settings_sandbox">Berkas &amp; lingkungan komputasi</string>
     <string name="settings_routes">Rute tersimpan</string>
     <plurals name="settings_count_routes">
         <item quantity="other">%1$d rute</item>
     </plurals>
-    <string name="settings_recovery">Pemulihan &amp; perbaikan</string>
-    <string name="settings_developer_group">Developer</string>
     <string name="settings_developer">Opsi developer</string>
     <string name="settings_about">Tentang Mika</string>
     <string name="pill_unsupported">Tidak didukung</string>
@@ -102,7 +99,6 @@
     <string name="routes_delete_body">“%1$s” akan dihapus. Rute lain tetap ada; lain kali Mika menyelesaikan ini langkah demi langkah lagi.</string>
     <string name="clear">Hapus</string>
     <string name="net_proxy">Proksi jaringan</string>
-    <string name="net_proxy_row_sub">Untuk panggilan model, pembaruan, browser bawaan, dan perintah</string>
     <string name="net_proxy_hint">Dipakai untuk panggilan model Mika (obrolan, daftar model, masuk dengan akun), unduhan pembaruan di dalam aplikasi, browser bawaan, dan perintah di Berkas &amp; lingkungan komputasi selama akses jaringan di sana aktif. Alamat di ponsel ini atau jaringan lokal (localhost, 192.168.x.x, 10.x.x.x, nama yang berakhiran .local) selalu tersambung langsung, jadi model lokal tetap bisa dipakai. Bisa menyertakan user:password@, yang disimpan terenkripsi di ponsel ini. Kosongkan untuk koneksi langsung.</string>
     <string name="net_proxy_summary">Permintaan model, pembaruan, peramban bawaan, dan perintah lingkungan file memakai proxy ini.</string>
     <string name="details">Detail</string>
@@ -113,19 +109,17 @@
     <string name="net_proxy_unreachable">Tidak bisa terhubung ke proksi jaringan, atau proksi tidak meneruskan permintaan. Pastikan proksi berjalan dan alamat di Pengaturan › Lanjutan › Proksi jaringan sudah benar.</string>
     <string name="net_proxy_auth_failed">Proksi jaringan menolak nama pengguna atau sandi. Periksa di Pengaturan › Lanjutan › Proksi jaringan.</string>
     <string name="sandbox_usage">Ruang terpakai</string>
-    <string name="sandbox_usage_total">Total</string>
+    <string name="sandbox_usage_total_value">Total %1$s</string>
     <string name="sandbox_usage_runtime">Runtime</string>
     <string name="sandbox_usage_skills">Keterampilan</string>
     <string name="sandbox_usage_workspaces">Ruang kerja obrolan</string>
     <string name="sandbox_usage_deleted_chat">Obrolan terhapus</string>
     <string name="sandbox_usage_busy">Ada tugas yang berjalan di obrolan ini; tidak bisa dihapus sekarang</string>
     <string name="sandbox_usage_clear">Hapus</string>
-    <string name="sandbox_usage_clear_title">Hapus ruang kerja obrolan ini?</string>
     <string name="sandbox_usage_clear_body">Berkas di ruang kerja “%1$s” akan dihapus: lampiran yang Anda kirim, layar yang Anda bagikan, dan berkas yang ditulis tugas. Obrolannya tetap ada, tetapi berkas-berkas itu tidak bisa dibuka lagi.</string>
     <string name="sandbox_usage_clear_all">Hapus semua ruang kerja</string>
     <string name="sandbox_usage_clear_all_title">Hapus ruang kerja semua obrolan?</string>
     <string name="sandbox_usage_clear_all_body">Berkas di ruang kerja setiap obrolan akan dihapus: lampiran, layar yang dibagikan, dan berkas yang ditulis tugas. Obrolan tetap ada. Obrolan dengan tugas yang sedang berjalan dilewati.</string>
-    <string name="sandbox_usage_note">Runtime dan keterampilan sudah ada bersama aplikasi dan tidak dihapus di sini; untuk memulai dari awal, gunakan “Reset lingkungan” di atas.</string>
     <string name="appearance_title">Bahasa dan tampilan</string>
     <string name="appearance_group">Tampilan</string>
     <string name="appearance_system">Ikuti sistem</string>
@@ -257,7 +251,8 @@
     <string name="mcp_custom_budget">Anggaran biaya per tugas</string>
     <string name="settings_show_task_cost">Tampilkan biaya tugas</string>
     <string name="quit_title">Keluar dari Mika sepenuhnya</string>
-    <string name="quit_row_sub">Menghentikan tugas latar belakang dan menyembunyikan kapsul mengambang</string>
+    <string name="quit_row_sub">Menghentikan tugas dan menyembunyikan kapsul; buka Mika untuk kembali</string>
+    <string name="pause_quit_label">Keluar untuk sekarang saja</string>
     <string name="quit_confirm_body">Tugas yang sedang berjalan akan berhenti, kapsul mengambang dan notifikasi akan hilang. Saat Mika dibuka lagi, semuanya kembali.</string>
     <string name="quit_confirm_action">Keluar</string>
     <string name="settings_task_token_budget">Anggaran token per tugas</string>
@@ -282,8 +277,7 @@
     <string name="settings_path_sidebar">Bilah samping</string>
     <string name="settings_keep_run_screens">Simpan tangkapan layar langkah</string>
     <string name="settings_extensions">Ekstensi</string>
-    <string name="settings_network">Jaringan</string>
-    <string name="settings_runtime">Runtime</string>
+    <string name="settings_advanced_other">Lainnya</string>
     <string name="settings_trigger_run_limit">Batas waktu tugas terjadwal</string>
     <string name="settings_trigger_run_limit_sub">Tugas terjadwal berjalan saat Anda tidak memantau. Mati berarti tanpa batas; saat waktunya habis, tugas berhenti dan menjelaskan bahwa waktunya habis.</string>
     <plurals name="settings_trigger_run_minutes_n">

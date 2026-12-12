@@ -24,7 +24,6 @@
         <item quantity="other">%1$d موقع</item>
     </plurals>
     <string name="settings_advanced">متقدم</string>
-    <string name="settings_maintenance">الصيانة</string>
     <string name="settings_sandbox">الملفات وبيئة الحوسبة</string>
     <string name="settings_routes">المسارات المحفوظة</string>
     <plurals name="settings_count_routes">
@@ -35,8 +34,6 @@
         <item quantity="many">%1$d مسارًا</item>
         <item quantity="other">%1$d مسار</item>
     </plurals>
-    <string name="settings_recovery">الاسترداد والإصلاح</string>
-    <string name="settings_developer_group">المطوّر</string>
     <string name="settings_developer">خيارات المطوّر</string>
     <string name="settings_about">حول Mika</string>
     <string name="pill_unsupported">غير مدعوم</string>
@@ -122,7 +119,6 @@
     <string name="routes_delete_body">سيُحذف «%1$s». تبقى المسارات الأخرى، وستحل Mika هذا الأمر خطوة بخطوة في المرة القادمة.</string>
     <string name="clear">مسح</string>
     <string name="net_proxy">وكيل الشبكة</string>
-    <string name="net_proxy_row_sub">لطلبات النماذج والتحديثات ومتصفح التطبيق والأوامر</string>
     <string name="net_proxy_hint">يُستخدم لطلبات نماذج Mika (المحادثة وقوائم النماذج وتسجيل الدخول إلى الحساب)، وتنزيل تحديثات التطبيق، ومتصفحه، والأوامر في «الملفات وبيئة الحوسبة» عند تفعيل الوصول إلى الشبكة هناك. تتصل العناوين على هذا الهاتف أو شبكتك المحلية (localhost و192.168.x.x و10.x.x.x والأسماء المنتهية بـ .local) مباشرةً دائمًا، لذلك تظل النماذج المحلية تعمل. يمكن أن يتضمن العنوان user:password@، ويُخزّن مشفرًا على هذا الهاتف. اتركه فارغًا للاتصال المباشر.</string>
     <string name="net_proxy_summary">طلبات النموذج والتحديثات والمتصفح المدمج وأوامر بيئة الملفات تمر عبر هذا الوكيل.</string>
     <string name="details">التفاصيل</string>
@@ -133,19 +129,17 @@
     <string name="net_proxy_unreachable">تعذر الوصول إلى وكيل الشبكة أو لم يُمرّر الطلب. تحقق من أن الوكيل يعمل ومن صحة العنوان في «الإعدادات › متقدم › وكيل الشبكة».</string>
     <string name="net_proxy_auth_failed">رفض وكيل الشبكة اسم المستخدم أو كلمة المرور. تحقق منهما في «الإعدادات › متقدم › وكيل الشبكة».</string>
     <string name="sandbox_usage">المساحة المستخدمة</string>
-    <string name="sandbox_usage_total">الإجمالي</string>
+    <string name="sandbox_usage_total_value">الإجمالي %1$s</string>
     <string name="sandbox_usage_runtime">بيئة التشغيل</string>
     <string name="sandbox_usage_skills">المهارات</string>
     <string name="sandbox_usage_workspaces">مساحات عمل المحادثات</string>
     <string name="sandbox_usage_deleted_chat">محادثة محذوفة</string>
     <string name="sandbox_usage_busy">تجري مهمة في هذه المحادثة؛ لا يمكن مسحها الآن</string>
     <string name="sandbox_usage_clear">مسح</string>
-    <string name="sandbox_usage_clear_title">هل تريد مسح مساحة عمل هذه المحادثة؟</string>
     <string name="sandbox_usage_clear_body">ستُحذف الملفات في مساحة عمل «%1$s»: المرفقات التي أرسلتها، والشاشات التي شاركتها، والملفات التي أنشأتها المهام. ستبقى المحادثة نفسها، لكن لن يعود بالإمكان فتح تلك الملفات فيها.</string>
     <string name="sandbox_usage_clear_all">مسح كل مساحات العمل</string>
     <string name="sandbox_usage_clear_all_title">هل تريد مسح مساحات عمل كل المحادثات؟</string>
     <string name="sandbox_usage_clear_all_body">ستُحذف الملفات في مساحات عمل كل المحادثات: المرفقات والشاشات المشتركة والملفات التي أنشأتها المهام. ستبقى المحادثات. وتُتخطى المحادثات التي تجري فيها مهمة.</string>
-    <string name="sandbox_usage_note">تأتي بيئة التشغيل والمهارات مع التطبيق ولا تُمسح هنا؛ للبدء من جديد، استخدم «إعادة ضبط البيئة» أعلاه.</string>
     <string name="appearance_title">اللغة والمظهر</string>
     <string name="appearance_group">المظهر</string>
     <string name="appearance_system">اتباع إعدادات النظام</string>
@@ -277,7 +271,8 @@
     <string name="mcp_custom_budget">ميزانية التكلفة لكل مهمة</string>
     <string name="settings_show_task_cost">عرض تكلفة المهمة</string>
     <string name="quit_title">إنهاء Mika تمامًا</string>
-    <string name="quit_row_sub">إيقاف مهام الخلفية وإخفاء الكبسولة العائمة</string>
+    <string name="quit_row_sub">يوقف المهام ويخفي الكبسولة؛ تعود عند فتح Mika</string>
+    <string name="pause_quit_label">الخروج الآن فقط</string>
     <string name="quit_confirm_body">ستتوقف المهام الجارية، وستختفي الكبسولة العائمة والإشعارات. افتح Mika مرة أخرى ليعود كل شيء.</string>
     <string name="quit_confirm_action">إنهاء</string>
     <string name="settings_task_token_budget">ميزانية Token لكل مهمة</string>
@@ -307,8 +302,7 @@
     <string name="settings_path_sidebar">الشريط الجانبي</string>
     <string name="settings_keep_run_screens">حفظ لقطات شاشة الخطوات</string>
     <string name="settings_extensions">الإضافات</string>
-    <string name="settings_network">الشبكة</string>
-    <string name="settings_runtime">بيئة التشغيل</string>
+    <string name="settings_advanced_other">أخرى</string>
     <string name="settings_trigger_run_limit">الحد الزمني للمهام المجدولة</string>
     <string name="settings_trigger_run_limit_sub">تعمل المهام المجدولة في غيابك. الإيقاف يعني بلا حد؛ وعند انتهاء الوقت تتوقف المهمة وتوضح أن الوقت نفد.</string>
     <plurals name="settings_trigger_run_minutes_n">

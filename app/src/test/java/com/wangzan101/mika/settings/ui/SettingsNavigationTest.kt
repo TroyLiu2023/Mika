@@ -50,15 +50,17 @@ class SettingsNavigationTest {
         assertEquals(SettingsPage.Recommendations, SettingsPage.Workflows.parent())
 
         for (page in listOf(
-            SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.EnvVars, SettingsPage.Recovery,
+            SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.SelfCheck,
             SettingsPage.Root, SettingsPage.Developer,
         )) assertEquals("$page 应返回高级", SettingsPage.Advanced, page.parent())
         // 连接电脑、MCP 服务器在首页「连接与授权」里,返回设置首页
         assertEquals(SettingsPage.Home, SettingsPage.ComputerAccess.parent())
         assertEquals(SettingsPage.Home, SettingsPage.McpServers.parent())
 
-        assertEquals(SettingsPage.Recovery, SettingsPage.SelfCheck.parent())
-        assertEquals(SettingsPage.Advanced, SettingsPage.DeviceDirectories.parent())
+        // 用户平时会找的放回各自的页:网页搜索在首页,文件夹在手机操作,环境变量在插件
+        assertEquals(SettingsPage.Home, SettingsPage.WebSearch.parent())
+        assertEquals(SettingsPage.PhoneOps, SettingsPage.DeviceDirectories.parent())
+        assertEquals(SettingsPage.Plugins, SettingsPage.EnvVars.parent())
         assertEquals(SettingsPage.Developer, SettingsPage.RunStats.parent())
     }
 

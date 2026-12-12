@@ -31,15 +31,12 @@
         <item quantity="other">%1$d سایت</item>
     </plurals>
     <string name="settings_advanced">پیشرفته</string>
-    <string name="settings_maintenance">نگهداری</string>
     <string name="settings_sandbox">محیط فایل‌ها و پردازش</string>
     <string name="settings_routes">مسیرهای ذخیره‌شده</string>
     <plurals name="settings_count_routes">
         <item quantity="one">%1$d مسیر</item>
         <item quantity="other">%1$d مسیر</item>
     </plurals>
-    <string name="settings_recovery">بازیابی و تعمیر</string>
-    <string name="settings_developer_group">توسعه‌دهنده</string>
     <string name="settings_developer">گزینه‌های توسعه‌دهنده</string>
     <string name="settings_about">دربارهٔ میکا</string>
     <string name="pill_unsupported">پشتیبانی نمی‌شود</string>
@@ -117,7 +114,6 @@
     <string name="routes_delete_body">«%1$s» حذف می‌شود. مسیرهای دیگر می‌مانند؛ دفعهٔ بعد میکا این کار را دوباره قدم‌به‌قدم حل می‌کند.</string>
     <string name="clear">پاک کردن</string>
     <string name="net_proxy">پروکسی شبکه</string>
-    <string name="net_proxy_row_sub">برای درخواست‌های مدل، به‌روزرسانی‌ها، مرورگر داخلی و دستورها</string>
     <string name="net_proxy_hint">برای درخواست‌های مدل میکا (گفتگو، فهرست مدل‌ها و ورود به حساب)، دانلود به‌روزرسانی، مرورگر داخلی و دستورهای محیط فایل‌ها و پردازش، هنگامی که دسترسی شبکهٔ آن روشن است، استفاده می‌شود. نشانی‌های همین گوشی یا شبکهٔ محلی شما (localhost، ‎192.168.x.x، ‎10.x.x.x و نام‌های پایان‌یافته به ‎.local) همیشه مستقیم متصل می‌شوند تا مدل‌های محلی کار کنند. می‌تواند شامل user:password@ باشد که به‌صورت رمزگذاری‌شده در این گوشی ذخیره می‌شود. برای اتصال مستقیم خالی بگذارید.</string>
     <string name="net_proxy_summary">درخواست‌های مدل، به‌روزرسانی‌ها، مرورگر داخلی و دستورهای محیط فایل از این پروکسی می‌گذرند.</string>
     <string name="details">جزئیات</string>
@@ -128,19 +124,17 @@
     <string name="net_proxy_unreachable">اتصال به پروکسی شبکه ممکن نشد یا پروکسی درخواست را منتقل نکرد. بررسی کنید پروکسی فعال باشد و نشانی آن در تنظیمات › پیشرفته › پروکسی شبکه درست باشد.</string>
     <string name="net_proxy_auth_failed">پروکسی شبکه نام کاربری یا گذرواژه را رد کرد. آن‌ها را در تنظیمات › پیشرفته › پروکسی شبکه بررسی کنید.</string>
     <string name="sandbox_usage">فضای مصرف‌شده</string>
-    <string name="sandbox_usage_total">مجموع</string>
+    <string name="sandbox_usage_total_value">مجموع %1$s</string>
     <string name="sandbox_usage_runtime">محیط اجرا</string>
     <string name="sandbox_usage_skills">مهارت‌ها</string>
     <string name="sandbox_usage_workspaces">فضاهای کاری گفتگو</string>
     <string name="sandbox_usage_deleted_chat">گفتگوی حذف‌شده</string>
     <string name="sandbox_usage_busy">کاری در این گفتگو در حال اجراست؛ اکنون نمی‌توان آن را پاک کرد</string>
     <string name="sandbox_usage_clear">پاک کردن</string>
-    <string name="sandbox_usage_clear_title">فضای کاری این گفتگو پاک شود؟</string>
     <string name="sandbox_usage_clear_body">فایل‌های فضای کاری «%1$s» حذف می‌شوند: پیوست‌های ارسالی شما، صفحه‌های به‌اشتراک‌گذاشته‌شده و فایل‌های ساخته‌شده توسط کارها. خود گفتگو باقی می‌ماند، اما این فایل‌ها دیگر باز نمی‌شوند.</string>
     <string name="sandbox_usage_clear_all">پاک کردن همهٔ فضاهای کاری</string>
     <string name="sandbox_usage_clear_all_title">فضای کاری همهٔ گفتگوها پاک شود؟</string>
     <string name="sandbox_usage_clear_all_body">فایل‌های فضای کاری همهٔ گفتگوها حذف می‌شوند: پیوست‌ها، صفحه‌های به‌اشتراک‌گذاشته‌شده و فایل‌های ساخته‌شده توسط کارها. گفتگوها باقی می‌مانند. گفتگوهای دارای کار در حال اجرا نادیده گرفته می‌شوند.</string>
-    <string name="sandbox_usage_note">محیط اجرا و مهارت‌ها همراه برنامه هستند و از اینجا پاک نمی‌شوند؛ برای شروع دوباره از «بازنشانی محیط» در بالا استفاده کنید.</string>
     <string name="appearance_title">زبان و ظاهر</string>
     <string name="appearance_group">ظاهر</string>
     <string name="appearance_system">پیروی از سیستم</string>
@@ -271,7 +265,8 @@
     <string name="mcp_custom_preview">طول پیش‌نمایش نتیجه</string>
     <string name="mcp_custom_budget">بودجه هزینه هر کار</string>
     <string name="quit_title">خروج کامل از میکا</string>
-    <string name="quit_row_sub">کارهای پس‌زمینه را متوقف و کپسول شناور را پنهان می‌کند</string>
+    <string name="quit_row_sub">کارها را متوقف و کپسول را پنهان می‌کند؛ با باز کردن Mika برمی‌گردد</string>
+    <string name="pause_quit_label">فقط فعلاً خارج شو</string>
     <string name="quit_confirm_body">کارهای در حال اجرا متوقف می‌شوند و کپسول شناور و اعلان‌ها ناپدید می‌شوند. با باز کردن دوبارهٔ میکا همه‌چیز برمی‌گردد.</string>
     <string name="quit_confirm_action">خروج</string>
     <string name="settings_task_token_budget">سقف توکن برای هر کار</string>
@@ -298,8 +293,7 @@
     <string name="settings_path_sidebar">نوار کناری</string>
     <string name="settings_keep_run_screens">ذخیرهٔ نماگرفت مراحل</string>
     <string name="settings_extensions">افزونه‌ها</string>
-    <string name="settings_network">شبکه</string>
-    <string name="settings_runtime">محیط اجرا</string>
+    <string name="settings_advanced_other">سایر</string>
     <string name="settings_trigger_run_limit">حداکثر زمان اجرای کارهای زمان‌بندی‌شده</string>
     <string name="settings_trigger_run_limit_sub">کارهای زمان‌بندی‌شده بدون حضور شما اجرا می‌شوند. خاموش یعنی بدون محدودیت؛ با تمام شدن زمان، کار متوقف می‌شود و می‌گوید زمانش تمام شده است.</string>
     <plurals name="settings_trigger_run_minutes_n">

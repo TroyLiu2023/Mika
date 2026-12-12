@@ -26,14 +26,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class RecoveryScreenTest {
+class RecentsExclusionRowTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
     fun failedToggleKeepsOldSwitchAndShowsError() {
         val attempts = mutableListOf<Boolean>()
         compose.setContent {
-            RecentsExclusionSection(excluded = false, onSet = { attempts += it; false })
+            RecentsExclusionRow(excluded = false, onSet = { attempts += it; false })
         }
 
         compose.onNodeWithTag("recents-exclusion").assertIsOff()
@@ -55,7 +55,7 @@ class RecoveryScreenTest {
         try {
             compose.setContent {
                 var excluded by remember { mutableStateOf(flags.excludeFromRecents()) }
-                RecentsExclusionSection(
+                RecentsExclusionRow(
                     excluded = excluded,
                     onSet = { want ->
                         val result = recents.set(want)
@@ -80,7 +80,7 @@ class RecoveryScreenTest {
     @Test
     fun successfulToggleUpdatesSwitchWithoutError() {
         compose.setContent {
-            RecentsExclusionSection(excluded = false, onSet = { true })
+            RecentsExclusionRow(excluded = false, onSet = { true })
         }
 
         compose.onNodeWithTag("recents-exclusion").performClick()

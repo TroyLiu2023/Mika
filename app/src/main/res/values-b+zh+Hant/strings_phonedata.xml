@@ -14,6 +14,7 @@
     <string name="phone_data_access_health">健康</string>
     <string name="phone_data_list_separator">"、"</string>
     <string name="phone_ops_group_how">Mika 怎麼操作手機</string>
+    <string name="phone_ops_group_online">保持連線</string>
     <string name="phone_data_summary">%1$s等 %2$d 項</string>
     <string name="phone_data_ready">可以直接讀</string>
     <string name="phone_data_needs_helper">先連上內建助手，才能直接讀</string>

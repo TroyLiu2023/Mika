@@ -51,7 +51,7 @@ class SettingsSearchIndexTest {
         for (e in entries) assertEquals(e.id, e.requires == null, e.id in none)
         for (id in listOf(
             "developer", "run_stats", "root", "sandbox", "sandbox_network", "sandbox_usage", "sandbox_reset",
-            "recovery", "recents_exclusion", "recovery_a11y", "recovery_battery", "recovery_boot", "recovery_auto_wireless",
+            "recents_exclusion", "recovery_a11y", "recovery_battery", "recovery_boot", "recovery_auto_wireless",
             "self_check", "mcp_servers", "personas", "memory",
             "usage", "voice_stt", "voice_tts", "call_mode", "voice_services", "image_model", "video_model",
             "live_task_updates", "shizuku", "shell_transport", "helper",
@@ -60,7 +60,7 @@ class SettingsSearchIndexTest {
         }
         // 「同时操作手机的任务」所有版本都有
         assertTrue("parallel_tasks" in none)
-        // 手机目录在高级 › 运行环境,所有版本都有
+        // 文件夹在手机操作里,所有版本都有
         assertTrue("device_directories" in none)
         val devOnly = SettingsSearchIndex.available(setOf(SettingsRequirement.Developer)).map { it.id }
         assertTrue("developer" in devOnly && "run_stats" in devOnly && "root" !in devOnly)

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 98e56b8523dc -->
+<!-- translated-from: README.md @ bcedc50c5944 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -145,7 +145,7 @@ Anda juga bisa tidak memakai kunci dan masuk dengan akun ChatGPT (Plus / Pro), x
 
 ## Ponsel apa saja
 
-Obrolan, web, dan file berjalan mulai Android 10; mengoperasikan aplikasi butuh Android 12, dan **disarankan Android 14+**. Tidak yakin ponsel Anda mampu? Jalankan Pengaturan › Lanjutan › Pemulihan & perbaikan › **Pemeriksaan kompatibilitas**: butuh sekitar satu menit, dan Anda bisa [mengirimkan hasilnya kepada kami](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) dengan sekali ketuk.
+Obrolan, web, dan file berjalan mulai Android 10; mengoperasikan aplikasi butuh Android 12, dan **disarankan Android 14+**. Tidak yakin ponsel Anda mampu? Jalankan Pengaturan › Lanjutan › **Pemeriksaan kompatibilitas**: butuh sekitar satu menit, dan Anda bisa [mengirimkan hasilnya kepada kami](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) dengan sekali ketuk.
 
 <details>
 <summary>Persyaratan rinci</summary>

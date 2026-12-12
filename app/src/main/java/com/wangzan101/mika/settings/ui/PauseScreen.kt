@@ -60,7 +60,7 @@ import com.wangzan101.mika.ui.theme.MikaType
  * 每当暂停标记、助手状态或无障碍实例变了都重读系统,界面永远是实测,不是上次记的。
  */
 @Composable
-fun PauseScreen(onBack: () -> Unit, onFix: (Fix) -> Unit) {
+fun PauseScreen(onBack: () -> Unit, onFix: (Fix) -> Unit, onQuit: (() -> Unit)? = null) {
     val context = LocalContext.current
     val control = remember { MikaPauseControl.create(context) }
     val phone = remember { PhoneServices.of(context) }
@@ -168,6 +168,17 @@ fun PauseScreen(onBack: () -> Unit, onFix: (Fix) -> Unit) {
                     MikaIcons.Refresh, stringResource(R.string.pause_reconnect), null, first = true,
                     onClick = { onFix(Fix.RetryPhoneHelper) },
                 ) { RowChevron() }
+            }
+        }
+
+        // 另一种停下:只是现在退出,下次打开就回来;和暂停放在一起,区别一眼看清
+        onQuit?.let { quit ->
+            GroupLabel(stringResource(R.string.pause_quit_label))
+            GroupCard {
+                ListRow(
+                    MikaIcons.Power, stringResource(R.string.quit_title), stringResource(R.string.quit_row_sub),
+                    first = true, titleColor = MikaTheme.colors.bad, onClick = quit, modifier = Modifier.testTag("pause-quit"),
+                )
             }
         }
 

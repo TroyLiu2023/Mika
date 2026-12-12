@@ -19,14 +19,11 @@
         <item quantity="other">%1$d trang web</item>
     </plurals>
     <string name="settings_advanced">Nâng cao</string>
-    <string name="settings_maintenance">Bảo trì</string>
     <string name="settings_sandbox">Tệp &amp; môi trường tính toán</string>
     <string name="settings_routes">Tuyến đường đã lưu</string>
     <plurals name="settings_count_routes">
         <item quantity="other">%1$d tuyến đường</item>
     </plurals>
-    <string name="settings_recovery">Khôi phục &amp; sửa chữa</string>
-    <string name="settings_developer_group">Nhà phát triển</string>
     <string name="settings_developer">Tùy chọn nhà phát triển</string>
     <string name="settings_about">Giới thiệu về Mika</string>
     <string name="pill_unsupported">Không được hỗ trợ</string>
@@ -102,7 +99,6 @@
     <string name="routes_delete_body">“%1$s” sẽ bị xóa. Các tuyến đường khác vẫn còn; lần sau Mika sẽ lại tự tìm cách từng bước.</string>
     <string name="clear">Xóa</string>
     <string name="net_proxy">Proxy mạng</string>
-    <string name="net_proxy_row_sub">Cho yêu cầu mô hình, cập nhật, trình duyệt trong ứng dụng và lệnh</string>
     <string name="net_proxy_hint">Dùng cho các yêu cầu mô hình của Mika (trò chuyện, danh sách mô hình, đăng nhập tài khoản), tải xuống cập nhật trong ứng dụng, trình duyệt trong ứng dụng, và các lệnh trong Tệp &amp; môi trường tính toán khi quyền truy cập mạng được bật ở đó. Địa chỉ trên điện thoại này hoặc mạng cục bộ của bạn (localhost, 192.168.x.x, 10.x.x.x, tên kết thúc bằng .local) luôn kết nối trực tiếp, nên mô hình cục bộ vẫn hoạt động. Nó có thể bao gồm user:password@, được lưu mã hóa trên điện thoại này. Để trống để kết nối trực tiếp.</string>
     <string name="net_proxy_summary">Yêu cầu mô hình, cập nhật, trình duyệt trong ứng dụng và lệnh môi trường tệp đi qua proxy này.</string>
     <string name="details">Chi tiết</string>
@@ -113,19 +109,17 @@
     <string name="net_proxy_unreachable">Không thể tới proxy mạng, hoặc nó không chuyển tiếp yêu cầu. Kiểm tra proxy đang chạy và địa chỉ trong Cài đặt › Nâng cao › Proxy mạng là đúng.</string>
     <string name="net_proxy_auth_failed">Proxy mạng đã từ chối tên người dùng hoặc mật khẩu. Kiểm tra chúng trong Cài đặt › Nâng cao › Proxy mạng.</string>
     <string name="sandbox_usage">Dung lượng đã dùng</string>
-    <string name="sandbox_usage_total">Tổng</string>
+    <string name="sandbox_usage_total_value">Tổng %1$s</string>
     <string name="sandbox_usage_runtime">Môi trường chạy</string>
     <string name="sandbox_usage_skills">Kỹ năng</string>
     <string name="sandbox_usage_workspaces">Không gian làm việc trò chuyện</string>
     <string name="sandbox_usage_deleted_chat">Cuộc trò chuyện đã xóa</string>
     <string name="sandbox_usage_busy">Một tác vụ đang chạy trong cuộc trò chuyện này; không thể xóa lúc này</string>
     <string name="sandbox_usage_clear">Xóa</string>
-    <string name="sandbox_usage_clear_title">Xóa không gian làm việc của cuộc trò chuyện này?</string>
     <string name="sandbox_usage_clear_body">Các tệp trong không gian làm việc của “%1$s” sẽ bị xóa: tệp đính kèm bạn đã gửi, màn hình bạn đã chia sẻ và tệp các tác vụ đã ghi. Cuộc trò chuyện vẫn còn, nhưng các tệp đó trong đó sẽ không mở được nữa.</string>
     <string name="sandbox_usage_clear_all">Xóa mọi không gian làm việc</string>
     <string name="sandbox_usage_clear_all_title">Xóa không gian làm việc của mọi cuộc trò chuyện?</string>
     <string name="sandbox_usage_clear_all_body">Các tệp trong không gian làm việc của mọi cuộc trò chuyện sẽ bị xóa: tệp đính kèm, màn hình đã chia sẻ và tệp các tác vụ đã ghi. Các cuộc trò chuyện vẫn còn. Cuộc trò chuyện có tác vụ đang chạy sẽ bị bỏ qua.</string>
-    <string name="sandbox_usage_note">Môi trường chạy và kỹ năng đi kèm ứng dụng và không bị xóa ở đây; để bắt đầu lại, dùng “Đặt lại môi trường” ở trên.</string>
     <string name="appearance_title">Ngôn ngữ và giao diện</string>
     <string name="appearance_group">Giao diện</string>
     <string name="appearance_system">Theo hệ thống</string>
@@ -257,7 +251,8 @@
     <string name="mcp_custom_budget">Ngân sách chi phí mỗi tác vụ</string>
     <string name="settings_show_task_cost">Hiện chi phí tác vụ</string>
     <string name="quit_title">Thoát Mika hoàn toàn</string>
-    <string name="quit_row_sub">Dừng các tác vụ nền và ẩn viên nang nổi</string>
+    <string name="quit_row_sub">Dừng tác vụ và ẩn viên nang; mở Mika là quay lại</string>
+    <string name="pause_quit_label">Chỉ thoát lúc này</string>
     <string name="quit_confirm_body">Các tác vụ đang chạy sẽ dừng, và viên nang nổi cùng thông báo sẽ biến mất. Mở Mika lại và mọi thứ trở lại.</string>
     <string name="quit_confirm_action">Thoát</string>
     <string name="settings_task_token_budget">Ngân sách token mỗi tác vụ</string>
@@ -282,8 +277,7 @@
     <string name="settings_path_sidebar">Thanh bên</string>
     <string name="settings_keep_run_screens">Lưu ảnh chụp các bước</string>
     <string name="settings_extensions">Tiện ích mở rộng</string>
-    <string name="settings_network">Mạng</string>
-    <string name="settings_runtime">Môi trường chạy</string>
+    <string name="settings_advanced_other">Khác</string>
     <string name="settings_trigger_run_limit">Giới hạn thời gian cho tác vụ đã lên lịch</string>
     <string name="settings_trigger_run_limit_sub">Tác vụ đã lên lịch chạy khi bạn vắng mặt. Tắt nghĩa là không giới hạn; khi hết thời gian, tác vụ dừng và cho biết nó đã hết thời gian.</string>
     <plurals name="settings_trigger_run_minutes_n">

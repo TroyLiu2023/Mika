@@ -14,6 +14,7 @@
     <string name="phone_data_access_health">Saúde</string>
     <string name="phone_data_list_separator">", "</string>
     <string name="phone_ops_group_how">Como o Mika opera seu telefone</string>
+    <string name="phone_ops_group_online">Manter conectado</string>
     <string name="phone_data_summary">%1$s e mais · %2$d tipos</string>
     <string name="phone_data_ready">Leitura direta</string>
     <string name="phone_data_needs_helper">Conecte antes o assistente integrado para ler direto</string>

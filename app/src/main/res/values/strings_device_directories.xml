@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="device_dirs_title">Device folders</string>
+    <string name="device_files_sub">Pick files from phone storage in chats and tasks</string>
+    <string name="device_dirs_group">Folders Mika can read</string>
     <string name="device_dirs_entry">Device folders</string>
     <string name="device_dirs_add">Add folder</string>
     <string name="device_dirs_recursive">Includes subfolders</string>
@@ -12,6 +14,6 @@
     <string name="device_dirs_path_invalid">Enter a folder in shared storage, e.g. /sdcard/Download</string>
     <string name="device_dirs_save">Save</string>
     <string name="device_dirs_cancel">Cancel</string>
-    <string name="device_dirs_footer">“Add folder” opens the system picker; once you choose a folder, Mika can read and import its files, and save text into it when the folder allows.</string>
+    <string name="device_dirs_footer">Mika can read the folders you pick; it can save text into those that allow writing.</string>
     <string name="device_dirs_write_failed">Could not save folder settings. Restart the app and try again.</string>
 </resources>

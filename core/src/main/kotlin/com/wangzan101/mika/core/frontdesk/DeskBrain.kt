@@ -14,6 +14,7 @@ import com.wangzan101.mika.core.model.TokenEstimate
 import com.wangzan101.mika.core.model.ToolSpec
 import com.wangzan101.mika.core.model.takeWhole
 import com.wangzan101.mika.core.model.usage.ConversationMeter
+import com.wangzan101.mika.core.prompt.Prompts
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
@@ -69,6 +70,9 @@ interface DeskBrain {
  * and old notes never pile up.
  * Earlier turns trimmed off the history are folded into one reference note that also trails the history and is
  * likewise [Message.uncached]: it changes as the conversation goes on, without invalidating the cached prefix.
+ * When the brain can start work ([DeskTools.DISPATCH] is among [tools]) and a reply to the user ends having called
+ * no tool, [judge] checks whether that reply told the user work is under way; if so the brain is sent back once
+ * ([NOT_STARTED_NOTE]) to start it or say plainly it has not.
  */
 class LlmBrain(
     private val model: ChatModel,
@@ -81,14 +85,17 @@ class LlmBrain(
     private val log: (String) -> Unit = { System.err.println(it) },
     /** Whether requests from this brain update [ConversationUsage.latest]. */
     private val recordRequest: Boolean = true,
+    /** Judges whether a reply that called no tool still told the user work is under way; a light model will do. */
+    private val judge: ChatModel = model,
 ) : DeskBrain {
+    private val canStartWork = tools.any { it.name == DeskTools.DISPATCH }
     private val history = mutableListOf<Message>()
     private val opening = StringBuilder()
     private val lock = Any()
 
     /**
      * 历史开头被截掉的话折成的行(见 [trim]):最早的 [FOLDED_HEAD_TURNS] 轮固定留在 [foldedHead],之后的按先后进 [foldedTail];
-     * 放不下时从中间丢(先丢 [foldedTail] 最早的),「我们最开始聊的是什么」聊多久都答得上。[foldedNote] 是它们缓存成的尾注。
+     * 放不下时从中间丢(先丢 [foldedTail] 最早的),「我们最开始聊的是什么」聊多久都答得上。[foldedNote] 是它们在预算内渲染并缓存的尾注。
      */
     private val foldedHead = mutableListOf<String>()
     private val foldedTail = ArrayDeque<String>()
@@ -104,7 +111,7 @@ class LlmBrain(
     private var foldedLeftOut = false
     private var foldedLeftOutTurns = 0
 
-    /** 折出来的摘要尾注:只在新的一行折进来时重算一次;没折过话时为 null。 */
+    /** 折出来的摘要尾注:只在新的一行折进来时重算一次;没折过话、或窗口小到连外壳和开头都放不下时为 null。 */
     private var foldedNote: Message? = null
 
     /** 摘要外壳和标题的固定成本,口径同 [TokenEstimate.cost](未取整)。 */
@@ -121,7 +128,7 @@ class LlmBrain(
 
     override suspend fun reply(userText: String, ctx: ReplyContext) {
         addUser(userText, Author.User)
-        run(ctx)
+        run(ctx, userText)
     }
 
     override suspend fun lateResult(name: String, result: JsonObject, ctx: ReplyContext) {
@@ -176,12 +183,27 @@ class LlmBrain(
         }
     }
 
-    private suspend fun run(ctx: ReplyContext) {
+    /**
+     * One reply: model rounds until one calls no tool. [userText] is set when the user is the one being answered;
+     * then a reply that called no tool at all but told the user work is under way is sent back once to start it.
+     * Notes and late results never are: an `[update]` must not start anything on its own.
+     */
+    private suspend fun run(ctx: ReplyContext, userText: String? = null) {
+        var calledTool = false
+        var sentBack = false
         repeat(maxToolRounds) { round ->
             val reply = complete(ctx, step = round + 1)
             val calls = reply.filterIsInstance<Part.ToolCall>()
             add(Message(Role.Assistant, reply.filterNot { it is Part.Thinking }.ifEmpty { listOf(Part.Text("")) }, Author.Mika))
-            if (calls.isEmpty()) return
+            if (calls.isEmpty()) {
+                if (userText == null || calledTool || sentBack || round == maxToolRounds - 1) return
+                val said = reply.filterIsInstance<Part.Text>().joinToString("") { it.text }
+                if (!promisedWithoutStarting(userText, said)) return
+                sentBack = true
+                addUser(NOT_STARTED_NOTE, Author.Mika)
+                return@repeat
+            }
+            calledTool = true
             val results = mutableListOf<Part>()
             try {
                 for (call in calls) {
@@ -250,6 +272,26 @@ class LlmBrain(
         }
     }
 
+    /**
+     * Whether [said], a reply to [userText] that called no tool, tells the user work is being done or about to be
+     * (so nothing will happen unless it is started). Judged on the whole reply by [judge]; a failed judgement keeps
+     * the reply as it is.
+     */
+    private suspend fun promisedWithoutStarting(userText: String, said: String): Boolean {
+        if (!canStartWork || said.isBlank()) return false
+        val input = "<request>\n$userText\n</request>\n<reply>\n$said\n</reply>"
+        val verdict = try {
+            judge.complete(Prompts.role("desk_follow_through"), listOf(Message(Role.User, listOf(Part.Text(input)), Author.User)), emptyList())
+                .parts.filterIsInstance<Part.Text>().joinToString("") { it.text }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            log("desk follow-through check skipped: ${e::class.simpleName}: ${e.message}")
+            return false
+        }
+        return verdict.trim().removePrefix("`").uppercase().startsWith("STARTED_NOTHING")
+    }
+
     /** A background that fails to render only drops this note; the reply itself still goes out. */
     private suspend fun renderBackground(source: DeskBackground, lastUserText: String): String? = try {
         source.render(lastUserText)
@@ -306,7 +348,9 @@ class LlmBrain(
             message.role == Role.Assistant -> REPLIED
             else -> return
         }
-        val line = prefix + if (text.length <= FOLDED_LINE_MAX_CHARS) text else text.takeWhole(FOLDED_LINE_MAX_CHARS) + "…"
+        val excerpt = if (text.length <= FOLDED_LINE_MAX_CHARS) text else text.takeWhole(FOLDED_LINE_MAX_CHARS) + "…"
+        // 按最终会发给模型的转义文字计费。
+        val line = prefix + ContextBuilder.escapeBody(excerpt)
         // 开头几轮收满了(下一轮的用户话来了)就封住:之后的都进中间那段
         if (said && foldedHeadTurns >= FOLDED_HEAD_TURNS) foldedHeadClosed = true
         if (foldedHeadClosed) foldedTail.addLast(line) else {
@@ -354,13 +398,24 @@ class LlmBrain(
         return ceil(foldedFixedCost + leftOut + foldedCost + (lines - 1) * foldedNewlineCost) <= foldedMaxTokens
     }
 
-    /** 把折起来的行排成一条参考尾注:开头几轮、中间省略了几轮、之后留下的(内容已在 [fold] 里按预算收好);没折过话时为 null。 */
+    /** 按预算生成参考尾注；窗口很小时截短开头，连开头和外壳都放不下时省掉尾注。 */
     private fun renderFolded(): Message? {
         if (foldedHead.isEmpty() && foldedTail.isEmpty()) return null
+        val leftOut = if (foldedLeftOut) leftOutLine() else null
+        val head = if (foldedFits()) foldedHead else {
+            // fold 已丢掉其它行，只剩一直保留的第一行。给标题、换行和省略提示先留位置。
+            val first = foldedHead.single()
+            val prefix = if (first.startsWith(SAID)) SAID else REPLIED
+            val omittedCost = leftOut?.let { TokenEstimate.cost(it) + foldedNewlineCost } ?: 0.0
+            val room = foldedMaxTokens - foldedFixedCost - foldedNewlineCost - omittedCost - TokenEstimate.cost(prefix)
+            val excerpt = TokenEstimate.clip(first.removePrefix(prefix), room.toInt())
+            if (excerpt.isEmpty()) return null
+            listOf(prefix + excerpt)
+        }
         val body = buildList {
             add(FOLDED_HEADER)
-            addAll(foldedHead)
-            if (foldedLeftOut) add(leftOutLine())
+            addAll(head)
+            if (leftOut != null) add(leftOut)
             addAll(foldedTail)
         }.joinToString("\n")
         return Message(
@@ -374,6 +429,12 @@ class LlmBrain(
     companion object {
         /** Opens a status note the app hands the brain between user turns. */
         const val UPDATE_PREFIX = "[update] "
+
+        /** Sent back after a reply told the user work is under way but started nothing (see [run]). */
+        const val NOT_STARTED_NOTE = "[not started] Your reply told the user you are on it, but you called no tool, so " +
+            "nothing has started. Start it now with dispatch_task (or add_to_task for work already running), without " +
+            "repeating what you already said. If it should not be started, tell the user plainly that you have not " +
+            "started it and why."
         private const val LATE_RESULT_MARK = " result arrived] "
 
         /** The note a tool result that finished after its turn arrives as. */

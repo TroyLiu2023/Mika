@@ -154,14 +154,19 @@ class MemoryTriggerStore(initial: TriggerSnapshot = TriggerSnapshot(emptyList(),
     @Synchronized override fun upsert(trigger: TriggerDefinition) { triggers[trigger.id] = trigger.storable() }
 
     /** 保存编辑并终止旧条件检查的派发资格；已经开始的动作继续收尾。 */
-    @Synchronized fun edit(trigger: TriggerDefinition): Boolean {
+    @Synchronized fun edit(trigger: TriggerDefinition, original: TriggerDefinition? = null): Boolean {
         val previous = triggers[trigger.id] ?: return false
+        // 编辑器打开期间可能已触发；固定间隔排期未改时，沿用账本已推进的下次时间。
+        val updated = if (original != null && trigger.intervalMs != null &&
+            trigger.intervalMs == original.intervalMs && trigger.intervalMs == previous.intervalMs &&
+            trigger.nextAtMs == original.nextAtMs
+        ) trigger.copy(nextAtMs = previous.nextAtMs) else trigger
         if (previous.conditionGoal != null) {
             ledger.values.filter { it.triggerId == trigger.id &&
                 (it.state == TriggerWindowState.Claimed || it.state == TriggerWindowState.Dispatched) }
                 .forEach { mark(it.key, TriggerWindowState.Skipped, CONDITION_PLAN_EDITED) }
         }
-        triggers[trigger.id] = trigger.storable().withConditionHistoryFrom(previous)
+        triggers[trigger.id] = updated.storable().withConditionHistoryFrom(previous)
         return true
     }
 
@@ -295,6 +300,13 @@ fun TriggerDefinition.rescheduledTo(nextAtMs: Long, windows: List<TriggerWindow>
         else normalizedCalendarTimes(listOfNotNull(local) + (clocks - setOfNotNull(moved)))
     return copy(nextAtMs = nextAtMs, enabled = enabled || slotTaken(windows), calendarTime = times.firstOrNull(), calendarTimes = times)
 }
+
+/**
+ * 模型 edit 改完之后的开关,和 [rescheduledTo] 同一规则:edit 本身不拨开关(开 / 关只走 pause / resume),
+ * 用户暂停的仍暂停;跑完被认领时自动关掉的一次性计划([original] 这次时段已记过账)改了时间就重新打开。
+ */
+fun TriggerDefinition.reopenedIfRanAndMoved(original: TriggerDefinition, windows: List<TriggerWindow>): TriggerDefinition =
+    if (!enabled && nextAtMs != original.nextAtMs && original.slotTaken(windows)) copy(enabled = true) else this
 
 /** 编辑/创建时预览:首个不早于 [afterMs] 的触发也计入,再按计划自身的时区与重复规则递进。 */
 fun upcoming(def: TriggerDefinition, afterMs: Long, count: Int): List<Long> {

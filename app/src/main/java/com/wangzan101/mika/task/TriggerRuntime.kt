@@ -25,13 +25,14 @@ import com.wangzan101.mika.core.trigger.TriggerSnapshot
 import com.wangzan101.mika.core.trigger.TriggerWindow
 import com.wangzan101.mika.core.trigger.TriggerWindowState
 import com.wangzan101.mika.core.trigger.rescheduledTo
+import com.wangzan101.mika.core.trigger.reopenedIfRanAndMoved
 import com.wangzan101.mika.core.trigger.EditedSchedule
 import com.wangzan101.mika.core.trigger.afterCheck
 import com.wangzan101.mika.core.trigger.conditionCheckGoal
 import com.wangzan101.mika.core.trigger.revertFire
 import com.wangzan101.mika.core.run.PauseFlag
+import com.wangzan101.mika.core.run.RunId
 import com.wangzan101.mika.core.run.RunPhase
-import com.wangzan101.mika.core.run.RunStore
 import com.wangzan101.mika.core.run.StoredRun
 import com.wangzan101.mika.core.run.neverStartedScheduled
 import com.wangzan101.mika.settings.FeatureFlags
@@ -46,9 +47,9 @@ import kotlinx.coroutines.launch
 object TriggerRuntime {
     private var recovered = false
     /** 存下并布置闹钟;系统没准许准时闹钟(到点可能不准时或起不来)时引导用户去开一次,结果里照实说有没有提示到。 */
-    @Synchronized fun schedule(context: Context, definition: TriggerDefinition, replaceExisting: Boolean = false): Scheduled {
+    @Synchronized fun schedule(context: Context, definition: TriggerDefinition, original: TriggerDefinition? = null): Scheduled {
         val store = store(context)
-        if (replaceExisting) check(store.edit(definition)) { tr(R.string.trigger_deleted) }
+        if (original != null) check(store.edit(definition, original)) { tr(R.string.trigger_deleted) }
         else store.upsert(definition)
         engine(context, store).rearm(System.currentTimeMillis())
         val granted = canScheduleExactly(context)
@@ -63,9 +64,9 @@ object TriggerRuntime {
     @Synchronized fun edit(context: Context, threadId: String, id: String,
         change: (TriggerDefinition) -> TriggerDefinition): EditedSchedule? {
         val current = store(context).get(id)?.takeIf { it.threadId == threadId } ?: return null
-        val plan = change(current)
+        val plan = change(current).reopenedIfRanAndMoved(current, store(context).windows())
         if (plan.id != id || plan.threadId != threadId) return null
-        return EditedSchedule(plan, schedule(context, plan, replaceExisting = true))
+        return EditedSchedule(plan, schedule(context, plan, original = current))
     }
 
     /** 系统的「闹钟和提醒」授权页(安卓 12 起)。 */
@@ -129,7 +130,7 @@ object TriggerRuntime {
     @Synchronized fun actionFailed(context: Context, key: String, reason: String) {
         val store = store(context)
         if (store.windows().none { it.key == key }) return
-        store.mark(key, TriggerWindowState.Failed, reason.take(160))
+        if (store.mark(key, TriggerWindowState.Failed, reason.take(160))) finishQueuedRuns(context, key)
         engine(context, store).rearm(System.currentTimeMillis())
     }
 
@@ -137,7 +138,7 @@ object TriggerRuntime {
     @Synchronized fun skippedPaused(context: Context, key: String) {
         val store = store(context)
         if (store.windows().none { it.key == key }) return
-        store.mark(key, TriggerWindowState.Skipped, PauseFlag.REASON)
+        if (store.mark(key, TriggerWindowState.Skipped, PauseFlag.REASON)) finishQueuedRuns(context, key)
         engine(context, store).rearm(System.currentTimeMillis())
     }
 
@@ -181,7 +182,7 @@ object TriggerRuntime {
             return
         }
         store.mark(window.key, TriggerWindowState.ActionDispatched)
-        try { TaskService.startTrigger(context, goal, threadId, key, null, null, trigger.preauthorizedCallNumber, trigger.miniappId, trigger.miniappFeed, trigger.channelPeer) }
+        try { startTrigger(context, trigger, key, checking = false, goal = goal, threadId = threadId) }
         catch (e: Exception) { reportStartFailure(context, store, trigger, window.key, e, before = trigger) }
     }
 
@@ -244,18 +245,23 @@ object TriggerRuntime {
     private fun recoverActive(context: Context, store: FileTriggerStore, reason: String) {
         val app = context.applicationContext as MikaApp
         val runs = app.runStore.all()
-        store.windows().filter { it.state in setOf(
+        val active = store.windows().filter { it.state in setOf(
             TriggerWindowState.Claimed, TriggerWindowState.Dispatched, TriggerWindowState.ActionDispatched,
-        ) }.forEach { window ->
+        ) }
+        val activeKeys = active.mapTo(mutableSetOf()) { it.key }
+        // 窗口已记终态后进程退出时，补收尾还没来得及结束的排队记录。
+        runs.filter { it.neverStartedScheduled && it.triggerWindowKey !in activeKeys }
+            .forEach { run -> runCatching { app.runStore.save(run.copy(phase = RunPhase.Ended)) } }
+        active.forEach { window ->
             val trigger = store.get(window.triggerId)
             when {
                 trigger?.reminderText != null -> runCatching { deliverReminder(context, store, trigger, window.key) }
                     .onFailure { error -> store.mark(window.key, TriggerWindowState.Unknown, error::class.simpleName) }
-                // 这一次的任务还在排队、一次都没开始执行:重新派发,当它还在排队;不写「结果待确认」,也不提示去核实
+                // 这一次的任务还没登记(只有交接记录)或还在排队、一次都没开始执行:重新派发,当它还在排队;不写「结果待确认」,也不提示去核实
                 trigger != null && neverStartedScheduledRun(runs, window.key) != null ->
-                    restartQueued(context, app.runStore, store, trigger, window, runs)
+                    restartQueued(context, store, trigger, window)
                 else -> {
-                    store.mark(window.key, TriggerWindowState.Unknown, reason)
+                    if (store.mark(window.key, TriggerWindowState.Unknown, reason)) finishQueuedRuns(context, window.key)
                     if (trigger != null && !hasSavedResult(context, window.key))
                         runCatching { reportUncertain(context, trigger, window.key) }
                             .onFailure { error -> Log.w("MikaTrigger", "could not report recovered task", error) }
@@ -265,15 +271,11 @@ object TriggerRuntime {
     }
 
     /**
-     * 这个时段派出去的任务一次都没开始执行(进程在它还排着队时被回收/重启,或排着队时任务服务没了):按原来的时段重新派发,当它还在排队。
-     * 旧的运行记录不会再有结果,记成结束;派不出去、或用户已经「完全退出」时按「未能启动」交代(窗口记 Failed),
+     * 这个时段派出去的任务一次都没开始执行(派出后任务服务还没登记、或它还排着队时进程被回收/重启,或排着队时任务服务没了):按原来的时段重新派发,当它还在排队。
+     * 重派照常先留交接记录([startTrigger]),旧记录由它替下;派不出去、或用户已经「完全退出」时按「未能启动」交代(窗口记 Failed),
      * 不写成「结果待确认」,也不把窗口留在进行中(留着的话 claimDue/claimNow 会一直跳过这个计划)。
      */
-    private fun restartQueued(context: Context, runs: RunStore, store: FileTriggerStore,
-        trigger: TriggerDefinition, window: TriggerWindow, all: List<StoredRun>) {
-        // 旧的那条运行记录不会再有结果:先记成结束,结果由这次重新派发的运行(或「未能启动」的交代)给出
-        all.filter { it.triggerWindowKey == window.key && it.neverStartedScheduled }
-            .forEach { queued -> runCatching { runs.save(queued.copy(phase = RunPhase.Ended)) } }
+    private fun restartQueued(context: Context, store: FileTriggerStore, trigger: TriggerDefinition, window: TriggerWindow) {
         // 条件计划在检查阶段派的是只读检查;检查通过后的动作那一次按 ActionDispatched 认
         val checking = window.state != TriggerWindowState.ActionDispatched
         try {
@@ -289,12 +291,20 @@ object TriggerRuntime {
         if (window.state == TriggerWindowState.Claimed) runCatching { store.mark(window.key, TriggerWindowState.Dispatched) }
     }
 
-    /** 按计划把 [key] 这一次交给任务服务;[checking] 时条件计划先派只读检查(没有条件的计划两者一样)。到点、立即执行、重启后重派共用。 */
-    private fun startTrigger(context: Context, trigger: TriggerDefinition, key: String, checking: Boolean = true) =
-        TaskService.startTrigger(context, trigger.goal, trigger.threadId, key,
+    /**
+     * 按计划把 [key] 这一次交给任务服务;[checking] 时条件计划先派只读检查(没有条件的计划两者一样)。
+     * 到点、立即执行、重启后重派、条件通过后的动作都经这里:先在运行账本留交接记录([triggerHandoff]),再发给任务服务,
+     * 派发和登记之间进程被杀时,恢复能认出这一次还没开始。
+     */
+    private fun startTrigger(context: Context, trigger: TriggerDefinition, key: String, checking: Boolean = true,
+        goal: String = trigger.goal, threadId: String = trigger.threadId) {
+        (context.applicationContext as MikaApp).runStore.save(
+            triggerHandoff(key, threadId, goal, ConversationStore.shared(context).epoch(threadId)))
+        TaskService.startTrigger(context, goal, threadId, key,
             if (checking) trigger.conditionCheckGoal(ZoneId.systemDefault()) else null,
             if (checking) trigger.conditionGoal else null,
             trigger.preauthorizedCallNumber, trigger.miniappId, trigger.miniappFeed, trigger.channelPeer)
+    }
 
     private fun engine(context: Context, store: FileTriggerStore) = TriggerEngine(store,
         { at -> arm(context, at) }, isIdle = { !((context.applicationContext as MikaApp).taskState.busy.value) },
@@ -322,7 +332,7 @@ object TriggerRuntime {
         key: String, error: Exception, before: TriggerDefinition? = null) {
         val message = tr(R.string.trigger_not_started_body)
         Log.w("MikaTrigger", "scheduled task could not start", error)
-        store.mark(key, TriggerWindowState.Failed, tr(R.string.trigger_start_failed))
+        if (store.mark(key, TriggerWindowState.Failed, tr(R.string.trigger_start_failed))) finishQueuedRuns(context, key)
         if (before != null) store.get(trigger.id)?.let { store.upsert(it.revertFire(before)) }
         val conversations = ConversationStore.shared(context)
         val runId = "schedule-failed:$key"
@@ -330,6 +340,14 @@ object TriggerRuntime {
             conversations.append(trigger.threadId, Turn(trigger.goal, message, "failed", runId = runId))
         }
         notifyLocal(context, trigger.threadId, key, tr(R.string.trigger_not_started), message)
+    }
+
+    private fun finishQueuedRuns(context: Context, key: String) {
+        val runs = (context.applicationContext as MikaApp).runStore
+        runs.all().filter { it.triggerWindowKey == key && it.neverStartedScheduled }.forEach { queued ->
+            runCatching { runs.save(queued.copy(phase = RunPhase.Ended)) }
+                .onFailure { error -> Log.w("MikaTrigger", "could not close queued run", error) }
+        }
     }
 
     private fun hasSavedResult(context: Context, key: String): Boolean =
@@ -379,6 +397,14 @@ object TriggerRuntime {
     private const val PROMPTED = "exact_alarm_prompted"
     private const val KEY_DEVICE_ZONE = "device_timezone"
 }
+
+/**
+ * 派给任务服务之前留下的交接记录:排队、带时段编号,和排着队的定时运行一样算「还没开始」([neverStartedScheduled])。
+ * 任务服务登记新运行时在同一次写入里替下它(见 [com.wangzan101.mika.core.run.RunStore.save]);
+ * 进程在派发和登记之间被杀,恢复时据此按排队重新派发,不当成「结果待确认」。窗口记终态时由 finishQueuedRuns 收尾。
+ */
+internal fun triggerHandoff(key: String, threadId: String, goal: String, epoch: Long): StoredRun =
+    StoredRun(RunId("trigger-handoff:$key"), threadId, goal, RunPhase.Queued, triggerWindowKey = key, epoch = epoch)
 
 /**
  * 这个时段派出去的那次运行是不是还在排队、一次都没开始执行:是的话重启后重新派发,不当成结果不明。

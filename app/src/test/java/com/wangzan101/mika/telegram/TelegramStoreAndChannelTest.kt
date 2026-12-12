@@ -12,8 +12,10 @@ import com.wangzan101.mika.channel.ChannelGroupPolicy
 import com.wangzan101.mika.settings.KeyCipher
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -215,6 +217,12 @@ class TelegramStoreAndChannelTest {
         return """{"update_id":$updateId,"message":{"message_id":$messageId,"from":{"id":777,"is_bot":false},"chat":{"id":777,"type":"private"}$captionPart,"media_group_id":"13657445564091206","photo":[{"file_id":"$fileId","width":100,"height":100}]}}"""
     }
 
+    /** 相册里的一条视频(和 [albumUpdate] 同一个 media_group_id);[caption] 是整组的说明时可能挂在它上面。 */
+    private fun videoUpdate(updateId: Long, messageId: Long, caption: String? = null): String {
+        val captionPart = if (caption == null) "" else ",\"caption\":\"$caption\""
+        return """{"update_id":$updateId,"message":{"message_id":$messageId,"from":{"id":777,"is_bot":false},"chat":{"id":777,"type":"private"}$captionPart,"media_group_id":"13657445564091206","video":{"file_id":"v1","width":640,"height":480,"duration":5}}}"""
+    }
+
     private fun updatesBody(vararg updates: String): String =
         "{\"ok\":true,\"result\":[${updates.joinToString(",")}]}"
 
@@ -280,6 +288,109 @@ class TelegramStoreAndChannelTest {
         // 余下两张也跟着第一条记成已处理,更新重发时不会再各起一个任务
         assertTrue(store.hasMessage("tg-777-2"))
         assertTrue(store.hasMessage("tg-777-3"))
+        reg.close()
+    }
+
+    @Test
+    fun `unrelated updates do not split a Telegram album`() = runBlocking {
+        store.saveAccount(testAccount)
+        store.setEnabled(true)
+        val images = RecordingImageFiles()
+        val received = mutableListOf<ChannelInput.Text>()
+        val api = TelegramApi(OkHttpClient(), baseUrl = server.url("/").toString().trimEnd('/'))
+        val channel = TelegramChannel(store, api, log = {}, imageFiles = images)
+        val reg = channel.start(ChannelInputSink {
+            if (it is ChannelInput.Text) {
+                received += it
+                channel.acknowledge(it.messageId)
+            }
+        })
+        val first = albumUpdate(90, 1, "p1", caption = "compare these")
+        val unrelated = """{"update_id":91,"message":{"message_id":3,"from":{"id":789,"is_bot":false},"chat":{"id":789,"type":"private"},"text":"other chat"}}"""
+        val second = albumUpdate(92, 2, "p2")
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                val body = kotlinx.serialization.json.Json.parseToJsonElement(request.body.readUtf8())
+                val offset = (body as kotlinx.serialization.json.JsonObject)["offset"]?.toString()?.toLongOrNull() ?: 0L
+                val available = if (server.requestCount == 1) listOf(90L to first, 91L to unrelated)
+                    else listOf(90L to first, 91L to unrelated, 92L to second)
+                return MockResponse().setBody(updatesBody(*available.filter { it.first >= offset }.map { it.second }.toTypedArray()))
+            }
+        }
+
+        channel.pollOnce()
+
+        assertEquals(93L, store.offset())
+        assertEquals(listOf(listOf("p1", "p2")), images.batches.map { batch -> batch.map { (it as DownloadTelegramImage).fileId } })
+        assertEquals(1, received.size)
+        reg.close()
+    }
+
+    @Test
+    fun `album on consecutive full and partial pages survives reopening the store`() = runBlocking {
+        store.saveAccount(testAccount)
+        store.setEnabled(true)
+        val images = RecordingImageFiles()
+        val received = mutableListOf<ChannelInput.Text>()
+        val api = TelegramApi(OkHttpClient(), baseUrl = server.url("/").toString().trimEnd('/'))
+        val sink = ChannelInputSink { if (it is ChannelInput.Text) received += it }
+        val firstChannel = TelegramChannel(store, api, log = {}, imageFiles = images)
+        val firstReg = firstChannel.start(sink)
+        val firstPage = listOf(albumUpdate(1, 1, "p1", caption = "both photos")) +
+            (2..100).map { """{"update_id":$it}""" }
+        server.enqueue(MockResponse().setBody(updatesBody(*firstPage.toTypedArray())))
+
+        firstChannel.pollOnce()
+        assertEquals(101L, store.offset())
+        assertTrue(received.isEmpty())
+        firstReg.close()
+
+        val reopened = TelegramStore(tmp.root.resolve("tg"), passThroughCipher)
+        val nextChannel = TelegramChannel(reopened, api, log = {}, imageFiles = images)
+        val reg = nextChannel.start(sink)
+        val nextPage = updatesBody(albumUpdate(101, 2, "p2"))
+        repeat(2) { server.enqueue(MockResponse().setBody(nextPage)) }
+        nextChannel.pollOnce()
+
+        assertEquals(1, received.size)
+        assertTrue(received.single().text.startsWith("both photos"))
+        assertEquals(listOf("p1", "p2"), images.batches.single().map { (it as DownloadTelegramImage).fileId })
+        assertEquals(102L, reopened.offset())
+        reg.close()
+    }
+
+    /** 相册里混着视频:照片和说明照常合成一个任务,视频那一条只回一句「暂不支持」,不把整组照片也判成不支持。 */
+    @Test
+    fun `a video among the album photos does not sink the photos`() = runBlocking {
+        store.saveAccount(testAccount)
+        store.setEnabled(true)
+        val images = RecordingImageFiles()
+        val received = mutableListOf<ChannelInput>()
+        val notices = mutableListOf<Delivery.Notice>()
+        val api = TelegramApi(OkHttpClient(), baseUrl = server.url("/").toString().trimEnd('/'))
+        val channel = TelegramChannel(store, api, log = {}, imageFiles = images, reportImageFailure = { _, n -> notices += n })
+        val reg = channel.start(ChannelInputSink { received += it })
+
+        // 相册的说明挂在组里的第一条上,混发时第一条可能正是视频
+        val album = updatesBody(
+            videoUpdate(90, 1, caption = "compare these two"),
+            albumUpdate(91, 2, "p1"),
+            albumUpdate(92, 3, "p2"),
+        )
+        server.enqueue(MockResponse().setBody(album))
+        server.enqueue(MockResponse().setBody(album))
+
+        channel.pollOnce()
+
+        assertEquals(listOf("这类消息暂不支持，请发文字或图片。"), notices.map { it.text })
+        val texts = received.filterIsInstance<ChannelInput.Text>()
+        assertEquals(1, texts.size)
+        assertTrue(texts[0].text, texts[0].text.startsWith("compare these two"))
+        assertEquals(listOf("p1", "p2"), images.batches.single().map { (it as DownloadTelegramImage).fileId })
+        assertEquals(93L, store.offset())
+        // 视频那一条记成已处理;待确认的只剩任务那一条
+        assertTrue(store.hasMessage("tg-777-1"))
+        assertEquals(1, store.pending().size)
         reg.close()
     }
 
@@ -428,6 +539,25 @@ class TelegramStoreAndChannelTest {
         assertTrue(notices.map { it.text }.toString(), notices.isEmpty())
         assertEquals(listOf("look at this"), received.map { it.text })
         assertEquals(62L, store.offset())
+        reg.close()
+    }
+
+    @Test
+    fun `pollOnce passes explicit timeoutSeconds for instant initial probe`() = runBlocking {
+        store.saveAccount(testAccount)
+        store.setEnabled(true)
+        val reg = channel.start(ChannelInputSink { })
+
+        server.enqueue(MockResponse().setBody("""{"ok":true,"result":[]}"""))
+        server.enqueue(MockResponse().setBody("""{"ok":true,"result":[]}"""))
+
+        assertEquals(emptyList<Any>(), channel.pollOnce(timeoutSeconds = 0))
+        assertEquals(emptyList<Any>(), channel.pollOnce())
+
+        val probeBody = server.takeRequest().body.readUtf8()
+        val longPollBody = server.takeRequest().body.readUtf8()
+        assertTrue(probeBody, probeBody.contains("\"timeout\":0"))
+        assertTrue(longPollBody, longPollBody.contains("\"timeout\":30"))
         reg.close()
     }
 }

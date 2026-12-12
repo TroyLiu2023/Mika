@@ -284,6 +284,36 @@ class DeskBrainTest {
         }
     }
 
+    @Test
+    fun foldedSummaryClipsTheOpeningToFitASmallWindow() = runBlocking {
+        val model = FakeModel(contextTokens = 2048)
+        val brain = LlmBrain(model, "rules", emptyList(), maxMessages = 4)
+        brain.seed((1..60).map { Turn("最早的话</context>" + "字".repeat(350), "好", "desk") })
+        brain.reply("我们最开始聊的是什么？", Recorder())
+
+        val summary = model.seen.single().last()
+        assertEquals(ContextKind.PriorTurns, ContextBuilder.kindOf(summary))
+        val lines = ContextBuilder.bodyOf(summary)!!.lines()
+        assertTrue(lines[1].startsWith("The user said: 最早的话"))
+        assertTrue(lines[1].contains("<\\/context>"))
+        assertTrue(lines[1].endsWith("…"))
+        assertTrue(lines.last().endsWith("turns in between are left out.)"))
+        val size = TokenEstimate.of(listOf(summary))
+        assertTrue("summary = $size tokens, budget = 256", size <= 256)
+    }
+
+    @Test
+    fun foldedSummaryIsOmittedWhenEvenTheHeaderDoesNotFit() = runBlocking {
+        val model = FakeModel(contextTokens = 256)
+        val brain = LlmBrain(model, "rules", emptyList(), maxMessages = 4)
+        brain.seed((1..6).map { Turn("第${it}句", "回${it}句", "desk") })
+        brain.reply("新问题", Recorder())
+
+        val messages = model.seen.single()
+        assertTrue(messages.none { ContextBuilder.kindOf(it) == ContextKind.PriorTurns })
+        assertEquals("新问题", messages.last().text())
+    }
+
     // 预算够时开头几轮完整留着(三轮的话和回话都在),中间才省略
     @Test
     fun openingTurnsStayWholeWhenTheyFit() = runBlocking {
@@ -435,5 +465,83 @@ class DeskBrainTest {
             LlmBrain(plain, "rules", emptyList()).lateResult("desk_dispatch", buildJsonObject { put("status", "ok") }, Recorder())
             assertTrue(totals.latest!!.toolsAndMedia > 0)
         }
+    }
+
+    /** 按顺序给出几轮回复的假模型(非流式);用完后一直重复最后一轮。 */
+    private class Scripted(vararg val replies: List<Part>) : ChatModel {
+        override val capabilities = Capabilities(toolCalls = true, vision = false, contextTokens = 8000, reasoning = false)
+        val seen = mutableListOf<List<Message>>()
+        override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply {
+            seen += messages
+            return ModelReply(replies[minOf(seen.size - 1, replies.size - 1)], StopReason.EndTurn, null)
+        }
+    }
+
+    /** 判断「答应了却没开工」的假模型:记下被问了几次,回固定的判词。 */
+    private class Judge(val verdict: String) : ChatModel {
+        override val capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 8000, reasoning = false)
+        var asked = 0
+        override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply {
+            asked++
+            return ModelReply(listOf(Part.Text(verdict)), StopReason.EndTurn, null)
+        }
+    }
+
+    private class ToolRecorder : ReplyContext {
+        val said = StringBuilder()
+        val calls = mutableListOf<String>()
+        override suspend fun say(delta: String) { said.append(delta) }
+        override suspend fun callTool(name: String, arguments: JsonObject): JsonObject {
+            calls += name
+            return buildJsonObject { put("status", "started"); put("task_id", "t1") }
+        }
+    }
+
+    private val deskTools = listOf(ToolSpec(DeskTools.DISPATCH, "start work", "{}"))
+    private val promise = listOf(Part.Text("好的，我这就去打开它处理。"))
+    private val dispatch = listOf(Part.ToolCall("c1", DeskTools.DISPATCH, """{"words":"打开它","title":"处理"}"""))
+
+    // 只说了「这就去做」却没调工具:退回一次,前台随即把活派出去;用户只看到原来那句话
+    @Test
+    fun promiseWithoutStartingIsSentBackOnceAndThenStarted() = runBlocking {
+        val model = Scripted(promise, dispatch, listOf(Part.Text("")))
+        val ctx = ToolRecorder()
+        LlmBrain(model, "rules", deskTools, judge = Judge("STARTED_NOTHING")).reply("打开它把上面的事做了", ctx)
+        assertEquals(listOf(DeskTools.DISPATCH), ctx.calls)
+        val note = model.seen[1].last()
+        assertEquals(Author.Mika, note.author)
+        assertEquals(LlmBrain.NOT_STARTED_NOTE, note.text())
+        assertEquals("好的，我这就去打开它处理。", ctx.said.toString())
+    }
+
+    // 判词说没问题、这一轮已经调过工具、或是 [update] 通知:都不退回,也不多问判断模型
+    @Test
+    fun repliesThatNeedNoWorkOrAlreadyStartedItAreLeftAlone() = runBlocking {
+        val fine = Judge("FINE")
+        val chat = Scripted(listOf(Part.Text("要发什么内容?")))
+        LlmBrain(chat, "rules", deskTools, judge = fine).reply("给妈妈发条消息", ToolRecorder())
+        assertEquals(1, chat.seen.size)
+        assertEquals(1, fine.asked)
+
+        val strict = Judge("STARTED_NOTHING")
+        val started = Scripted(dispatch, promise)
+        LlmBrain(started, "rules", deskTools, judge = strict).reply("打开它", ToolRecorder())
+        assertEquals(2, started.seen.size)
+        assertEquals(0, strict.asked)
+
+        val noticed = Scripted(promise)
+        LlmBrain(noticed, "rules", deskTools, judge = strict).notice("Task A finished", ToolRecorder())
+        assertEquals(1, noticed.seen.size)
+        assertEquals(0, strict.asked)
+    }
+
+    // 没有派活工具的前台(AI 电话那一套)说了也开不了工,不判断
+    @Test
+    fun deskThatCannotStartWorkIsNotJudged() = runBlocking {
+        val strict = Judge("STARTED_NOTHING")
+        val model = Scripted(promise)
+        LlmBrain(model, "rules", listOf(ToolSpec("ask_owner", "ask", "{}")), judge = strict).reply("帮我问问机主", ToolRecorder())
+        assertEquals(1, model.seen.size)
+        assertEquals(0, strict.asked)
     }
 }

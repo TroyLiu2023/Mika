@@ -108,7 +108,9 @@ class TelegramChannel(
             }
         }
 
-    suspend fun pollOnce(): List<TelegramUpdate>? = pollLock.withLock {
+    suspend fun pollOnce(
+        timeoutSeconds: Int = TelegramApi.DEFAULT_POLL_TIMEOUT_SEC,
+    ): List<TelegramUpdate>? = pollLock.withLock {
         val input = sink ?: return@withLock null
         val account = store.account()?.takeIf { store.enabled() } ?: return@withLock null
         store.pending().forEach { pending ->
@@ -120,19 +122,24 @@ class TelegramChannel(
             }
             dispatchPending(pending, account, input)
         }
-        val updates = receiveUpdates(account, input) ?: return@withLock null
+        val buffered = store.bufferedAlbumUpdates()
+        val updates = receiveUpdates(account, input, buffered.isNotEmpty(), timeoutSeconds) ?: return@withLock null
         if (store.account() != account || sink !== input || !store.enabled()) return@withLock null
 
-        var nextOffset = store.offset()
+        // 满页时后面的相册消息可能被分页挡住。同一页的普通消息照常处理，相册部分留待下一页。
+        val pageFull = updates.size >= TelegramApi.MAX_UPDATE_PAGE_SIZE
+        val ready = if (pageFull) updates.filterNot { isAlbumUpdate(it) }
+            else (buffered + updates).distinctBy { it.updateId }
+        val deferred = if (pageFull) (buffered + updates.filter { isAlbumUpdate(it) }).distinctBy { it.updateId }
+            else emptyList()
         val albums = mutableMapOf<Pair<Long, String>, MutableList<TelegramMessage>>()
-        for (update in updates) {
-            if (update.updateId + 1 > nextOffset) nextOffset = update.updateId + 1
+        for (update in ready) {
             val message = update.message ?: continue
             val groupId = message.mediaGroupId ?: continue
             albums.getOrPut(message.chat.id to groupId) { mutableListOf() } += message
         }
         val processedAlbums = mutableSetOf<Pair<Long, String>>()
-        for (update in updates) {
+        for (update in ready) {
             val message = update.message ?: continue
             val groupId = message.mediaGroupId
             val parts = if (groupId == null) {
@@ -145,43 +152,48 @@ class TelegramChannel(
             }
             if (!processIncoming(parts, account, input)) return@withLock null
         }
-        if (nextOffset > store.offset() && current(account, input)) {
-            store.saveOffset(nextOffset, account)
-        }
+        val nextOffset = updates.maxOfOrNull { it.updateId + 1 } ?: store.offset()
+        if (current(account, input)) store.savePoll(nextOffset, deferred, account)
         updates
     }
 
     /**
-     * 取一轮更新。相册(多选图片一起发)的几张是几条消息,可能分成两批到;这一批的最后一条属于相册时,
-     * 稍等再取一次,把同一个相册余下的几张并进来,交给任务时仍是一次消息。
+     * 有相册时给后续图片留一点到达时间，普通消息可能穿插在它们之间。
+     * 满页后由调用方先保存进度，再从下一个 offset 拉取。
      */
-    private suspend fun receiveUpdates(account: TelegramAccount, input: ChannelInputSink): List<TelegramUpdate>? {
+    private suspend fun receiveUpdates(
+        account: TelegramAccount,
+        input: ChannelInputSink,
+        hasBufferedAlbum: Boolean,
+        timeoutSeconds: Int,
+    ): List<TelegramUpdate>? {
         val offset = store.offset()
-        var updates = api.getUpdatesCancellable(account.botToken, offset)
+        val timeout = if (hasBufferedAlbum) minOf(timeoutSeconds, 1) else timeoutSeconds
+        var updates = api.getUpdatesCancellable(account.botToken, offset, timeout)
         if (!current(account, input)) return null
-        val tail = updates.lastOrNull()?.message ?: return updates
-        val groupId = tail.mediaGroupId ?: return updates
+        if (updates.size >= TelegramApi.MAX_UPDATE_PAGE_SIZE) return updates
+        if (!hasBufferedAlbum && updates.none { isAlbumUpdate(it) }) return updates
         repeat(ALBUM_SETTLE_ROUNDS) {
             delay(ALBUM_SETTLE_MS)
             if (!current(account, input)) return null
             // 用同一个 offset 重取:不把还没交给任务的那些更新提前确认掉,重发回来的按 update_id 去重
-            val more = api.getUpdatesCancellable(account.botToken, offset)
+            val more = api.getUpdatesCancellable(account.botToken, offset, timeout)
             if (!current(account, input)) return null
             val known = updates.mapTo(mutableSetOf()) { it.updateId }
             val fresh = more.filter { known.add(it.updateId) }
             if (fresh.isEmpty()) return updates
             updates = updates + fresh
-            val grew = fresh.any { update ->
-                val message = update.message
-                message != null && message.mediaGroupId == groupId && message.chat.id == tail.chat.id
-            }
-            if (!grew) return updates
+            if (updates.size >= TelegramApi.MAX_UPDATE_PAGE_SIZE) return updates
         }
         return updates
     }
 
+    /** 只看是不是相册;收不收由 [processIncoming] 统一判断,这里不另写一套准入规则。 */
+    private fun isAlbumUpdate(update: TelegramUpdate): Boolean = update.message?.mediaGroupId != null
+
     /**
      * 一条消息,或者一次相册([parts] 是同一次相册的几条):整组只登记一条、只起一个任务。
+ * 组里混着收不了的(视频、文件)时,那几条各自只登记一条提示,照片照常起任务。
      * 返回 false 表示接收状态变了,这一轮不再往下处理(进来的更新不确认,留着下次补收)。
      */
     private suspend fun processIncoming(
@@ -217,17 +229,30 @@ class TelegramChannel(
             else -> return true
         }
 
-        val messageId = "tg-${first.chat.id}-${first.messageId}"
-        if (store.hasMessage(messageId)) return true
-        if (!current(account, input)) return false
-        val alsoHandled = parts.drop(1).map { "tg-${it.chat.id}-${it.messageId}" }
-
         val rawText = composePromptText(body, quotedText)
         val askId = inbox.inputAskId(peer.threadId)
         val directImages = parts.mapNotNull { directImageOf(it) }
+        // 同一组相册可以照片、视频混发。组里有照片时,不带图片又带了别的附件的那几条不参与「收不收得了」的判断
+        // (否则一条视频就让整组照片也被判成不支持),它们各自回一句提示;照片和整组的说明文字(写在哪一条上都有)照常合成一个任务
+        val unsupportedParts = if (directImages.isEmpty()) emptyList() else
+            parts.filter { directImageOf(it) == null && it.hasNonImageAttachment() }
+        val kept = if (unsupportedParts.isEmpty()) parts else
+            parts.filter { directImageOf(it) != null || !it.hasNonImageAttachment() }
+        val lead = kept.first()
+        val messageId = "tg-${lead.chat.id}-${lead.messageId}"
+        if (store.hasMessage(messageId)) return true
+        if (!current(account, input)) return false
+        val alsoHandled = kept.drop(1).map { "tg-${it.chat.id}-${it.messageId}" }
+        for (part in unsupportedParts) {
+            val partId = "tg-${part.chat.id}-${part.messageId}"
+            if (store.hasMessage(partId)) continue
+            store.journal(partId, peer, inbox.unsupportedText(), noticeOnly = true, expectedAccount = account)
+            store.pending().firstOrNull { it.messageId == partId }?.let { dispatchPending(it, account, input) }
+        }
+
         val unsupported = inbox.isUnsupported(rawText,
-            hasImages = directImages.isNotEmpty(), otherAttachments = parts.any { it.hasNonImageAttachment() })
-        val images = if (unsupported) emptyList() else resolveImages(parts, directImages, peer, account)
+            hasImages = directImages.isNotEmpty(), otherAttachments = kept.any { it.hasNonImageAttachment() })
+        val images = if (unsupported) emptyList() else resolveImages(kept, directImages, peer, account)
 
         if (unsupported) {
             store.journal(
@@ -320,7 +345,7 @@ class TelegramChannel(
     companion object {
         const val ID = "telegram"
         private const val TAG = "MikaTelegram"
-        /** 相册最后一张之后等多久再看有没有余下的几张:相册的几条几乎同时到,只是可能分在两批里。 */
+        /** 相册的几条几乎同时到，稍等后再看有没有余下的几张。 */
         private const val ALBUM_SETTLE_MS = 500L
         /** 最多再看几次:余下的几张一直不来时也别把这一轮拖太久。 */
         private const val ALBUM_SETTLE_ROUNDS = 3

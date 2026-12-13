@@ -129,7 +129,7 @@ class ConversationStore(
     @Synchronized
     fun setCurrent(chat: CurrentChat?) {
         val target = when (chat) {
-            is CurrentChat.Open -> if (safe(chat.id) in deleted) null else chat
+            is CurrentChat.Open -> if (safe(chat.id) in deleted) null else CurrentChat.Open(shownConversation(chat.id))
             else -> chat
         }
         if (target == _current.value) return
@@ -150,7 +150,11 @@ class ConversationStore(
         return when {
             text.isEmpty() -> null
             text == CURRENT_FRESH -> CurrentChat.Fresh
-            else -> safe(text).takeIf(String::isNotEmpty)?.let(CurrentChat::Open)
+            // 以前可能把子对话记成了当前对话:启动时换回它所属的那条聊天
+            // (这时其余字段还没初始化,只看前台对话的文件还在不在)
+            else -> safe(text).takeIf(String::isNotEmpty)?.let { id ->
+                CurrentChat.Open(deskParent(id)?.takeIf { file(it).isFile } ?: id)
+            }
         }
     }
 
@@ -657,6 +661,13 @@ class ConversationStore(
     }
 
     /**
+     * 给用户看的是哪条对话:前台派活开的子对话(还藏着时)换成它所属的那条聊天,其余原样。
+     * 打开、切换、记住当前对话、侧栏「进行中」都只认这个,子对话不直接出现在界面上。
+     */
+    fun shownConversation(id: String): String =
+        if (hiddenDeskChild(id)) deskParent(id) ?: id else id
+
+    /**
      * 子对话只在它的前台对话还在时藏起来(在前台对话里看):前台对话删掉了、或重启后从没存下来过,
      * 子对话就回到列表里,不会再也找不到。
      */
@@ -674,6 +685,15 @@ class ConversationStore(
     fun projectId(conversationId: String): String? =
         runCatching { projectFile(conversationId).takeIf { it.isFile }?.readText()?.trim() }
             .getOrNull()?.takeIf(ProjectStore::isValidId)
+
+    /** 按项目旁文件找成员，包括已保存的隐藏子对话、归档对话，以及已派发但首轮还没落盘的对话。 */
+    internal fun projectConversationIds(projectId: String, active: List<String>): List<String> {
+        ensureIndex()
+        return synchronized(this) {
+            val saved = metas!!.filter { (id, meta) -> meta.saved && meta.projectId == projectId && id !in deleted }.keys
+            (saved + active.filter { projectId(it) == projectId }).toList()
+        }
+    }
 
     /** 绑定对话所属的项目;null 表示解除绑定(删掉旁文件)。删掉的对话或非法项目编号不动。写进去了返回 true。 */
     @Synchronized

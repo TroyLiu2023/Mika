@@ -118,7 +118,6 @@ import com.wangzan101.mika.calls.ui.CallSettingsScreen
 import com.wangzan101.mika.chat.ui.AttachFiles
 import com.wangzan101.mika.chat.ui.ChatScreen
 import com.wangzan101.mika.chat.ui.ChatWithDrawer
-import com.wangzan101.mika.chat.ui.ScreensScreen
 import com.wangzan101.mika.chat.ui.ShareContent
 import com.wangzan101.mika.chat.ui.SourceScreen
 import com.wangzan101.mika.chat.ui.SourceViewModel
@@ -1043,10 +1042,6 @@ private fun MikaRoot(
             app.teach,
             onBack = { nav.back() },
         )
-        Route.Screens -> ScreensScreen(app.taskState, onBack = back, onOpenConversation = {
-            app.chat.openConversation(it)
-            nav.reset()
-        })
         Route.Calls -> CallSettingsScreen(app.calls, onBack = back, initialHistoryCallId = focusedCallHistoryId,
             openStandbyChecklist = requestedCallStandby, onStandbyChecklistOpened = onCallStandbyOpened,
             onOpenVoiceCatalog = { nav.push(Route.VoiceServices) })
@@ -1055,6 +1050,8 @@ private fun MikaRoot(
     }
         }
         val permanent = LocalAdaptiveLayout.current.hasNavigation
+        // 侧栏「更新」按钮打开的新版说明:弹在侧栏上面,关掉还回到侧栏
+        var updateSheet by remember { mutableStateOf(false) }
         if (nav.current == Route.Chat || (permanent && sidebarPage)) {
             fun openFromSidebar(route: Route) {
                 if (permanent && nav.current != Route.Chat) nav.reset()
@@ -1069,9 +1066,8 @@ private fun MikaRoot(
                 conversationTitle = { ConversationStore.shared(context).title(it) },
                 search = ConversationStore.shared(context).search,
                 onSettings = { openFromSidebar(Route.Settings) },
-                onScreens = { openFromSidebar(Route.Screens) },
                 onAbout = { openFromSidebar(Route.About) },
-                updateAvailable = AboutCopy.drawerDot(updateState),
+                onUpdate = updateState.update?.let { { updateSheet = true } },
                 reopen = nav.reopenDrawer,
                 onReopened = nav::drawerReopened,
                 onRegularChat = nav::reset,
@@ -1095,6 +1091,10 @@ private fun MikaRoot(
         } else {
             openDrawerAction[0] = {}
             movablePage(page)
+        }
+        if (updateSheet) updateState.update?.let { release ->
+            UpdateSheet(release, BuildConfig.VERSION_NAME, BuildConfig.BETA,
+                onOpenUrl = { openInBrowser(context, it) }, onDismiss = { updateSheet = false })
         }
     }
     }
@@ -1139,6 +1139,5 @@ private fun com.wangzan101.mika.core.self.SelfScreen.route(): Route = when (this
     com.wangzan101.mika.core.self.SelfScreen.Browser -> Route.Browser
     com.wangzan101.mika.core.self.SelfScreen.Models -> Route.Models
     com.wangzan101.mika.core.self.SelfScreen.Usage -> Route.Usage
-    com.wangzan101.mika.core.self.SelfScreen.Screens -> Route.Screens
     com.wangzan101.mika.core.self.SelfScreen.About -> Route.About
 }

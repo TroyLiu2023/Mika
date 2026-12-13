@@ -1,6 +1,11 @@
 package com.wangzan101.mika.backup
 
 import com.wangzan101.mika.settings.KeyCipher
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.io.ByteArrayInputStream
@@ -23,6 +28,7 @@ import javax.xml.transform.stream.StreamResult
  *
  * Values are base64 of [KeyCipher] output (12-byte IV + ciphertext + GCM tag), written with
  * either java.util.Base64 or android.util.Base64.NO_WRAP, which share the same alphabet.
+ * A [EncryptedPrefKey.JsonMap] value is a JSON object of such values, one per name.
  */
 object BackupPrefs {
     sealed interface EncryptedPrefKey {
@@ -36,6 +42,16 @@ object BackupPrefs {
         data class Prefix(val prefix: String, override val alias: String) : EncryptedPrefKey {
             override fun matches(key: String): Boolean = key.startsWith(prefix)
         }
+
+        /**
+         * The value is a JSON object, name -> its own base64 ciphertext (the API Keys of the
+         * services added on the image / video pages: one entry per service, so adding or
+         * removing one only touches its own entry). Export decrypts entry by entry and the
+         * archive holds name -> plaintext; import encrypts entry by entry.
+         */
+        data class JsonMap(val key: String, override val alias: String) : EncryptedPrefKey {
+            override fun matches(key: String): Boolean = key == this.key
+        }
     }
 
     /** prefs file name -> encrypted string keys in it. */
@@ -43,6 +59,8 @@ object BackupPrefs {
         "feature_flags.xml" to listOf(
             EncryptedPrefKey.Exact("speech_doubao_credentials_encrypted", "mika-speech-keys"),
             EncryptedPrefKey.Prefix("speech_bailian_key_encrypted_", "mika-speech-keys"),
+            EncryptedPrefKey.JsonMap("image_service_keys", "mika-provider-keys"),
+            EncryptedPrefKey.JsonMap("video_service_keys", "mika-provider-keys"),
         ),
         "web_search.xml" to listOf(
             EncryptedPrefKey.Prefix("api_key_encrypted_", "mika-web-search-key"),
@@ -77,8 +95,8 @@ object BackupPrefs {
         ),
     )
 
-    private fun aliasFor(fileName: String, key: String): String? =
-        encryptedKeys[fileName]?.firstOrNull { it.matches(key) }?.alias
+    private fun kindFor(fileName: String, key: String): EncryptedPrefKey? =
+        encryptedKeys[fileName]?.firstOrNull { it.matches(key) }
 
     /**
      * Export: decrypt every encrypted string value in [xml] (a SharedPreferences file).
@@ -94,15 +112,17 @@ object BackupPrefs {
         val transformed = mutableMapOf<String, String>()
         val skipped = mutableListOf<String>()
         val out = transform(xml) { key, value ->
-            val alias = aliasFor(fileName, key) ?: return@transform value
+            val kind = kindFor(fileName, key) ?: return@transform value
             val plain = runCatching {
-                String(cipherFor(alias).decrypt(Base64.getDecoder().decode(value)), Charsets.UTF_8)
+                val cipher = cipherFor(kind.alias)
+                if (kind is EncryptedPrefKey.JsonMap) plainMap(value, cipher)
+                else String(cipher.decrypt(Base64.getDecoder().decode(value)), Charsets.UTF_8)
             }.getOrNull()
             if (plain == null) {
                 skipped += key
                 null // drop the entry: its ciphertext is useless on a new install
             } else {
-                transformed[key] = alias
+                transformed[key] = kind.alias
                 plain
             }
         }
@@ -120,8 +140,38 @@ object BackupPrefs {
         cipherFor: (String) -> KeyCipher,
     ): ByteArray = transform(xml) { key, value ->
         val alias = aliases[key] ?: return@transform value
-        Base64.getEncoder().encodeToString(cipherFor(alias).encrypt(value.toByteArray(Charsets.UTF_8)))
+        val cipher = cipherFor(alias)
+        if (encryptedKeys[fileName]?.any { it is EncryptedPrefKey.JsonMap && it.matches(key) } == true) encryptedMap(value, cipher)
+        else Base64.getEncoder().encodeToString(cipher.encrypt(value.toByteArray(Charsets.UTF_8)))
     }
+
+    /**
+     * Export of an [EncryptedPrefKey.JsonMap] value, entry by entry. Entries that cannot be
+     * decrypted are left out, like a single value that cannot be decrypted. Returns null when
+     * the value is not a JSON object or not one entry could be decrypted. An empty object is a
+     * normal state (the last service was removed) and is exported as such.
+     */
+    private fun plainMap(value: String, cipher: KeyCipher): String? {
+        val entries = parseMap(value) ?: return null
+        val plain = entries.mapNotNull { (name, encrypted) ->
+            runCatching { name to String(cipher.decrypt(Base64.getDecoder().decode(encrypted)), Charsets.UTF_8) }.getOrNull()
+        }
+        if (plain.isEmpty() && entries.isNotEmpty()) return null
+        return JsonObject(plain.associate { it.first to JsonPrimitive(it.second) }).toString()
+    }
+
+    /** Import of an [EncryptedPrefKey.JsonMap] value: name -> plaintext becomes name -> ciphertext, the shape the settings read. */
+    private fun encryptedMap(value: String, cipher: KeyCipher): String {
+        val entries = parseMap(value) ?: return value
+        return JsonObject(entries.mapValues { (_, plain) ->
+            JsonPrimitive(Base64.getEncoder().encodeToString(cipher.encrypt(plain.toByteArray(Charsets.UTF_8))))
+        }).toString()
+    }
+
+    /** `{name: text}` as a JSON object, or null when [value] is not one. */
+    private fun parseMap(value: String): Map<String, String>? = runCatching {
+        Json.parseToJsonElement(value).jsonObject.mapValues { it.value.jsonPrimitive.content }
+    }.getOrNull()
 
     internal fun validateXml(xml: ByteArray) {
         readMap(xml)

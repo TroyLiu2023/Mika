@@ -4,27 +4,38 @@ import com.wangzan101.mika.chat.ProjectEnvStore
 import com.wangzan101.mika.core.learn.memory.TaskMemory
 import com.wangzan101.mika.core.learn.memory.TaskMemoryStep
 import com.wangzan101.mika.memory.TaskMemoryFile
+import android.content.SharedPreferences
+import com.wangzan101.mika.core.model.OpenAiVideos
 import com.wangzan101.mika.settings.AesGcmKeyCipher
+import com.wangzan101.mika.settings.FeatureFlagsCapsuleTest.MemoryPrefs
+import com.wangzan101.mika.settings.ImageModelSettings
+import com.wangzan101.mika.settings.ImageProtocol
 import com.wangzan101.mika.settings.KeyCipher
 import com.wangzan101.mika.settings.McpServerStore
+import com.wangzan101.mika.settings.VideoSettings
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.w3c.dom.Element
 import java.io.ByteArrayInputStream
 import java.io.RandomAccessFile
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.Base64
 import javax.crypto.KeyGenerator
+import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Export/import round-trip with two different keys: the export key stands for the old
@@ -230,6 +241,66 @@ class BackupEngineTest {
         // 生产的读取端用新密钥读得回原任务记忆。
         assertEquals(items, TaskMemoryFile(dstFiles, importCipher) { 0L }.load())
     }
+
+    /** feature_flags.xml 里和图片、视频页自己添加的服务有关的四个值:服务列表是明文,Key 是加密的。 */
+    private val mediaKeys = listOf("image_settings", "image_service_keys", "video_settings", "video_service_keys")
+
+    /**
+     * 图片、视频页自己添加的服务,Key 存在 feature_flags.xml 的 image_service_keys / video_service_keys 里,
+     * 值是 {服务 id: 各自加密的 base64 密文}。要登记进 [BackupPrefs.encryptedKeys],导出时才逐个解开、导入时用新装的
+     * 密钥重加密;没登记时密文原样进包,换机后解不开:图片生成一律鉴权失败,视频报「没有可用的 API Key」,
+     * 页面上又只有「删除这个服务」,没法重填。
+     */
+    @Test fun mediaServiceKeysSurviveBackupWithNewKey() {
+        // 旧安装:照生产的写法添加一个图片服务、一个视频服务。
+        val oldPrefs = MemoryPrefs()
+        val image = ImageModelSettings(oldPrefs, exportCipher)
+            .addService("Relay", "https://img.example/v1", "sk-image", ImageProtocol.OpenAiImages, "gpt-image-1")
+        val video = VideoSettings(oldPrefs, exportCipher).addService("Relay", "https://vid.example/v1", "sk-video", OpenAiVideos.id, "sora-2")
+        val srcPrefs = tmp.newFolder("media-src-prefs")
+        srcPrefs.write("feature_flags.xml", flagsXml(oldPrefs))
+
+        // 导出:包里是明文(和别的登记过的加密偏好值一样),manifest 记下这两个键。
+        val out = ByteArrayOutputStream()
+        val manifest = engine(tmp.newFolder("media-src-files"), srcPrefs, exportCipher).export { out }
+        assertEquals(
+            mapOf("image_service_keys" to "mika-provider-keys", "video_service_keys" to "mika-provider-keys"),
+            manifest.decryptedPrefs["feature_flags.xml"],
+        )
+        val exported = readZip(out.toByteArray()).getValue("shared_prefs/feature_flags.xml").toString(Charsets.UTF_8)
+        assertEquals(mapOf(image.id to "sk-image"), stringMap(flagsValue(exported, "image_service_keys")))
+        assertEquals(mapOf(video.id to "sk-video"), stringMap(flagsValue(exported, "video_service_keys")))
+
+        // 新装(密钥不同):导入后生产的读取端读得回 Key,旧密钥读不了。
+        val dstPrefs = tmp.newFolder("media-dst-prefs")
+        engine(tmp.newFolder("media-dst-files"), dstPrefs, importCipher)
+            .import(ByteArrayInputStream(out.toByteArray()), replace = false)
+        val restored = File(dstPrefs, "feature_flags.xml").readText()
+        val newPrefs = MemoryPrefs()
+        mediaKeys.forEach { newPrefs.edit().putString(it, flagsValue(restored, it)).commit() }
+        assertEquals("sk-image", ImageModelSettings(newPrefs, importCipher).serviceKey(image.id))
+        assertEquals("sk-video", VideoSettings(newPrefs, importCipher).serviceKey(video.id))
+        assertNull("旧密钥不能读恢复后的 Key", ImageModelSettings(newPrefs, exportCipher).serviceKey(image.id))
+    }
+
+    /** 把 [prefs] 里图片、视频服务的四个值写成一个 feature_flags.xml。 */
+    private fun flagsXml(prefs: SharedPreferences): String =
+        mediaKeys.joinToString(separator = "", prefix = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>""", postfix = "</map>") {
+            """<string name="$it">${prefs.getString(it, null)}</string>"""
+        }
+
+    private fun flagsValue(xml: String, key: String): String {
+        val strings = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml.byteInputStream()).getElementsByTagName("string")
+        for (i in 0 until strings.length) {
+            val element = strings.item(i) as Element
+            if (element.getAttribute("name") == key) return element.textContent
+        }
+        throw AssertionError("no $key in the prefs file")
+    }
+
+    /** {名字: 文本} 形式的 JSON 值。 */
+    private fun stringMap(json: String): Map<String, String> =
+        Json.parseToJsonElement(json).jsonObject.mapValues { it.value.jsonPrimitive.content }
 
     @Test fun projectEnvironmentSurvivesBackupWithNewKey() {
         val srcFiles = tmp.newFolder("project-src")

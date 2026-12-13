@@ -541,7 +541,7 @@ REST 和长连接都经 `NetProxy`。
   Gemini 列表只有 `thinking` 一个布尔,不给档位。
   `ReasoningOptions` 优先用列表;没报告时只有 Responses 一族(含 ChatGPT、xAI 登录)给通用手动档位,兼容接口、Messages、generateContent 都不猜(各模型认的档位和写法不同,猜错了每次请求都被拒)。
   实际走哪种协议由 `ProviderStore.adapterFor` 一处判断(订阅登录固定走这一家的接口,不跟列表里写的别的协议走),建模型和给档位共用。
-  `ReasoningControl` 在用途卡片下选择,`RoleChoices.reasoningEfforts` 按用途保存到 `uses.<角色>.reasoningEffort`,同一模型不同用途可不同;「用主模型」继承主模型强度,更换该用途模型时清掉它的旧选择。
+  `ReasoningControl` 在模型页的「高级设置」里按用途选择,`RoleChoices.reasoningEfforts` 按用途保存到 `uses.<角色>.reasoningEffort`,同一模型不同用途可不同;「用主模型」继承主模型强度,更换该用途模型时清掉它的旧选择。
   默认不指定,旧配置不迁移出新默认;`ProviderStore.modelFor` 经 `ClientSetup` 传到适配器,只有明确选择才发。
   聊天输入框「＋」面板的「思考程度」给单个对话另选主模型档位,存在对话旁文件 `<id>.settings.json` 的 `effort`(`ConversationSettings.effort`,不选跟随全局),任务和前台建模型时经 `ConversationStore.runReasoningEffort` → `effectiveRoles(mainOverride, mainEffort)` 替换全局主模型档位(「用主模型」的用途跟着它),只影响下一次任务。
   Claude 开了思考后输出上限提到 16K(思考也算在 `max_tokens` 里);带工具调用的回合把思考块的签名连同收到它的地址存进 `Part.Thinking.opaque`(`SignedThinking`),只回传给同一个地址(`redacted_thinking` 同样回传),换了地址或关掉思考时不回传。

@@ -339,18 +339,18 @@ class DiscordStoreAndChannelTest {
             channel.handleIncoming(dm("1000", "seen live"))
             channel.acknowledge("1000")
             received.clear()
-            // 最新的一页给满了;往前翻的一页里已经翻到上次收过的那条之前(编号跟着时间涨,更早的也在它之前)
-            server.enqueue(MockResponse().setBody(historyPage((2101 downTo 2002).toList())))
-            server.enqueue(MockResponse().setBody(historyPage(listOf(1002, 1001) + (1000 downTo 903).toList())))
+            // 带 after 时接口给紧挨着那条之后的一页(从新到旧):第一页给满了,用这一页最新那条接着往后翻,第二页不满就是取完了
+            server.enqueue(MockResponse().setBody(historyPage((1100 downTo 1001).toList())))
+            server.enqueue(MockResponse().setBody(historyPage(listOf(1102, 1101))))
 
             channel.catchUp()
 
-            assertEquals((listOf(1001, 1002) + (2002..2101)).map(Int::toString), received.map { (it as ChannelInput.Text).messageId })
-            assertEquals("2101", store.catchUpCursor())
+            assertEquals((1001..1102).map(Int::toString), received.map { (it as ChannelInput.Text).messageId })
+            assertEquals("1102", store.catchUpCursor())
             val first = checkNotNull(server.takeRequest(10, TimeUnit.SECONDS))
             assertEquals("/api/v10/channels/dm1/messages?after=1000&limit=100", first.path)
             val second = checkNotNull(server.takeRequest(10, TimeUnit.SECONDS))
-            assertEquals("/api/v10/channels/dm1/messages?before=2002&limit=100", second.path)
+            assertEquals("/api/v10/channels/dm1/messages?after=1100&limit=100", second.path)
         } finally {
             server.shutdown()
         }

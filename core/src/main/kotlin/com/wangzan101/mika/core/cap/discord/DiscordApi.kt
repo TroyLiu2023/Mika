@@ -180,30 +180,27 @@ class DiscordApi(
 
     /**
      * 私信 [channelId] 里 [afterId] 之后的消息,按时间从旧到新。离线期间漏掉的消息靠它补。
-     * 接口一次最多给 [limit] 条、从新到旧;积压超过一页时接着往前翻(`after` 和 `before` 不能一起传,后面各页用 `before`),
-     * 翻到 [afterId] 之前或者翻到这个私信的开头为止。先取完再按从旧到新交给调用方,任务照用户发的先后起。
+     * 接口带 `after` 时给紧挨着它之后的最多 [limit] 条(数组从新到旧);给满一页时用这一页最新那条接着 `after=` 往后翻,
+     * 翻到不满一页为止。先取完再按从旧到新交给调用方,任务照用户发的先后起。
      */
     suspend fun messagesAfter(rawToken: String, channelId: String, afterId: String, limit: Int = 100): List<DiscordMessage> =
         withContext(Dispatchers.IO) {
             val token = sanitizeToken(rawToken)
             val collected = mutableListOf<DiscordMessage>()
-            var before: String? = null
+            var cursor = afterId
             while (true) {
-                val page = channelMessages(token, channelId, before?.let { "before=$it" } ?: "after=$afterId", limit)
-                val fresh = page.filter { snowflakeAfter(it.id, afterId) }
+                val page = channelMessages(token, channelId, "after=$cursor", limit)
+                val fresh = page.filter { snowflakeAfter(it.id, cursor) }
                 collected += fresh
-                val oldest = page.minWithOrNull(SNOWFLAKE_ORDER)?.id
-                // 这一页没给满就是翻到了头;翻到 [afterId] 之前的也不再往前(编号跟着时间涨,更早的也在它之前)
-                if (page.size < limit || fresh.size < page.size || oldest == null) break
-                val previous = before
-                before = oldest
-                // 边界得往前走;没往前走就停,别让循环停不下来
-                if (previous != null && !snowflakeAfter(previous, oldest)) break
+                // 游标每页严格往后走(只取比它新的),循环一定停得下来
+                val newest = fresh.maxWithOrNull(SNOWFLAKE_ORDER)?.id ?: break
+                if (page.size < limit) break
+                cursor = newest
             }
             collected.sortedWith(SNOWFLAKE_ORDER)
         }
 
-    /** 私信历史的一页,接口按从新到旧给。[query] 是 `after=` 或 `before=`。 */
+    /** 私信历史的一页,接口按从新到旧给。[query] 是 `after=`。 */
     private suspend fun channelMessages(token: String, channelId: String, query: String, limit: Int): List<DiscordMessage> =
         json.decodeFromString(
             ListSerializer(DiscordMessage.serializer()),

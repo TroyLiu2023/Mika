@@ -56,7 +56,7 @@
     <string name="phone_suspect_go_back">العودة إلى «%1$s»</string>
     <string name="phone_port_found">عُثر على نافذة الاقتران. أدخل الرمز في الإشعار.</string>
     <string name="phone_need_notif">سيصل رمز الاقتران في إشعار، لذا اسمح بإشعارات Mika أولًا.</string>
-    <string name="phone_heads_up_lowered">لن تظهر إشعارات «Needs you» و«Task results» المنبثقة الآن، وقد لا تنتبه عندما تكون هناك حاجة إليك. يمكنك المتابعة أو تفعيلها الآن.</string>
+    <string name="phone_heads_up_lowered">لن تظهر إشعارات «يتطلب انتباهك» و«نتائج المهام» المنبثقة الآن، وقد لا تنتبه عندما تكون هناك حاجة إليك. يمكنك المتابعة أو تفعيلها الآن.</string>
     <string name="phone_manual_toggle">إدخال الرمز يدويًا</string>
     <string name="phone_manual_hint">تُغلق نافذة الاقتران عند مغادرتها. استخدم تقسيم الشاشة لرؤية الرمز وكتابته هنا في الوقت نفسه.</string>
     <string name="phone_code_label">رمز اقتران من 6 أرقام</string>

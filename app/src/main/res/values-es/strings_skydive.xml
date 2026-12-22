@@ -8,8 +8,8 @@
     <string name="skydive_signin_running">Iniciando sesión en el navegador…</string>
     <string name="skydive_signin_note">No es una API oficial de OpenAI para terceros; puede dejar de funcionar en cualquier momento</string>
     <string name="skydive_signin_failed">No se completó el inicio de sesión</string>
-    <string name="skydive_noplan_title">ChatGPT no deja que esta cuenta use Skydive ahora</string>
-    <string name="skydive_noplan_body">Puede que esta cuenta no tenga cuota de Skydive en este momento. Inténtalo más tarde o usa otra cuenta.</string>
+    <string name="skydive_noplan_title">Esta cuenta no puede usar Skydive</string>
+    <string name="skydive_noplan_body">Puede que esta cuenta aún no tenga Skydive o que esta versión de Mika sea demasiado antigua. Actualiza Mika e inténtalo de nuevo, o usa otra cuenta. Con una cuenta Business, elige al iniciar sesión el espacio de trabajo donde tienes un puesto.</string>
     <string name="skydive_switch_account">Usar otra cuenta</string>
     <string name="skydive_hint">Di o escribe algo. Skydive actúa directamente en esta pantalla.</string>
     <string name="skydive_input">Dile a Skydive qué hacer</string>
@@ -58,7 +58,7 @@
     <string name="skydive_signin_pause">Pausa cuando quieras; toca la pantalla para tomar el control</string>
     <string name="skydive_signin_pause_eg">En pausa no se consume cuota</string>
     <string name="skydive_signin_own">Usa tu propia cuenta de ChatGPT</string>
-    <string name="skydive_signin_own_eg">Sirve cualquier cuenta, también las gratuitas, si ChatGPT les da acceso a Skydive</string>
+    <string name="skydive_signin_own_eg">Funciona con cuentas Pro, Plus y Business que tengan Skydive</string>
     <string name="skydive_signin_retry">Reintentar</string>
     <string name="skydive_entry">Usar ChatGPT Skydive en Mika</string>
     <string name="skydive_entry_new">Nuevo</string>

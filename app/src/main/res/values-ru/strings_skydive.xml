@@ -8,8 +8,8 @@
     <string name="skydive_signin_running">Вход через браузер…</string>
     <string name="skydive_signin_note">Это не официальный API OpenAI для сторонних разработчиков; он может перестать работать в любой момент</string>
     <string name="skydive_signin_failed">Вход не завершён</string>
-    <string name="skydive_noplan_title">ChatGPT сейчас не даёт этому аккаунту пользоваться Skydive</string>
-    <string name="skydive_noplan_body">Возможно, у этого аккаунта сейчас нет квоты Skydive. Попробуйте позже или используйте другой аккаунт.</string>
+    <string name="skydive_noplan_title">Этот аккаунт не может использовать Skydive</string>
+    <string name="skydive_noplan_body">Возможно, для этого аккаунта Skydive ещё не открыт или версия Mika устарела. Обновите Mika и попробуйте снова или используйте другой аккаунт. Для аккаунта Business при входе выберите рабочее пространство, где у вас есть место.</string>
     <string name="skydive_switch_account">Использовать другой аккаунт</string>
     <string name="skydive_hint">Скажите или напишите что-нибудь — Skydive сделает это прямо на этом экране.</string>
     <string name="skydive_input">Скажите Skydive, что сделать</string>
@@ -58,7 +58,7 @@
     <string name="skydive_signin_pause">Ставьте на паузу в любой момент; коснитесь экрана, чтобы взять управление на себя</string>
     <string name="skydive_signin_pause_eg">На паузе квота не расходуется</string>
     <string name="skydive_signin_own">Используется ваш аккаунт ChatGPT</string>
-    <string name="skydive_signin_own_eg">Подойдёт любой аккаунт, включая бесплатный, если ChatGPT даёт ему Skydive</string>
+    <string name="skydive_signin_own_eg">Подходят аккаунты Pro, Plus и Business, для которых открыт Skydive</string>
     <string name="skydive_signin_retry">Повторить</string>
     <string name="skydive_entry">Использовать ChatGPT Skydive в Mika</string>
     <string name="skydive_entry_new">Новинка</string>

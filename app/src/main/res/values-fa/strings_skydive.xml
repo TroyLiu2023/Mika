@@ -8,8 +8,8 @@
     <string name="skydive_signin_running">در حال ورود در مرورگر…</string>
     <string name="skydive_signin_note">این یک API رسمی OpenAI برای اشخاص ثالث نیست و ممکن است هر وقت بخواهد از کار بیفتد</string>
     <string name="skydive_signin_failed">ورود کامل نشد</string>
-    <string name="skydive_noplan_title">ChatGPT فعلاً اجازه نمی‌دهد این حساب از Skydive استفاده کند</string>
-    <string name="skydive_noplan_body">ممکن است این حساب فعلاً سهمیهٔ Skydive نداشته باشد. بعداً دوباره تلاش کنید یا از حساب دیگری استفاده کنید.</string>
+    <string name="skydive_noplan_title">این حساب نمی‌تواند از Skydive استفاده کند</string>
+    <string name="skydive_noplan_body">شاید Skydive هنوز برای این حساب باز نشده باشد یا نسخهٔ Mika خیلی قدیمی باشد. Mika را به‌روزرسانی کنید و دوباره امتحان کنید، یا از حساب دیگری استفاده کنید. با حساب Business، هنگام ورود فضای کاری‌ای را انتخاب کنید که در آن صندلی دارید.</string>
     <string name="skydive_switch_account">استفاده از حساب دیگر</string>
     <string name="skydive_hint">چیزی بگویید یا بنویسید. Skydive همین‌جا روی این صفحه کار را انجام می‌دهد.</string>
     <string name="skydive_input">به Skydive بگویید چه کار کند</string>
@@ -58,7 +58,7 @@
     <string name="skydive_signin_pause">هر وقت خواستید مکث کنید؛ برای گرفتن کنترل، صفحه را لمس کنید</string>
     <string name="skydive_signin_pause_eg">در مکث سهمیه‌ای مصرف نمی‌شود</string>
     <string name="skydive_signin_own">از حساب ChatGPT خودتان استفاده می‌کند</string>
-    <string name="skydive_signin_own_eg">هر حسابی کار می‌کند، حتی رایگان، اگر ChatGPT به آن Skydive بدهد</string>
+    <string name="skydive_signin_own_eg">با حساب‌های Pro، Plus و Business که Skydive برایشان باز شده کار می‌کند</string>
     <string name="skydive_signin_retry">تلاش دوباره</string>
     <string name="skydive_entry">استفاده از ChatGPT Skydive در میکا</string>
     <string name="skydive_entry_new">جدید</string>

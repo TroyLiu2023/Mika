@@ -8,8 +8,8 @@
     <string name="skydive_signin_running">Sedang masuk di browser…</string>
     <string name="skydive_signin_note">Bukan API resmi OpenAI untuk pihak ketiga; bisa berhenti berfungsi kapan saja</string>
     <string name="skydive_signin_failed">Login tidak selesai</string>
-    <string name="skydive_noplan_title">ChatGPT saat ini tidak mengizinkan akun ini memakai Skydive</string>
-    <string name="skydive_noplan_body">Akun ini mungkin sedang tidak punya kuota Skydive. Coba lagi nanti atau gunakan akun lain.</string>
+    <string name="skydive_noplan_title">Akun ini tidak bisa memakai Skydive</string>
+    <string name="skydive_noplan_body">Akun ini mungkin belum mendapat Skydive, atau versi Mika terlalu lama. Perbarui Mika lalu coba lagi, atau pakai akun lain. Untuk akun Business, pilih ruang kerja tempat Anda punya kursi saat masuk.</string>
     <string name="skydive_switch_account">Gunakan akun lain</string>
     <string name="skydive_hint">Ucapkan atau ketik sesuatu. Skydive langsung bertindak di layar ini.</string>
     <string name="skydive_input">Beri tahu Skydive apa yang harus dilakukan</string>
@@ -58,7 +58,7 @@
     <string name="skydive_signin_pause">Jeda kapan saja; sentuh layar untuk mengambil alih</string>
     <string name="skydive_signin_pause_eg">Saat dijeda, kuota tidak terpakai</string>
     <string name="skydive_signin_own">Memakai akun ChatGPT Anda sendiri</string>
-    <string name="skydive_signin_own_eg">Akun apa pun bisa, termasuk yang gratis, asalkan ChatGPT memberinya Skydive</string>
+    <string name="skydive_signin_own_eg">Bisa dipakai dengan akun Pro, Plus, dan Business yang sudah mendapat Skydive</string>
     <string name="skydive_signin_retry">Coba lagi</string>
     <string name="skydive_entry">Pakai ChatGPT Skydive di Mika</string>
     <string name="skydive_entry_new">Baru</string>

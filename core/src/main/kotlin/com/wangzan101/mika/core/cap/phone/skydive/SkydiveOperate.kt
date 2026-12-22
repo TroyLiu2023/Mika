@@ -55,7 +55,8 @@ internal object SkydiveOperate : AgentTool {
             SkydiveEnd.Closed -> "The Skydive session ended early. Read the screen; continue with phone tools."
             SkydiveEnd.Failed -> "Skydive failed (${out.error}). Continue with phone tools."
             SkydiveEnd.NotEligible -> "ChatGPT refused Skydive for this account right now (it may have no Skydive access or quota at the moment). Do not call skydive_operate again in this task; use phone tools."
-            SkydiveEnd.SignInNeeded -> "Skydive sign-in expired. Tell the user to sign in again under Settings › Phone operation › ChatGPT Skydive; meanwhile use phone tools."
+            // Skydive 页在聊天页右上角的 ⋯ 菜单里,设置里没有入口
+            SkydiveEnd.SignInNeeded -> "Skydive sign-in expired. Tell the user to sign in again: open Skydive live control from the chat page's ⋯ menu (top right) and tap Sign in with ChatGPT; meanwhile use phone tools."
         }
         val content = okObj {
             put("end", out.end.name.lowercase())

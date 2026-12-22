@@ -75,6 +75,12 @@ class SkydiveLive(
             port.credentials()
         } catch (e: SkydiveSignInNeeded) {
             _state.value = State.Ended(SkydiveEnd.SignInNeeded); return false
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // 刷新令牌时断网、令牌接口 5xx 这类不是「要重新登录」的失败:和下面开连接、握手两段一样按连不上处理。
+            // 实时操控页的 connect 协程没有异常处理器,从这里飞出去就是崩溃(任务那条路外面有 ToolDispatcher 兜着)
+            _state.value = State.Ended(SkydiveEnd.Failed, e.message); return false
         }
         val snap = screen.peek()
         val l = try {

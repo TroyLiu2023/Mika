@@ -112,7 +112,7 @@ Accounts for voice input, reading replies aloud and voice calls are added under 
 
 Tap "Sign in with an account" at the top of the "Add provider" directory; a sheet lists the three that support it. Tap one to read what happens, sign in in the browser, and come back to Mika to see the account and its models; you can set one as the main model right there.
 
-- **ChatGPT** (Plus or Pro, uses your plan's usage): tap "Continue with ChatGPT" and sign in in the browser.
+- **ChatGPT** (Go, Plus, Pro or Business, uses your plan's usage; on Business a workspace admin must allow plan use in other apps under admin console › External access. To switch account or workspace, sign out and sign in again): tap "Continue with ChatGPT" and sign in in the browser.
 - **xAI / Grok** (SuperGrok or X Premium+ subscription): the browser opens xAI's confirmation page; check that it shows the same short code as your phone, then approve. This sign-in borrows the public sign-in entry of xAI's official command-line tool; xAI did not set it up for Mika and may restrict this use. Some subscription tiers still can't make calls after signing in (403); use an xAI API key in that case.
 - **OpenRouter**: OpenRouter's official authorization for third-party apps. Once you approve, OpenRouter gives Mika a key of your own (named "Mika"), paid from your OpenRouter balance; to stop, delete it on OpenRouter's Keys page.
 

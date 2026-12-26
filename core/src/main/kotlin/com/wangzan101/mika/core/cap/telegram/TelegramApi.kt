@@ -104,6 +104,8 @@ data class TelegramMessage(
     @SerialName("video_note") val videoNote: JsonElement? = null,
     val animation: JsonElement? = null,
     val sticker: JsonElement? = null,
+    /** 话题群里这条消息所在的话题;不是话题群、或不知道时为 null。 */
+    @SerialName("message_thread_id") val messageThreadId: Long? = null,
 ) {
     fun userText(): String = (text ?: caption).orEmpty().trim()
 
@@ -155,6 +157,8 @@ private data class DeleteWebhookRequest(
 private data class SendMessageRequest(
     @SerialName("chat_id") val chatId: Long,
     val text: String,
+    /** 话题群里要落进的那个话题;非话题群、或不知道时为 null,不发(落到「常规」)。 */
+    @SerialName("message_thread_id") val messageThreadId: Long? = null,
 )
 
 @Serializable
@@ -167,6 +171,7 @@ private data class DeleteMessageRequest(
 private data class SendChatActionRequest(
     @SerialName("chat_id") val chatId: Long,
     val action: String,
+    @SerialName("message_thread_id") val messageThreadId: Long? = null,
 )
 
 /** [retryAfterSec]:被限流(429)时服务端让等多少秒;别的错误、它没说时为 null。 */
@@ -238,10 +243,10 @@ class TelegramApi(
         return env.result
     }
 
-    suspend fun sendMessage(botToken: String, chatId: Long, text: String): Long? {
+    suspend fun sendMessage(botToken: String, chatId: Long, text: String, messageThreadId: Long? = null): Long? {
         var firstMessageId: Long? = null
         for (chunk in ChannelText.prepare(text, ChannelMarkup.Plain, MAX_MESSAGE_CHARS)) {
-            val payload = json.encodeToString(SendMessageRequest.serializer(), SendMessageRequest(chatId, chunk))
+            val payload = json.encodeToString(SendMessageRequest.serializer(), SendMessageRequest(chatId, chunk, messageThreadId))
             val body = executePostJson(botToken, "sendMessage", payload)
             val env = json.decodeFromString(
                 TelegramEnvelope.serializer(TelegramMessage.serializer()),
@@ -266,8 +271,8 @@ class TelegramApi(
         }
     }
 
-    suspend fun sendChatAction(botToken: String, chatId: Long, action: String = "typing") {
-        val payload = json.encodeToString(SendChatActionRequest.serializer(), SendChatActionRequest(chatId, action))
+    suspend fun sendChatAction(botToken: String, chatId: Long, action: String = "typing", messageThreadId: Long? = null) {
+        val payload = json.encodeToString(SendChatActionRequest.serializer(), SendChatActionRequest(chatId, action, messageThreadId))
         executePostJson(botToken, "sendChatAction", payload)
     }
 
@@ -277,10 +282,12 @@ class TelegramApi(
         bytes: ByteArray,
         filename: String,
         caption: String? = null,
+        messageThreadId: Long? = null,
     ) {
         val multipart = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
             .addFormDataPart("chat_id", chatId.toString())
+            .apply { messageThreadId?.let { addFormDataPart("message_thread_id", it.toString()) } }
             .addFormDataPart("photo", filename, bytes.toRequestBody(OCTET_MEDIA))
         if (!caption.isNullOrBlank()) {
             multipart.addFormDataPart("caption", ChannelText.format(caption, ChannelMarkup.Plain).takeWhole(MAX_CAPTION_CHARS))

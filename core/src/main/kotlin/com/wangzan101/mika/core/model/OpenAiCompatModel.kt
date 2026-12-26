@@ -35,7 +35,7 @@ import okhttp3.Request
  * 带工具的请求发 `parallel_tool_calls: false`,不少非官方服务商不认。这类可有可无的字段服务端点了名时去掉再发,
  * 这个模型之后都不带(见 [OptionalFields]),不会因为它们让请求失败。
  * 给了 [promptCacheKey](对话的会话号)时发 `prompt_cache_key`,OpenAI 一系据此把同一段对话的请求路由到一处、命中提示词缓存;
- * 它也是可选字段,不认的服务商照上面去掉。
+ * 它也是可选字段,不认的服务商照上面去掉;回 422 却不说名字时也先拿它试一次。
  */
 class OpenAiCompatModel(
     baseUrl: String,
@@ -135,11 +135,12 @@ class OpenAiCompatModel(
     private suspend fun withoutRejectedFields(
         tools: List<ToolSpec>, single: Boolean, stream: Boolean = false, send: suspend (omit: Set<String>) -> RawResponse,
     ): RawResponse = optional.send(listOfNotNull(
-        MAX_TOKENS.takeIf { maxTokens != null },
-        PARALLEL_TOOL_CALLS.takeIf { single && tools.isNotEmpty() },
-        PROMPT_CACHE_KEY.takeIf { promptCacheKey != null },
-        STREAM_OPTIONS.takeIf { stream },
-    ).map { OptionalFields.Field(it) }, send)
+        MAX_TOKENS.takeIf { maxTokens != null }?.let { OptionalFields.Field(it) },
+        PARALLEL_TOOL_CALLS.takeIf { single && tools.isNotEmpty() }?.let { OptionalFields.Field(it) },
+        // 缓存键只管路由、去掉不改回复:服务端不点名时也先拿它试一次(见 [OptionalFields])
+        PROMPT_CACHE_KEY.takeIf { promptCacheKey != null }?.let { OptionalFields.Field(it, unnamed = true) },
+        STREAM_OPTIONS.takeIf { stream }?.let { OptionalFields.Field(it) },
+    ), send)
 
     private suspend fun request(
         system: String, messages: List<Message>, tools: List<ToolSpec>, stream: Boolean,

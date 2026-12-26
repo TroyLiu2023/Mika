@@ -12,6 +12,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -78,5 +79,50 @@ class PromptCacheKeyTest {
         assertEquals(session.id, key(sent()))
         assertFalse(sent().containsKey("prompt_cache_key"))
         assertFalse(sent().containsKey("prompt_cache_key"))
+    }
+
+    private fun rejectedWithoutName(status: Int) = MockResponse().setResponseCode(status)
+        .setBody("""{"error":{"message":"字段不受支持或格式错误，请检查请求参数。","param":""}}""")
+
+    /** issue #1616:网关不认这个字段却不说名字(422、param 为空)→ 先去掉它试一次,成了这个模型之后都不带。 */
+    @Test fun unnamedRejectionDropsTheKeyOnceAndKeepsItDropped() = runTest {
+        val session = ModelSession.of("conv-a")
+        val m = chat(session)
+        server.enqueue(rejectedWithoutName(422)); server.enqueue(chatOk()); server.enqueue(chatOk())
+        m.complete("s", user, emptyList())
+        m.complete("s", user, emptyList())
+        assertEquals(session.id, key(sent()))
+        assertFalse(sent().containsKey("prompt_cache_key"))
+        assertFalse(sent().containsKey("prompt_cache_key"))
+
+        val r = responses(session)
+        server.enqueue(rejectedWithoutName(422)); server.enqueue(responsesOk()); server.enqueue(responsesOk())
+        r.complete("s", user, emptyList())
+        r.complete("s", user, emptyList())
+        assertEquals(session.id, key(sent()))
+        assertFalse(sent().containsKey("prompt_cache_key"))
+        assertFalse(sent().containsKey("prompt_cache_key"))
+    }
+
+    /** 不带字段名的失败也常和缓存键无关:422 去掉它还被拒就照常报错、不记,之后的请求照旧带键;不点名的 400 根本不试,只发一个请求。 */
+    @Test fun unrelatedUnnamedFailuresKeepTheKey() = runTest {
+        val session = ModelSession.of("conv-a")
+        val m = chat(session)
+        fun otherField() = MockResponse().setResponseCode(422)
+            .setBody("""{"error":{"message":"Input validation error","detail":"messages[1].role is required"}}""")
+        server.enqueue(otherField()); server.enqueue(otherField()); server.enqueue(chatOk())
+        assertTrue(runCatching { m.complete("s", user, emptyList()) }.isFailure)
+        assertEquals(2, server.requestCount)
+        assertEquals(session.id, key(sent()))
+        assertFalse(sent().containsKey("prompt_cache_key"))
+        m.complete("s", user, emptyList())
+        assertEquals(session.id, key(sent()))
+
+        val n = chat(session)
+        val before = server.requestCount
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"code":"context_length_exceeded","message":"too long","param":null}}"""))
+        assertTrue(runCatching { n.complete("s", user, emptyList()) }.isFailure)
+        assertEquals(before + 1, server.requestCount)
+        assertEquals(session.id, key(sent()))
     }
 }

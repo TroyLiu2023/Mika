@@ -52,7 +52,7 @@ enum class OpenAiServiceTier(val requestValue: String) {
  * [Part.ToolCall.opaque] 里,回放时放回工具调用前面,模型接着上一步的思路做;只给文字回答的回合不需要接着想,不存。
  * 调用方每轮只执行一个工具调用时([SingleToolCall]),带工具的请求发 `parallel_tool_calls: false`。
  * `include`、`parallel_tool_calls`、`prompt_cache_key`、`max_output_tokens` 都是可有可无的字段:服务端点了名时去掉再发,
- * 这个模型之后都不带(见 [OptionalFields])。
+ * 这个模型之后都不带(见 [OptionalFields]);回 422 却没点名时只先拿 `prompt_cache_key` 试一次。
  * 给了 [promptCacheKey](对话的会话号 [ModelSession.id])时发 `prompt_cache_key`:OpenAI 按提示词开头和这个键把请求路由到同一处,
  * 所有用户的系统提示词和工具都一样,不带键时同一段对话的各步落在不同机器上,缓存几乎不中。
  *
@@ -97,7 +97,7 @@ class ResponsesModel(
         val sent = listOfNotNull(
             INCLUDE,
             PARALLEL_TOOL_CALLS.takeIf { single }?.let { OptionalFields.Field(it) },
-            PROMPT_CACHE_KEY.takeIf { promptCacheKey != null }?.let { OptionalFields.Field(it) },
+            PROMPT_CACHE_KEY.takeIf { promptCacheKey != null }?.let { OptionalFields.Field(it, unnamed = true) },
             MAX_OUTPUT_TOKENS.takeIf { maxOutputTokens != null }?.let { OptionalFields.Field(it) },
         )
         while (true) {

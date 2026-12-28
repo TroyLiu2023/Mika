@@ -222,7 +222,7 @@ class TelegramChannel(
         }
 
         // 话题群里回复要落回发消息的那个话题:结果、提问在轮次结束后才送来,那时只剩账本里记的
-        store.rememberTopic(peer, parts.firstNotNullOfOrNull { it.messageThreadId })
+        store.rememberTopic(peer, parts.firstNotNullOfOrNull { it.topicId })
         val rawText = composePromptText(body, quotedText)
         val askId = inbox.inputAskId(peer.threadId)
         val directImages = parts.mapNotNull { directImageOf(it) }

@@ -647,7 +647,7 @@ class TelegramStoreAndChannelTest {
             """{"update_id":$id,"message":{"message_id":$id,"from":{"id":999,"is_bot":false},"chat":{"id":$chat,"type":"supergroup"}$extra,"text":"$text"}}"""
         fun sent(id: Int) = MockResponse().setBody("""{"ok":true,"result":{"message_id":$id,"chat":{"id":-100,"type":"supergroup"}}}""")
 
-        server.enqueue(MockResponse().setBody(updatesBody(update(60, -100, ",\"message_thread_id\":77", "@mika_test_bot hi"))))
+        server.enqueue(MockResponse().setBody(updatesBody(update(60, -100, ",\"message_thread_id\":77,\"is_topic_message\":true", "@mika_test_bot hi"))))
         channel.pollOnce()
         // 先取走 pollOnce 自己发的那次长轮询,后面取到的才是发送请求
         assertTrue(server.takeRequest().path!!.endsWith("/getUpdates"))
@@ -662,8 +662,8 @@ class TelegramStoreAndChannelTest {
         // 结果是轮次结束后才送来的,那时只剩账本里记的话题:重开也还在
         assertEquals(77L, TelegramStore(tmp.root.resolve("tg"), passThroughCipher).lastTopic(peer))
 
-        // 普通超级群(没有话题)里的消息:回复不带话题号
-        server.enqueue(MockResponse().setBody(updatesBody(update(61, -200, "", "@mika_test_bot again"))))
+        // 普通超级群(没有话题)里的回复串:也有消息串编号,但不是话题,回复不带
+        server.enqueue(MockResponse().setBody(updatesBody(update(61, -200, ",\"message_thread_id\":55", "@mika_test_bot again"))))
         channel.pollOnce()
         assertTrue(server.takeRequest().path!!.endsWith("/getUpdates"))
         val plain = received.last().peer

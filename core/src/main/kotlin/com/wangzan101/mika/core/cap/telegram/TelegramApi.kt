@@ -104,9 +104,13 @@ data class TelegramMessage(
     @SerialName("video_note") val videoNote: JsonElement? = null,
     val animation: JsonElement? = null,
     val sticker: JsonElement? = null,
-    /** 话题群里这条消息所在的话题;不是话题群、或不知道时为 null。 */
+    /** 消息串或话题的编号:普通超级群里的回复串也有,是不是话题看 [isTopicMessage];要话题用 [topicId]。 */
     @SerialName("message_thread_id") val messageThreadId: Long? = null,
+    @SerialName("is_topic_message") val isTopicMessage: Boolean = false,
 ) {
+    /** 这条消息所在的话题;不在话题里(包括普通超级群的回复串,那个编号不能拿来发消息)为 null。 */
+    val topicId: Long? get() = messageThreadId?.takeIf { isTopicMessage }
+
     fun userText(): String = (text ?: caption).orEmpty().trim()
 
     /** 带了图片以外的附件(语音、音频、视频、动图、贴纸、不是图片的文件)。 */

@@ -193,6 +193,24 @@ class RunMetricsTest {
         assertEquals(700L, m.actMs)
     }
 
+    /** 同一步的并行读取同时起跑、都完成后按序记结果:读屏只计最长的一次,各段也只算这一条;次数照实数。 */
+    @Test fun parallelReadsInTheSameStepCountOnce() {
+        val m = RunMetrics.of(listOf(
+            started(0),
+            reply(2_000, 1, "web_search", latency = 2_000),
+            RunEvent.ToolResult(4_000, 1, "web_search", "{}", null, null, 2_000, source = "model", callId = "a", timing = StepTiming(readMs = 1_500)),
+            RunEvent.ToolResult(4_000, 1, "read_file", "{}", null, null, 1_800, source = "model", callId = "b", timing = StepTiming(readMs = 900, shotMs = 300)),
+            activity(4_000, 1, "observe", "web_search", "a"),
+            activity(4_000, 1, "observe", "read_file", "b"),
+            RunEvent.TaskEnded(5_000, "succeeded", "x"),
+        ))!!
+        assertEquals(2_000L, m.observeMs)
+        assertEquals(1_500L, m.readMs)
+        assertEquals(0L, m.shotMs)
+        assertEquals(2, m.observeCalls)
+        assertEquals(1_000L, m.otherMs)
+    }
+
     @Test fun pacedDwellCountsAsWaitNotAction() {
         // 网页换页前补的停留记在 waitMs:算等待,不算操作
         val m = RunMetrics.of(listOf(

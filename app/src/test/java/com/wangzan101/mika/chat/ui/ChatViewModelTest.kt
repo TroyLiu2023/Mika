@@ -4159,6 +4159,38 @@ class ChatViewModelTest {
         assertNull(vm.ui.value.projectId)
     }
 
+    /** 删除没成时(#1661:项目和成员都留着等重试)草稿也得在:只发过草稿的成员对话和正开着的那条都不丢。 */
+    @Test fun failedProjectDeletionKeepsTheMembersDrafts() = runTest {
+        val conversations = ConversationStore(tmp.newFolder("chats"))
+        val projects = com.wangzan101.mika.chat.ProjectStore(tmp.newFolder("projects"))
+        val resolver = com.wangzan101.mika.chat.WorkspaceResolver(conversations, projects)
+        val p1 = projects.create("科研").getOrThrow()
+        val vm = ChatViewModel(
+            backgroundScope, state, stage, actions, conversations,
+            appLabel = { it }, activities = acts, steers = steerFlow,
+            projectStore = projects,
+            removeProject = { throw java.io.IOException("disk full") },
+            workspaceResolver = resolver, shownTask = shown, activeConversations = active,
+        ).also { runCurrent() }
+
+        vm.newConversation(p1.id)
+        vm.input("先建个草稿")
+        val draftId = vm.ui.value.conversationId!!
+        vm.newConversation(p1.id)
+        vm.input("正开着的一半")
+        val openId = vm.ui.value.conversationId!!
+
+        vm.deleteProject(p1.id)
+        runCurrent()
+
+        assertEquals(emptySet<String>(), vm.deleted.value)
+        assertTrue(projects.get(p1.id) != null)
+        assertEquals(mapOf(draftId to "先建个草稿", openId to "正开着的一半"), vm.draftConversations.value.associate { it.id to it.title })
+        vm.openConversation(openId)
+        assertEquals("正开着的一半", vm.ui.value.input)
+        assertEquals(p1.id, vm.ui.value.projectId)
+    }
+
     @Test fun deletingProjectImmediatelyMarksItsHiddenConversationForDeletion() = runTest {
         val store = ConversationStore(tmp.newFolder())
         store.append("parent", Turn("安排任务", "已完成", "desk"))

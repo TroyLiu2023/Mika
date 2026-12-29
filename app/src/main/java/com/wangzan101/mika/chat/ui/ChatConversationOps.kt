@@ -93,26 +93,32 @@ internal class ChatConversationOps(private val vm: ChatViewModel, private val se
         }
         val targets = (members + draftMembers + listOfNotNull(openMember)).distinct().filter { deleting.add(it) }
         targets.forEach { id ->
-            drafts.update { it - id }
-            sharedDrafts?.clear(id)
-            workspaceResolver?.setDraftProject(id, null)
             _deleted.update { it + id }
             // 和删单条 / 批量一样:确认时就丢掉等回复的文字。删项目要先等项目里的任务收尾(最长 15 秒)才删到对话,
             // 这段时间里排队的消息照旧会去请求模型、派任务。
             vm.desking?.discardTextReplies(id)
-            if (id == _ui.value.conversationId) startOver(id) else vm.live.unpark(id)
+            // 删除可能失败(#1661:索引写不进去时项目和成员都留着等重试):草稿等删成了再清。正开着的先像切换对话那样存回去,
+            // 再换成新的空对话;删除期间这些对话在 _deleted 里,侧栏不列。
+            if (id == _ui.value.conversationId) { session.keepDraft(); startOver(id) } else vm.live.unpark(id)
         }
         if (_ui.value.conversationId == null && _ui.value.projectId == projectId) {
             _ui.update { it.copy(projectId = null) }
         }
-        session.releaseUnusedLibraryCopies()
         scope.launch {
             try {
                 removeProject(projectId)
+                targets.forEach { id ->
+                    drafts.update { it - id }
+                    sharedDrafts?.clear(id)
+                    workspaceResolver?.setDraftProject(id, null)
+                }
+                session.releaseUnusedLibraryCopies()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 _deleted.update { it - targets.toSet() }
+                // 删到一半失败的:已经删掉的成员对话的草稿不留
+                targets.filter { it in members && !store.exists(it) }.forEach { id -> drafts.update { it - id } }
             } finally {
                 deleting.removeAll(targets.toSet())
             }

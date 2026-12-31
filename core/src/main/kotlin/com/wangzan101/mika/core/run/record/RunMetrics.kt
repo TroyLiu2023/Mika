@@ -145,9 +145,9 @@ data class RunMetrics(
             val end = ended
             val kindOf = { t: Tool -> kinds[Triple(t.source, t.step, t.callId)] }
             val (top, nested) = tools.partition { it.source !in NESTED }
-            // 同一步的多个顶层调用是并行读取(ActionExecutor.parallelReads:同时起跑、都完成后按序记结果),墙钟只有最长的那一次:
-            // 耗时和各段计时只算它,次数照实数。子步是顺序做的,照旧逐条相加。
-            val timed = top.groupBy { it.step to it.source }.flatMap { (_, group) -> if (group.size > 1) listOf(group.maxBy { it.durationMs }) else group }
+            // 只有同一步的模型读取会并行。回放的动作共享第 0 步，但每一个都是依次执行的。
+            val (reads, serial) = top.partition { it.source == "model" && kindOf(it) == OBSERVE }
+            val timed = serial + reads.groupBy { it.step }.values.map { group -> group.maxBy { it.durationMs } }
             val parts = (timed + nested).fold(StepTiming()) { acc, t -> acc.plus(t.timing) }
             var observe = 0L
             var act = 0L

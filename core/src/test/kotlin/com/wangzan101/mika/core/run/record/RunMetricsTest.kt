@@ -193,7 +193,25 @@ class RunMetricsTest {
         assertEquals(700L, m.actMs)
     }
 
-    /** 同一步的并行读取同时起跑、都完成后按序记结果:读屏只计最长的一次,各段也只算这一条;次数照实数。 */
+    @Test fun replayStepsAreSequentialEvenWhenTheyShareStepZero() {
+        val m = RunMetrics.of(listOf(
+            started(0),
+            result(600, 0, "phone_launch_app", 600, "r1", source = "replay"),
+            activity(600, 0, "act", "phone_launch_app", "r1", source = "replay"),
+            result(1000, 0, "phone_tap", 400, "r2", source = "replay"),
+            activity(1000, 0, "act", "phone_tap", "r2", source = "replay"),
+            result(1300, 0, "phone_read", 300, "r3", source = "replay"),
+            activity(1300, 0, "observe", "phone_read", "r3", source = "replay"),
+            result(1500, 0, "phone_read", 200, "r4", source = "replay"),
+            activity(1500, 0, "observe", "phone_read", "r4", source = "replay"),
+            RunEvent.TaskEnded(1500, "succeeded", "x"),
+        ))!!
+        assertEquals(1000L, m.actMs)
+        assertEquals(500L, m.observeMs)
+        assertEquals(0L, m.otherMs)
+    }
+
+    /** 同一步的并行读取只计最长一次的耗时和分段，次数照实数。 */
     @Test fun parallelReadsInTheSameStepCountOnce() {
         val m = RunMetrics.of(listOf(
             started(0),

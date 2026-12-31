@@ -21,9 +21,9 @@ class ElevenLabsEndpointTtsTest {
 
     @After fun stop() = server.shutdown()
 
-    private fun model(endpoint: String) = ResolvedVoiceModel(
+    private fun model(endpoint: String, voice: String = "voice-1") = ResolvedVoiceModel(
         service = VoiceService("elevenlabs", "ElevenLabs", VoiceAccount.None),
-        model = VoiceModel("elevenlabs", "eleven_multilingual_v2", "Multilingual v2", tts = TtsBinding(TtsProtocol.ElevenLabsSpeech, endpoint, voice = "voice-1")),
+        model = VoiceModel("elevenlabs", "eleven_multilingual_v2", "Multilingual v2", tts = TtsBinding(TtsProtocol.ElevenLabsSpeech, endpoint, voice = voice)),
         account = ResolvedAccount.VoiceOwned("s", VoiceCredentials(apiKey = "k")),
         configurationFingerprint = "test",
     )
@@ -43,5 +43,15 @@ class ElevenLabsEndpointTtsTest {
         } finally {
             speech.cancel()
         }
+    }
+
+    @Test fun trailingSlashAndPathPrefixWorkForVoiceLookupAndSynthesis() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"voices":[{"voice_id":"voice-2"}]}"""))
+        server.enqueue(MockResponse().setBody("pcm"))
+        val binding = model(server.url("/proxy/").toString(), voice = "")
+        VendorTtsAdapter(TtsProtocol.ElevenLabsSpeech).create(ContextWrapper(null), binding, TtsCapabilities())
+            .synthesize(TtsRequest("hi"))
+        assertEquals("/proxy/v2/voices?page_size=100", server.takeRequest(5, TimeUnit.SECONDS)?.path)
+        assertEquals("/proxy/v1/text-to-speech/voice-2?output_format=pcm_24000", server.takeRequest(5, TimeUnit.SECONDS)?.path)
     }
 }
